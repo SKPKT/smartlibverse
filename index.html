@@ -26,8 +26,10 @@ button{font:inherit;cursor:pointer}button:focus-visible,[tabindex]:focus-visible
 .movement-slot{display:grid;justify-items:center;gap:7px}.movement-slot .smallbtn{min-height:44px;padding:6px 10px}.foyer-joystick{width:120px;height:120px;border:2px solid #83e7ff;border-radius:50%;position:relative;background:#0a335e;touch-action:none;user-select:none}.foyer-joystick[hidden],.dpad[hidden]{display:none}#foyerStick{position:absolute;width:42px;height:42px;border-radius:50%;top:37px;left:37px;background:#d6f7ff;border:3px solid #55d5f3;pointer-events:none}.xclose{width:44px;height:44px}@media(max-width:420px){.foyer-joystick{width:117px;height:117px}#foyerStick{top:35px;left:35px}}
 .foyer-assist{margin-top:14px;padding:8px 14px;border:1px solid #62cbe3;border-radius:14px;background:#0b2c50;font-size:13px}.foyer-assist summary{min-height:44px;display:list-item;padding-top:12px;cursor:pointer;font-weight:bold}.foyer-assist .btn{margin:4px}.foyer-assist p{line-height:1.5}
 </style>
+<link rel="stylesheet" href="./css/game-viewport.css?v=20261130">
+<script type="module" src="./js/game-viewport.mjs?v=20261130"></script>
 </head>
-<body>
+<body data-game-surface="foyer">
 <div class="app">
  <header class="mast">
    <div class="brand"><div class="brandmark" aria-hidden="true">📖</div><div><div class="brand-title">SMARTLIB<span>verse</span> <span aria-hidden="true">✦</span></div><div class="brand-sub">JELAJAH DUNIA ILMU — JRPG REIMAGINED</div></div></div>
@@ -117,20 +119,22 @@ function activate(h){goal=null; if(h.kind==='libra')libraModal();else if(h.kind=
 $('#dialog').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.close){closeModal();return};if(b.dataset.labDir){const y={front:0,back:210,left:420,right:630}[b.dataset.labDir];$('#dialog').querySelectorAll('[data-sprite-preview]').forEach(el=>el.style.backgroundPositionY='-'+y+'px');return};if(b.dataset.avatar){st.gender=b.dataset.avatar;save();const avatarSaved=syncAvatar();if(avatarSaved)toast('Avatar '+(st.gender==='lelaki'?'lelaki':'perempuan')+' dipilih');closeModal();return};if(b.dataset.zone){const z=zoneData.find(z=>z.id===b.dataset.zone);zoneModal(z);return};if(b.dataset.action==='map'){mapModal();return};});
 document.addEventListener('keydown',e=>{if(e.key!=='Tab'||!$('#overlay').classList.contains('open'))return;const items=[...$('#dialog').querySelectorAll('button,a[href],input,select,[tabindex="0"]')].filter(el=>!el.disabled);if(!items.length)return;const first=items[0],end=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();end.focus()}else if(!e.shiftKey&&document.activeElement===end){e.preventDefault();first.focus()}});
 $('#overlay').addEventListener('click',e=>{if(e.target===$('#overlay'))closeModal()});
-$('#chooseAvatar').onclick=avatarModal;$('#spriteLab').onclick=spriteLabModal;$('#worldMapBtn').onclick=mapModal;$('#openMapSide').onclick=mapModal;$('#interactBtn').onclick=interact;$('#toggleQuest').onclick=()=>{const el=$('#questside');const exp=el.classList.toggle('expanded');$('#toggleQuest').setAttribute('aria-expanded',String(exp));if(innerWidth>780){el.classList.remove('expanded');toast('Panel misi sentiasa kelihatan pada desktop')}};
+$('#chooseAvatar').onclick=avatarModal;$('#spriteLab').onclick=spriteLabModal;$('#worldMapBtn').onclick=mapModal;$('#openMapSide').onclick=mapModal;$('#interactBtn').onclick=interact;$('#toggleQuest').onclick=()=>{if(document.body?.classList.contains('game-immersive')){openModal('<div class="dlg-kicker">MISI SMARTLIBverse</div><h2>Misi Pengembaraan</h2>'+$('#questRows').innerHTML,'missions');return;}const el=$('#questside');const exp=el.classList.toggle('expanded');$('#toggleQuest').setAttribute('aria-expanded',String(exp));if(innerWidth>780){el.classList.remove('expanded');toast('Panel misi sentiasa kelihatan pada desktop')}};
 function movingKey(k){return ({arrowup:'up',w:'up',arrowdown:'down',s:'down',arrowleft:'left',a:'left',arrowright:'right',d:'right'})[k]};
 window.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#overlay').classList.contains('open'))closeModal();return};if($('#overlay').classList.contains('open'))return;if(['INPUT','TEXTAREA','BUTTON'].includes(document.activeElement?.tagName)&&document.activeElement!==canvas)return;const k=e.key.toLowerCase();const d=movingKey(k);if(d){pressed.add(d);goal=null;route=null;e.preventDefault()}else if(k==='e'||k===' '){interact();e.preventDefault()}else if(k==='m'){mapModal();e.preventDefault()}else if(k==='c'){debugColliders=!debugColliders;toast(debugColliders?'Paparan collision: aktif':'Paparan collision: dimatikan');e.preventDefault()}});
 window.addEventListener('keyup',e=>{const d=movingKey(e.key.toLowerCase());if(d)pressed.delete(d)});window.addEventListener('blur',()=>{pressed.clear();releaseJoystick();document.querySelectorAll('.dir').forEach(b=>b.classList.remove('pressed'));last=0;fixedAccumulator=0;});
 [...document.querySelectorAll('.dir')].forEach(b=>{const d=b.dataset.dir;function release(e){pressed.delete(d);b.classList.remove('pressed');try{b.releasePointerCapture(e.pointerId)}catch(x){}}b.addEventListener('pointerdown',e=>{e.preventDefault();pressed.add(d);goal=null;route=null;b.classList.add('pressed');try{b.setPointerCapture(e.pointerId)}catch(err){}});b.addEventListener('pointerup',release);b.addEventListener('pointercancel',release);b.addEventListener('lostpointercapture',()=>{pressed.delete(d);b.classList.remove('pressed')})});
 function clamp(n,l,h){return Math.max(l,Math.min(h,n))};
-const joy=$('#foyerJoystick');function releaseJoystick(){joyPointer=null;joystick={x:0,y:0};$('#foyerStick').style.transform='translate(0,0)'}
-function dragJoystick(e){if(e.pointerId!==joyPointer)return;const r=joy.getBoundingClientRect();let x=(e.clientX-r.left-r.width/2)/40,y=(e.clientY-r.top-r.height/2)/40;const n=Math.max(1,Math.hypot(x,y));joystick={x:x/n,y:y/n};if(Math.hypot(x,y)<.15)joystick={x:0,y:0};$('#foyerStick').style.transform='translate('+joystick.x*30+'px,'+joystick.y*30+'px)';route=null;goal=null}
-joy.addEventListener('pointerdown',e=>{if($('#overlay').classList.contains('open'))return;joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);dragJoystick(e)});joy.addEventListener('pointermove',dragJoystick);['pointerup','pointercancel','lostpointercapture'].forEach(type=>joy.addEventListener(type,releaseJoystick));
+const joy=$('#foyerJoystick');function releaseJoystick(){const old=joyPointer;joyPointer=null;joystick={x:0,y:0};$('#foyerStick').style.transform='translate(0,0)';if(old!==null)try{joy.releasePointerCapture(old);}catch{}}
+function dragJoystick(e){if(e.pointerId!==joyPointer)return;const r=joy.getBoundingClientRect();const radius=Math.max(1,Math.min(r.width,r.height)*.35);let x=(e.clientX-r.left-r.width/2)/radius,y=(e.clientY-r.top-r.height/2)/radius;const n=Math.max(1,Math.hypot(x,y));joystick={x:x/n,y:y/n};if(Math.hypot(x,y)<.15)joystick={x:0,y:0};$('#foyerStick').style.transform='translate('+joystick.x*r.width*.27+'px,'+joystick.y*r.height*.27+'px)';route=null;goal=null}
+joy.addEventListener('pointerdown',e=>{if($('#overlay').classList.contains('open')||joyPointer!==null)return;joyPointer=e.pointerId;joy.setPointerCapture(e.pointerId);dragJoystick(e)});joy.addEventListener('pointermove',dragJoystick);['pointerup','pointercancel','lostpointercapture'].forEach(type=>joy.addEventListener(type,releaseJoystick));
 $('#movementMode').onclick=()=>{releaseJoystick();pressed.clear();const on=joy.hidden;joy.hidden=!on;$('.dpad').hidden=on;$('#movementMode').setAttribute('aria-pressed',String(on));$('#movementMode').textContent=on?'Guna butang arah':'Guna joystick'};
 
 document.querySelectorAll('[data-hotspot]').forEach(b=>b.addEventListener('click',()=>{const h=HOTSPOTS.find(h=>h.id===b.dataset.hotspot);if(h&&!$('#overlay').classList.contains('open'))walkTo(h.stopX,h.stopY,h.id)}));
-function resize(){const r=stage.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(r.width*dpr);canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);viewport.w=r.width;viewport.h=r.height;viewport.dpr=dpr};if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);resize();
-function camera(){const vw=1672,vh=941;let s=Math.max(viewport.w/vw,viewport.h/vh);let visW=viewport.w/s,visH=viewport.h/s;let cx=clamp(st.x,visW/2,vw-visW/2),cy=clamp(710,visH/2,vh-visH/2);viewport.scale=s;viewport.left=cx-visW/2;viewport.top=cy-visH/2;};
+function resetViewportInput(){pressed.clear();releaseJoystick();walking=false;document.querySelectorAll('.dir').forEach(b=>b.classList.remove('pressed'));last=0;fixedAccumulator=0;save();}
+window.addEventListener('gameinputreset',resetViewportInput);window.addEventListener('gameviewportchange',resize);
+function resize(){const r=stage.getBoundingClientRect();const dpr=Math.min(devicePixelRatio||1,2);if(canvas.width!==Math.round(r.width*dpr))canvas.width=Math.round(r.width*dpr);if(canvas.height!==Math.round(r.height*dpr))canvas.height=Math.round(r.height*dpr);canvas.style.width=r.width+'px';canvas.style.height=r.height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);viewport.w=r.width;viewport.h=r.height;viewport.dpr=dpr;camera()};if('ResizeObserver' in window)new ResizeObserver(resize).observe(stage);else window.addEventListener('resize',resize);resize();
+function camera(){const vw=1672,vh=941;let s=Math.max(viewport.w/vw,viewport.h/vh);let visW=viewport.w/s,visH=viewport.h/s;const focus=document.body?.classList.contains('game-immersive');let cx=focus?st.x:clamp(st.x,visW/2,vw-visW/2),cy=focus?st.y-visH*.2:clamp(710,visH/2,vh-visH/2);viewport.scale=s;viewport.left=cx-visW/2;viewport.top=cy-visH/2;};
 function sc(x,y){return [(x-viewport.left)*viewport.scale,(y-viewport.top)*viewport.scale]};function worldFromClient(e){const r=canvas.getBoundingClientRect();return [viewport.left+(e.clientX-r.left)/viewport.scale,viewport.top+(e.clientY-r.top)/viewport.scale]};
 // Physics coordinates are authored in the original 1672×941 foyer artwork.
 // This simulation is independent of canvas size, zoom, pixel ratio or orientation.
@@ -227,7 +231,7 @@ function walkTo(x,y,after=null){const path=findPath(x,y);if(!path||!path.length)
  route={points:path,index:0,after,target:{x:path[path.length-1].x,y:path[path.length-1].y},replans:0,stallMs:0};goal=null;return true;
 }
 if(!canStand(st.x,st.y)){const p=nearestStand(st.x,st.y);st.x=p.x;st.y=p.y;save();}
-window.SMARTLIBverseQA={canStand,findPath,colliders:COLLIDERS,walkablePolygon:WALK_POLY,
+window.SMARTLIBverseQA={viewport:()=>({...viewport}),project:(x,y)=>{const r=canvas.getBoundingClientRect(),p=sc(x,y);return {x:r.left+p[0],y:r.top+p[1]};},canStand,findPath,colliders:COLLIDERS,walkablePolygon:WALK_POLY,
  getState:()=>({...st,direction:dir,walking,walkDistance,strideDistance,animFrame:(walking&&!matchMedia('(prefers-reduced-motion: reduce)').matches)?Math.floor(strideDistance/CFG.stridePx)%4:0,route:route?{index:route.index,points:route.points.length,after:route.after,stallMs:route.stallMs}:null}),
  setPosition:(x,y)=>{if(!canStand(x,y))return false;st.x=x;st.y=y;route=null;strideDistance=0;save();return true;},
  move:(dx,dy)=>moveColliding(dx,dy),
@@ -308,14 +312,14 @@ function draw(){ctx.clearRect(0,0,viewport.w,viewport.h);camera();const sca=view
 };
 let fixedAccumulator=0;
 function loop(t){if(!last)last=t;const elapsed=Math.min(100,Math.max(0,t-last));last=t;
- if(!$('#overlay').classList.contains('open')){
+ if(!$('#overlay').classList.contains('open')&&!document.body?.classList.contains('game-menu-open')){
   fixedAccumulator+=elapsed;let steps=0;
   while(fixedAccumulator>=CFG.physicsMs&&steps<6){update(CFG.physicsMs);fixedAccumulator-=CFG.physicsMs;steps++;}
   if(steps===6)fixedAccumulator=Math.min(fixedAccumulator,CFG.physicsMs);
  }else fixedAccumulator=0;
  draw();requestAnimationFrame(loop);
 }
-window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{pressed.clear();last=0;fixedAccumulator=0;if(document.hidden)save();});
+window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{pressed.clear();releaseJoystick();last=0;fixedAccumulator=0;if(document.hidden)save();});
 BG.onload=draw;Object.values(sprites).forEach(im=>im.onload=draw);updateUi();requestAnimationFrame(loop);
 })();
 </script>

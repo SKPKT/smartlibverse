@@ -1,0 +1,59 @@
+/* Only the two game documents opt in; readers, assets and SMARTLIB remain untouched. */
+@media screen{
+ .game-screen-entry,.game-viewport-tools,.game-screen-status{display:none}
+ body.game-phone .game-screen-entry{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px;border:1px solid #69cfe7;border-radius:16px;background:#0b2c51}
+ .game-screen-entry button{font:700 15px Urbanist,system-ui,sans-serif;min-height:48px;padding:12px 18px;color:#082342;background:#89ecff;border:1px solid #b8f4ff;border-radius:12px;white-space:nowrap}
+ .game-screen-entry p{margin:0;color:#d7efff;font-size:13px;line-height:1.45}
+ [data-game-surface=foyer] .dpad{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px)}
+ [data-game-surface=foyer] .dir{min-width:44px;min-height:44px}
+ html.game-viewport-locked{height:100%;overflow:hidden;overscroll-behavior:none}
+ body.game-immersive{position:fixed;inset:0;margin:0!important;min-height:0!important;height:100dvh;height:var(--game-viewport-height,100dvh);width:100%;max-width:100%;overflow:hidden!important;overscroll-behavior:none;touch-action:none;background:#071a34}
+ .game-immersive{--game-safe-top:max(6px,env(safe-area-inset-top));--game-safe-right:max(10px,env(safe-area-inset-right));--game-safe-bottom:max(10px,env(safe-area-inset-bottom));--game-safe-left:max(10px,env(safe-area-inset-left))}
+ .game-immersive .app,.game-immersive .game-shell{position:relative;margin:0;max-width:none;width:100%;height:100%;padding:0;overflow:hidden}
+ .game-immersive .mast,.game-immersive .footer,.game-immersive .game-shell>footer,.game-immersive .game-screen-entry,.game-immersive .questside,.game-immersive .bottom-nav,.game-immersive .world-top{display:none!important}
+ .game-immersive .mainlayout,.game-immersive .maincol,.game-immersive .game-shell>main{position:absolute;inset:0;display:block;height:100%;min-width:0;min-height:0;margin:0;padding:0}
+ .game-immersive .play-window,.game-immersive .world-wrap{position:absolute;inset:0;height:100%;width:100%;padding:0;border:0;border-radius:0;margin:0;box-shadow:none;overflow:hidden;background:#102b53}
+ .game-immersive #stage{height:100%;min-height:0;max-height:none;border-radius:0}
+ .game-immersive #world{display:block;width:100%!important;height:100%!important;max-width:none;aspect-ratio:auto;object-fit:contain;touch-action:none;border:0}
+ .game-immersive .location{display:none}
+ /* Announcements stay available to screen readers; canvas labels remain visible. */
+ .game-immersive .world-prompt,.game-immersive #nearby,.game-immersive #status{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;clip-path:inset(50%);overflow:hidden!important;border:0!important;white-space:nowrap}
+ .game-immersive .dashboard,.game-immersive .hud{position:absolute;z-index:8;top:var(--game-safe-top);left:var(--game-safe-left);display:flex;align-items:center;gap:6px;max-width:31%;padding:0;margin:0;border:0;background:none;pointer-events:none}
+ .game-immersive .dashboard .stat{font-size:12px;padding:6px 8px;min-height:32px;white-space:nowrap;background:#092643e8;border:1px solid #6fb2d5;border-radius:10px}
+ .game-immersive .dashboard .star{font-size:16px}.game-immersive .dashboard .stat:nth-child(n+3),.game-immersive .dash-right{display:none}
+ .game-immersive .hud .brand,.game-immersive .hud .wallet,.game-immersive #player-name,.game-immersive #avatar-icon,.game-immersive #xp-progress{display:none!important}
+ .game-immersive .hud .identity>div{display:flex;flex-direction:column;gap:2px;background:#092643e8;border:1px solid #6fb2d5;border-radius:10px;padding:6px 9px;max-width:160px}
+ .game-immersive #level{font-size:14px;font-weight:800}.game-immersive .hud #xp{font-size:11px;line-height:1.25;color:#f9df9b}
+ .game-immersive .game-viewport-tools{position:absolute;z-index:9;top:var(--game-safe-top);right:var(--game-safe-right);display:flex;align-items:flex-start;gap:6px;max-width:66%;pointer-events:auto}
+ .game-viewport-tools button,.game-viewport-tools summary{font:700 12px Urbanist,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 10px;margin:0;border:1px solid #8acde9;border-radius:12px;color:#f3f9ff;background:#0b2b4eea;cursor:pointer;touch-action:manipulation;line-height:1.2;box-shadow:0 3px 10px #0003;text-align:center}
+ .game-viewport-tools #worldMapBtn,.game-viewport-tools #map-button{max-width:100px}.game-viewport-tools #game-fullscreen-toggle{max-width:120px}
+ .game-viewport-tools :focus-visible{outline:3px solid #ffe0a0;outline-offset:2px}
+ .game-more{position:relative}.game-more>summary{list-style:none}.game-more>summary::-webkit-details-marker{display:none}
+ .game-more-panel{position:absolute;z-index:12;top:calc(100% + 8px);right:0;width:min(330px,calc(var(--game-viewport-width,100vw) - var(--game-safe-left) - var(--game-safe-right) - 12px));max-height:calc(var(--game-viewport-height,100dvh) - 80px - env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;touch-action:pan-y;display:grid;gap:10px;padding:14px;background:#0b2749f7;border:1px solid #8acde9;border-radius:14px;box-shadow:0 12px 30px #0008}
+ .game-more:not([open])>.game-more-panel{display:none}
+ .game-more-panel .foyer-assist,.game-more-panel .assist,.game-more-panel .world-info{display:block!important;position:static;margin:0;padding:10px;max-width:100%;border-radius:12px;touch-action:pan-y}
+ .game-more-panel .foyer-assist>div,.game-more-panel #destinations{display:flex;gap:8px;flex-wrap:wrap}
+ .game-more-panel summary{justify-content:flex-start}.game-more-panel .mission-card{position:static;max-width:none;padding:8px}.game-more-panel #minimap{position:static;margin:10px auto 0;width:110px}
+ .game-immersive .controlpanel,.game-immersive .controls{position:absolute;z-index:7;left:var(--game-safe-left);right:var(--game-safe-right);bottom:var(--game-safe-bottom);display:flex;justify-content:space-between;align-items:end;gap:8px;padding:0;margin:0;border:0;box-shadow:none;background:none;border-radius:0;pointer-events:none}
+ .game-immersive .control-left,.game-immersive .movement-slot{display:block;padding:0;margin:0}
+ .game-immersive .controlpanel .move-help,.game-immersive .keyboard-hint{display:none}
+ .game-immersive .dpad{gap:2px;pointer-events:auto}.game-immersive .dpad button{padding:0;border-radius:12px;font-size:24px;background:#103e64e8}
+ .game-immersive .foyer-joystick,.game-immersive .joystick{width:96px;height:96px;flex:none;border:2px solid #a0eaff;background:#092d53db;box-shadow:0 2px 14px #0004;pointer-events:auto;touch-action:none;margin:0}
+ .game-immersive .joystick i{font-size:70px;opacity:.65}
+ .game-immersive #foyerStick,.game-immersive #stick{width:34px;height:34px;left:50%;top:50%;margin:-17px 0 0 -17px;border:2px solid #7be6ff;background:#e4faff;pointer-events:none}
+ .game-immersive .actions{display:flex;align-items:end;justify-content:flex-end;gap:8px;pointer-events:none;margin:0;padding:0;flex-wrap:nowrap}
+ .game-immersive .actions button{pointer-events:auto;min-height:56px;min-width:56px;padding:8px;border-radius:18px;box-shadow:0 4px 10px #0007;font-size:13px;white-space:normal;line-height:1.3}
+ .game-immersive #interactBtn,.game-immersive #interact{width:100px;height:68px;min-height:68px;border:2px solid #ffe6a6;background:linear-gradient(#ffe49c,#e1ae55);color:#152c47;font-weight:800}
+ .game-immersive #run{width:60px;height:56px;min-height:56px;border:1px solid #95def1;background:#123d64eb;color:#fff}
+ .game-immersive #run[aria-pressed=true]{background:#805b2b}
+ .game-menu-open .controlpanel,.game-menu-open .controls{pointer-events:none}.game-menu-open .controlpanel *,.game-menu-open .controls *{pointer-events:none!important}
+ .game-immersive .game-screen-status:not(:empty){display:block;position:absolute;z-index:8;left:50%;top:60px;transform:translateX(-50%);max-width:60%;padding:6px 10px;border:1px solid #99def0;border-radius:10px;font:600 12px/1.4 Urbanist,system-ui,sans-serif;color:#fff;background:#082645eb;text-align:center;pointer-events:none;margin:0}
+ .game-immersive #toast,.game-immersive .toast{top:64px;z-index:25;max-width:min(480px,80vw);font-size:13px;padding:9px 14px;pointer-events:none}
+ .game-immersive #overlay{z-index:40;padding:var(--game-safe-top) var(--game-safe-right) var(--game-safe-bottom) var(--game-safe-left);touch-action:pan-y}
+ .game-immersive .dialog,.game-immersive dialog{max-height:calc(var(--game-viewport-height,100dvh) - 20px);overflow:auto;overscroll-behavior:contain;touch-action:pan-y}
+ .game-immersive .dialog{padding:20px}.game-immersive .dialog button{min-height:44px;min-width:44px}.game-immersive .dialog h2{font-size:24px}.game-immersive .dialog p{font-size:14px}
+ .game-immersive dialog{left:var(--game-safe-left);right:var(--game-safe-right);width:min(670px,calc(100% - var(--game-safe-left) - var(--game-safe-right) - 12px))}
+ @media(max-height:350px){.game-immersive .foyer-joystick,.game-immersive .joystick{width:84px;height:84px}.game-immersive #interactBtn,.game-immersive #interact{height:58px;min-height:58px;width:96px}.game-immersive .game-viewport-tools{gap:4px}.game-immersive .game-viewport-tools button,.game-immersive .game-viewport-tools summary{padding:6px 7px;font-size:11px}.game-immersive .dashboard .stat{padding:5px 7px;font-size:11px}}
+ @media(orientation:portrait){.game-immersive .dashboard,.game-immersive .hud{max-width:44%;top:var(--game-safe-top)}.game-immersive .game-viewport-tools{top:calc(var(--game-safe-top) + 52px);max-width:calc(100% - var(--game-safe-left) - var(--game-safe-right))}.game-immersive .game-screen-status:not(:empty){top:calc(var(--game-safe-top) + 104px);max-width:80%}.game-screen-entry{flex-wrap:wrap}}
+ @media(prefers-reduced-motion:reduce){.game-viewport-tools *{animation:none!important;transition:none!important}}
+}

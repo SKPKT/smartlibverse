@@ -1,6 +1,7 @@
 import {zones,unlocked} from './world-data.mjs';
 import {backgrounds,libraryStations,stationMotion,contain,TAU} from '../data/visuals.mjs';
 import {createImageCache,imageReady} from './image-cache.mjs';
+import {worldViewport,clientToWorld,worldToClient} from './canvas-view.mjs';
 
 // Gameplay geometry is independent from sprite size, light effects and floating offsets.
 export const portals=s=>s.location.zone==='plaza'?zones.filter(z=>z.id!=='plaza').map((z,i)=>({id:z.id,name:z.name,x:110+i*156,y:565,portal:true})): [{id:'plaza',name:'Kembali ke Plaza',x:500,y:590,portal:true}];
@@ -16,6 +17,7 @@ export function createRenderer(canvas,map,options={}){
   const girl=cache.get('./assets/start-plaza/avatar_perempuan_production_walk4.png');
   const robot=cache.get('./assets/start-plaza/libra_ai.png');
   const reducedMotion=options.reducedMotion||(()=>matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const focusPlayer=options.focusPlayer||(()=>false);
   let snapshot={};
 
   // 1: only immutable scenery enters the bounded offscreen environment cache.
@@ -126,11 +128,11 @@ export function createRenderer(canvas,map,options={}){
   }
   const render=function(s,time,moving,direction){
     if(!c||!m)return;
-    const vw=Math.min(1000,Math.max(1,Math.round(canvas.clientWidth*680/(canvas.clientHeight||680))));
-    if(canvas.width!==vw)canvas.width=vw;if(canvas.height!==680)canvas.height=680;
-    const cam=Math.max(0,Math.min(1000-vw,s.location.x-vw/2)),zone=zones.find(z=>z.id===s.location.zone),reduced=reducedMotion();
+    const view=worldViewport(canvas.clientWidth,canvas.clientHeight,s.location,focusPlayer()),vw=view.width;
+    if(canvas.width!==vw)canvas.width=vw;if(canvas.height!==view.height)canvas.height=view.height;
+    const cam=view.left,zone=zones.find(z=>z.id===s.location.zone),reduced=reducedMotion();
     const background=environment(zone),n=nearest(s),active=n?.d<=100?n.id:null;
-    c.clearRect(0,0,vw,680);c.save();c.translate(-cam,0);
+    c.clearRect(0,0,vw,view.height);c.save();c.translate(-cam,-view.top);
     c.drawImage(background.layer,0,0); // 1/2 static scenery and its architectural detail.
     for(const o of zone.objects)ring(o[2],o[3]+42,o[0]===active,time,reduced,zone.id==='library'&&o[0]==='alam',libraryStations[o[0]]?.phase||0);
     const depth=zone.objects.map(o=>({id:o[0],y:o[3],draw:()=>zone.id==='library'?hologram(o,time,reduced,o[0]===active):prop(o,o[0]===active)}));
@@ -140,8 +142,11 @@ export function createRenderer(canvas,map,options={}){
     if(zone.id==='library')for(const o of zone.objects)particles(o,time,reduced); // 5 capped motes.
     for(const o of zone.objects)if(vw>=700||o[0]===active)badge(o[1],o[2],o[3]+98,o[0]===active); // 8 indicators.
     c.restore();minimap(s,zone);
-    snapshot={zone:zone.id,position:{...s.location},background:backgrounds[zone.id],backgroundStatus:background.status,active,depth:depth.map(x=>x.id),camera:cam,reduced,images:cache.size,particles:zone.id==='library'&&!reduced?11:0,
+    snapshot={zone:zone.id,position:{...s.location},background:backgrounds[zone.id],backgroundStatus:background.status,active,depth:depth.map(x=>x.id),camera:cam,viewport:{...view},reduced,images:cache.size,particles:zone.id==='library'&&!reduced?11:0,
       stations:zone.id==='library'?zone.objects.map(o=>({id:o[0],status:cache.get(libraryStations[o[0]].sprite).status,...stationMotion(o[0],time,reduced)})):[]};
   };
-  render.inspect=()=>({...snapshot});return render;
+  render.inspect=()=>({...snapshot});
+  render.clientToWorld=(x,y,position)=>{const r=canvas.getBoundingClientRect();return clientToWorld(x,y,r,worldViewport(r.width,r.height,position,focusPlayer()));};
+  render.worldToClient=(x,y,position)=>{const r=canvas.getBoundingClientRect();return worldToClient(x,y,r,worldViewport(r.width,r.height,position,focusPlayer()));};
+  return render;
 }
