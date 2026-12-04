@@ -10,7 +10,13 @@
  let editing = false;
  let fontScale = 1;
  const visited = new Set([0]);
- try{if(JSON.parse(localStorage.getItem(READ_KEY))?.completed)for(let i=0;i<5;i++)visited.add(i);}catch{}
+ function readProgress(){
+   const saved=JSON.parse(localStorage.getItem(READ_KEY)||'{}');
+   if(saved?.completed)for(let i=0;i<5;i++)visited.add(i);
+   if(Array.isArray(saved?.visited))for(const i of saved.visited)if(Number.isInteger(i)&&i>=0&&i<5)visited.add(i);
+   return saved||{};
+ }
+ try{readProgress();}catch{}
  const $ = id => document.getElementById(id);
  const reader = $('reader'), page = $('page');
  // These eight source crops cut off pupils before rendering. Use recomposed
@@ -55,6 +61,10 @@
  function showPage(index){
    if(index<0||index>=5)return;
    current=index;visited.add(index);
+   try{
+     const saved=readProgress();
+     if(!saved.completed)localStorage.setItem(READ_KEY,JSON.stringify({...saved,visited:[...visited]}));
+   }catch{}
    page.classList.remove('page-swipe');void page.offsetWidth;page.classList.add('page-swipe');
    page.dataset.pageType=book.pages[index].type;
    page.innerHTML=layout(index);page.querySelectorAll('[data-field]').forEach(el=>{el.textContent=get(book,el.dataset.field)||'';el.contentEditable=editing?'true':'false';el.spellcheck=editing;if(editing){el.setAttribute('role','textbox');el.setAttribute('aria-multiline','true');el.setAttribute('aria-label','Sunting teks: '+get(ORIGINAL,el.dataset.field).slice(0,120));}});
@@ -66,7 +76,7 @@
    for(const el of $('dots').querySelectorAll('button'))el.onclick=()=>showPage(Number(el.dataset.page));
    const completed=visited.size===5;
    
-   $('completionHint').textContent=completed?'Semua halaman telah dilawati. Tekan Tamat Membaca.':`${visited.size} / 5 halaman dilawati.`;
+   $('completionHint').textContent=completed?'Semua halaman telah dilawati. Tekan Tamat Baca.':`${visited.size} / 5 halaman dilawati.`;
    if(!editing)note('Halaman '+(index+1)+' / 5 · Leret atau gunakan butang untuk menyelak.');
  }
  page.addEventListener('input',evt=>{if(!editing)return;const node=evt.target.closest('[data-field]');if(!node)return;const text=node.textContent.slice(0,2000);if(node.textContent.length>2000)node.textContent=text;set(book,node.dataset.field,text);note(save()?'Perubahan teks disimpan pada pelayar. Eksport JSON untuk diberikan kepada Codex.':'Suntingan tidak dapat disimpan dalam pelayar. Gunakan Eksport JSON.',true);});
@@ -87,7 +97,7 @@
  $('zoomOut').onclick=()=>{fontScale=Math.max(.8,Math.round((fontScale-.1)*10)/10);page.style.setProperty('--scale',fontScale);};
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(reader.requestFullscreen)await reader.requestFullscreen();else note('Skrin penuh tidak disokong oleh pelayar ini.');}catch{note('Skrin penuh tidak tersedia. Pembaca masih boleh digunakan.');}};
  document.addEventListener('fullscreenchange',()=>$('fullscreen').setAttribute('aria-pressed',String(document.fullscreenElement===reader)));
- window.bindBookFinish($('done'),()=>5-visited.size,()=>{const previous=JSON.parse(localStorage.getItem(READ_KEY)||'{}');if(!previous?.completed)localStorage.setItem(READ_KEY,JSON.stringify({completed:true,at:new Date().toISOString(),book:'roket-keajaiban'}))},'../../library/flipbooks/index.html');
+ window.bindBookFinish($('done'),()=>5-visited.size,()=>{const previous=JSON.parse(localStorage.getItem(READ_KEY)||'{}');if(!previous?.completed)localStorage.setItem(READ_KEY,JSON.stringify({...previous,completed:true,at:new Date().toISOString(),book:'roket-keajaiban'}))},'../../library/flipbooks/index.html');
  let touchX=null,touchY=null;
  page.addEventListener('touchstart',e=>{touchX=touchY=null;if(editing||e.touches.length!==1)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;},{passive:true});
  page.addEventListener('touchcancel',()=>{touchX=touchY=null;},{passive:true});

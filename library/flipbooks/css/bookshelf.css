@@ -1,1 +1,67 @@
-.catalog-shell{max-width:1450px;margin:auto}.catalog-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.book-card{display:flex;flex-direction:column;min-width:0;padding:10px;overflow-wrap:anywhere;background:#10263d;color:#edf8ff;border:1px solid #456d85;border-radius:12px;box-shadow:0 5px #35536a}.book-card h2,.book-card p,.book-card small{color:inherit}.book-card .cover-link{display:grid;aspect-ratio:2/3;background:#071829}.book-card .book-cover{width:100%;height:100%;object-fit:contain}.book-card .read-link{margin-top:auto;min-height:44px}.catalog-shell :focus-visible{outline:3px solid #f9d98c;outline-offset:2px}@media(min-width:600px),(orientation:landscape) and (min-width:500px){.catalog-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(min-width:1100px){.catalog-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.catalog-shell {
+  max-width: 1450px;
+  padding: 18px clamp(12px, 3vw, 40px) 40px;
+}
+.catalog-shell .back-link { margin-inline-end: 16px; }
+.catalog-header { margin: 16px 0; }
+.catalog-header h1 { font-size: clamp(26px, 4vw, 42px); }
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 12px;
+}
+.book-card {
+  min-width: 0;
+  padding: 10px;
+  background: #10263d;
+  border: 1px solid #395970;
+  border-radius: 12px;
+  box-shadow: 0 5px #35536a, 0 9px 12px #0004;
+}
+.book-card h2 { font-size: clamp(15px, 2vw, 19px); }
+.book-card small { color: #bed3e1; }
+.book-card .cover-link {
+  display: grid;
+  min-height: 0;
+  aspect-ratio: 2 / 3;
+  background: #071829;
+}
+.book-card .book-cover { width: 100%; height: 100%; object-fit: contain; }
+.book-card .read-link, .material-card {
+  min-height: 44px;
+  color: #edf8ff;
+  background: #17536b;
+  border: 1px solid #44869c;
+}
+.material-card {
+  width: min(100%, 340px);
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 700;
+}
+.material-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #071829;
+}
+.material-art { position: relative; display: block; }
+.material-art .material-character {
+  position: absolute;
+  bottom: 3%;
+  right: 8%;
+  width: auto;
+  height: 42%;
+  aspect-ratio: auto;
+  background: transparent;
+}
+.catalog-shell :focus-visible { outline: 3px solid #f9d98c; outline-offset: 3px; }
+@media (min-width: 600px), (orientation: landscape) and (min-width: 500px) {
+  .catalog-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .catalog-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}

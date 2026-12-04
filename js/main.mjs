@@ -38,7 +38,7 @@ function gardenQuiz(){show('Soalan Taman','<h3>Apakah yang pokok berikan kepada 
 function interact(){if(panel.open)return;const t=nearest(s);if(!t||t.d>100){toast('Dekati penanda bercahaya dahulu atau gunakan Navigasi bantuan.');return;}if(t.portal){changeZone(t.id);return;}const z=s.location.zone;if(z==='plaza'){show('LIBRA BOT','<p>Hai! Selamat datang ke SMARTLIBverse. Saya LIBRA BOT. Jom kita jelajah perpustakaan dan selesaikan misi membaca!</p><p>Kamu berjaya bergerak dan berinteraksi. Portal di bawah membawa ke enam kawasan lain.</p>');if(walked)reward('tutorial');btn('Terima Misi Pertama',()=>{close();toast('Cari dua bahan di Perpustakaan Maya.');});}
  else if(z==='library'){
   if(t.id==='alam'){window.location.href=new URL('./library/flipbooks/index.html',document.baseURI).href;return;}
-  show(t.name,'<p>Pilih buku untuk membaca.</p>');
+  show(t.name,t.id==='cerita'?'<p>Cerita &amp; Dongeng · Pilih buku untuk membaca.</p><p class="muted">Pengembaraan Si Kancil · Kulit buku belum tersedia.</p>':'<p>Pilih buku untuk membaca.</p>');
   for(const book of books.filter(b=>b.shelf===t.id))btn(book.title,()=>openBook(book.id));
  }
  else if(z==='gallery')openBook(t.id);
