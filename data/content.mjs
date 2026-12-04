@@ -6,7 +6,7 @@ export const books = [
  'Budi meletakkan sedikit air di dalam bekas. Mereka meminta bantuan penjaga taman untuk mencari pemilik kucing. Mereka tidak membawa kucing itu pulang sendiri.',
  'Sebelum pulang, Aina dan Budi mengutip sampah mereka. Mereka gembira kerana dapat membantu. Sahabat yang baik bekerjasama dan menjaga alam.'
  ],quiz:[['Siapakah sahabat Aina?',['Budi','Ali','Raju','Mei'],0],['Di manakah mereka pergi?',['Pasar','Taman','Pantai','Sekolah'],1],['Apakah yang menutupi kucing?',['Buku','Daun','Kotak','Bola'],2],['Siapakah yang diminta membantu?',['Penjaga taman','Pemandu bas','Tukang masak','Juruterbang'],0],['Apakah pengajaran cerita?',['Buang sampah','Bekerjasama dan membantu','Ambil haiwan orang','Bermain di jalan'],1]]},
- {id:'kancil',title:'Pengembaraan Si Kancil',icon:'🦌',shelf:'alam',pages:[
+ {id:'kancil',title:'Pengembaraan Si Kancil',icon:'🦌',shelf:'cerita',pages:[
  'Si Kancil mahu melawat kebun di seberang anak sungai. Hujan semalam menyebabkan air sungai mengalir deras.',
  'Dia nampak sebatang kayu nipis. Kancil tidak terus melangkah. Dia tahu kayu itu mungkin patah. Dia meminta nasihat Kura-kura.',
  'Kura-kura menunjukkan sebuah jambatan yang kukuh di hulu sungai. Mereka berjalan bersama di laluan yang selamat.',

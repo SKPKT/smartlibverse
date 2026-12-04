@@ -4,24 +4,43 @@ const base=new URL('../',import.meta.url),records=window.SMARTLIB_CATALOG;
 const grid=document.querySelector('#catalog'),search=document.querySelector('#search'),category=document.querySelector('#category');
 let storage;try{storage=localStorage;}catch{storage={getItem:()=>null};}
 const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
-function render(){
- grid.replaceChildren();const query=search.value.trim().toLocaleLowerCase('ms');
- const legacy=[...document.querySelectorAll('.legacy-card')];
- for(const card of legacy)card.hidden=!!category.value&&category.value!=='Sains'||!card.textContent.toLocaleLowerCase('ms').includes(query);
- const legacyCount=legacy.filter(c=>!c.hidden).length;document.querySelector('.legacy-section').hidden=legacyCount===0;
- const shown=records.filter(b=>(!category.value||b.category===category.value)&&`${b.title} ${b.author} ${b.series}`.toLocaleLowerCase('ms').includes(query));
- for(const b of shown){
-  const c=el('article',null,'book-card');c.dataset.book=b.id;
-  const draft=b.status!=='published',review=isLocalReview(new URL(location.href));
-  if(!draft||review){const a=el('a',null,'cover-link');a.href=`reader.html?book=${b.id}${draft?'&review=1':''}`;a.setAttribute('aria-label',`Baca ${b.title}`);const img=el('img');img.className='book-cover';img.src=assetUrl(b.id,b.cover,base);img.alt=`Kulit buku ${b.title}`;img.loading='lazy';a.append(img);c.append(a);}else c.append(el('div','Draf · Semakan visual diperlukan','draft-cover'));
-  c.append(el('span',`${b.category} · ${b.pages} halaman`,'eyebrow'),el('h2',b.title),el('p',b.series),el('p',`Penulis: ${b.author}`),el('p',`Penerbit: ${b.publisher||'Belum dinyatakan dalam sumber'}`));
-  if(draft)c.append(el('span','MENUNGGU SEMAKAN PENGGUNA','draft-badge'),el('p',b.reviewReason));
-  else c.append(el('p',`${visitedPages(storage,b.id,b.pages).length}/${b.pages} halaman telah dibuka`,'book-progress'));
-  if(!draft||review){const a=el('a',draft?'Pratonton draf tempatan':'Baca Buku ›','read-link');a.href=`reader.html?book=${b.id}${draft?'&review=1':''}`;c.append(a);}
-  grid.append(c);
- }
- if(!shown.length)grid.append(el('p',legacyCount?'Buku sedia ada yang sepadan ditunjukkan di bawah.':'Tiada buku sepadan. Cuba carian atau kategori lain.','empty-state'));
- document.querySelector('#catalog-status').textContent=`${shown.length} buku baharu · ${legacyCount} buku sedia ada · ${shown.filter(b=>b.status==='published').length} buku baharu tersedia untuk dibaca`;
- document.querySelector('#kompos-progress').textContent=`${legacyKomposProgress(storage)}/5 halaman telah dibuka · Buka pembaca asal ›`;
+const legacyBooks=[
+ {id:'roket',title:'ROKET: Keajaiban Ciptaan Allah di Angkasa',category:'Sains',pages:5,cover:'../../books/roket-keajaiban/art/cover-hero.webp',href:'../../books/roket-keajaiban/index.html'},
+ {id:'kompos',title:'KOMPOS: Misi Sisa Menjadi Baja',category:'Kelestarian',pages:5,cover:'../../books/kompos/assets/illustrations/kulit-cerita.webp',href:'../../books/kompos/index.html'}
+];
+const shelf=[...new Map([...legacyBooks,...records].map(book=>[book.id,book])).values()];
+function readCount(book){
+ if(book.id==='kompos')return legacyKomposProgress(storage);
+ if(book.id==='roket'){try{return JSON.parse(storage.getItem('smartlibverse_roket_read_v1'))?.completed?5:0;}catch{return 0;}}
+ return visitedPages(storage,book.id,book.pages).length;
 }
-search.addEventListener('input',render);category.addEventListener('change',render);document.querySelector('form').addEventListener('submit',e=>e.preventDefault());window.addEventListener('pageshow',render);render();
+function render(){
+ grid.replaceChildren();
+ const query=search.value.trim().toLocaleLowerCase('ms');
+ const shown=shelf.filter(b=>(!category.value||category.value===b.category)&&[b.title,b.author,b.series].join(' ').toLocaleLowerCase('ms').includes(query));
+ for(const b of shown){
+  const card=el('article',null,'book-card');card.dataset.book=b.id;
+  const draft=!b.href&&b.status!=='published';
+  if(!draft||isLocalReview(new URL(location.href))){
+   const href=b.href||('reader.html?book='+b.id+(draft?'&review=1':''));
+   const link=el('a',null,'cover-link');link.href=href;link.setAttribute('aria-label','Baca '+b.title);
+   const img=el('img',null,'book-cover');img.src=b.href?b.cover:assetUrl(b.id,b.cover,base);img.alt='Kulit buku '+b.title;img.loading='lazy';link.append(img);
+   card.append(link,el('h2',b.title),el('p',b.category+' · '+b.pages+' halaman'));
+   for(const value of [b.series,b.author&&'Penulis: '+b.author,b.publisher&&'Penerbit: '+b.publisher])if(value)card.append(el('small',value));
+   card.append(el('p',readCount(b)+'/'+b.pages+' halaman','book-progress'));
+   const read=el('a',draft?'Pratonton draf tempatan':'Baca Buku','read-link');read.href=href;card.append(read);
+  }else card.append(el('h2',b.title),el('p',b.reviewReason||'Menunggu semakan'));
+  grid.append(card);
+ }
+ if(!shown.length)grid.append(el('p','Tiada buku sepadan.','empty-state'));
+ document.querySelector('#catalog-status').textContent=shown.length+' buku';
+}
+for(const [input,key] of [[search,'q'],[category,'kategori']]){
+ input.value=new URL(location.href).searchParams.get(key)||'';
+ input.addEventListener(input===search?'input':'change',()=>{
+  const url=new URL(location.href);if(input.value)url.searchParams.set(key,input.value);else url.searchParams.delete(key);
+  history.replaceState(null,'',url);render();
+ });
+}
+document.querySelector('form').onsubmit=e=>e.preventDefault();
+window.addEventListener('pageshow',render);render();

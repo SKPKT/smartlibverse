@@ -37,16 +37,9 @@ function startQuiz(id){const b=books.find(b=>b.id===id);if(!s.read.includes(id))
 function gardenQuiz(){show('Soalan Taman','<h3>Apakah yang pokok berikan kepada kita?</h3>');for(const answer of ['Oksigen dan teduhan','Sampah plastik','Asap kenderaan'])btn(answer,()=>{if(answer==='Oksigen dan teduhan'&&s.nature.length>=3){reward('garden');show('Bagus, Penjelajah Hijau!','<p>Pokok menghasilkan oksigen dan memberi teduhan. Terima kasih kerana menjaga alam.</p>');}else{show('Mari cuba lagi',`<p>${s.nature.length<3?'Terokai sekurang-kurangnya tiga objek alam dahulu.':'Baca fakta pokok dan cuba sekali lagi.'}</p>`);btn('Cuba Semula',gardenQuiz);}});}
 function interact(){if(panel.open)return;const t=nearest(s);if(!t||t.d>100){toast('Dekati penanda bercahaya dahulu atau gunakan Navigasi bantuan.');return;}if(t.portal){changeZone(t.id);return;}const z=s.location.zone;if(z==='plaza'){show('LIBRA BOT','<p>Hai! Selamat datang ke SMARTLIBverse. Saya LIBRA BOT. Jom kita jelajah perpustakaan dan selesaikan misi membaca!</p><p>Kamu berjaya bergerak dan berinteraksi. Portal di bawah membawa ke enam kawasan lain.</p>');if(walked)reward('tutorial');btn('Terima Misi Pertama',()=>{close();toast('Cari dua bahan di Perpustakaan Maya.');});}
  else if(z==='library'){
-  show(t.name,'<p>Bahan demo perpustakaan. Pilih buku untuk membuka bahan bacaan.</p>');
-  books.filter(b=>b.shelf===t.id).forEach(b=>btn(b.title,()=>openBook(b.id)));
-  if(t.id==='alam'){
-   const c=card('ROKET: Keajaiban Ciptaan Allah di Angkasa','Flipbook Sains & Alam · 5 halaman · Bacaan tambahan tanpa XP atau rekod NILAM rasmi.');
-   btn('Buka Flipbook',()=>{window.location.href=new URL('./books/roket-keajaiban/index.html',document.baseURI).href;},c);
-   const kompos=card('KOMPOS: Misi Sisa Menjadi Baja','Komik Sains & Alam · 5 halaman · Aktiviti tanpa markah · Kemajuan disimpan pada pelayar sahaja.');
-   btn('Buka Komik KOMPOS',()=>{window.location.href=new URL('./books/kompos/index.html',document.baseURI).href;},kompos);
-   const collection=card('Koleksi Komik Sains & Fenomena Alam','Baca halaman penuh, cuba aktiviti pilihan dan sambung bacaan mengikut buku.');
-   btn('Jelajah Koleksi Buku',()=>{window.location.href=new URL('./library/flipbooks/index.html',document.baseURI).href;},collection);
-  }
+  if(t.id==='alam'){window.location.href=new URL('./library/flipbooks/index.html',document.baseURI).href;return;}
+  show(t.name,'<p>Pilih buku untuk membaca.</p>');
+  for(const book of books.filter(b=>b.shelf===t.id))btn(book.title,()=>openBook(book.id));
  }
  else if(z==='gallery')openBook(t.id);
  else if(z==='quiz')quizChoice();else if(z==='awards')menu('awards');
