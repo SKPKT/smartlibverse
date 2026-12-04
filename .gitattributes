@@ -5,3 +5,6 @@ library/** text=auto eol=lf
 library/**/*.webp binary
 library/**/*.svg -text
 docs/kompos-protected-baseline.json text eol=lf
+
+# Preserve verified V1.0.1 release bytes on all platforms.
+books/ali-abu-misi-mencari-merah/** -text
