@@ -10,6 +10,7 @@
  let editing = false;
  let fontScale = 1;
  const visited = new Set([0]);
+ try{if(JSON.parse(localStorage.getItem(READ_KEY))?.completed)for(let i=0;i<5;i++)visited.add(i);}catch{}
  const $ = id => document.getElementById(id);
  const reader = $('reader'), page = $('page');
  // These eight source crops cut off pupils before rendering. Use recomposed
@@ -64,7 +65,7 @@
    $('dots').innerHTML=Array.from({length:5},(_,n)=>`<button data-page="${n}" aria-label="Pergi ke halaman ${n+1}" class="${n===index?'active':''}" ${n===index?'aria-current="page"':''}></button>`).join('');
    for(const el of $('dots').querySelectorAll('button'))el.onclick=()=>showPage(Number(el.dataset.page));
    const completed=visited.size===5;
-   $('done').disabled=!completed;
+   
    $('completionHint').textContent=completed?'Semua halaman telah dilawati. Tekan Tamat Membaca.':`${visited.size} / 5 halaman dilawati.`;
    if(!editing)note('Halaman '+(index+1)+' / 5 · Leret atau gunakan butang untuk menyelak.');
  }
@@ -86,7 +87,7 @@
  $('zoomOut').onclick=()=>{fontScale=Math.max(.8,Math.round((fontScale-.1)*10)/10);page.style.setProperty('--scale',fontScale);};
  $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(reader.requestFullscreen)await reader.requestFullscreen();else note('Skrin penuh tidak disokong oleh pelayar ini.');}catch{note('Skrin penuh tidak tersedia. Pembaca masih boleh digunakan.');}};
  document.addEventListener('fullscreenchange',()=>$('fullscreen').setAttribute('aria-pressed',String(document.fullscreenElement===reader)));
- $('done').onclick=()=>{if(visited.size!==5)return;try{localStorage.setItem(READ_KEY,JSON.stringify({completed:true,at:new Date().toISOString(),book:'roket-keajaiban'}));note('Tahniah! Semua lima halaman telah dibaca. Rekod ini disimpan pada pelayar sahaja, bukan dalam NILAM rasmi.');}catch{note('Semua lima halaman telah dibaca. Rekod tidak dapat disimpan dalam pelayar ini.',true);}};
+ window.bindBookFinish($('done'),()=>5-visited.size,()=>{const previous=JSON.parse(localStorage.getItem(READ_KEY)||'{}');if(!previous?.completed)localStorage.setItem(READ_KEY,JSON.stringify({completed:true,at:new Date().toISOString(),book:'roket-keajaiban'}))},'../../library/flipbooks/index.html');
  let touchX=null,touchY=null;
  page.addEventListener('touchstart',e=>{touchX=touchY=null;if(editing||e.touches.length!==1)return;touchX=e.touches[0].clientX;touchY=e.touches[0].clientY;},{passive:true});
  page.addEventListener('touchcancel',()=>{touchX=touchY=null;},{passive:true});

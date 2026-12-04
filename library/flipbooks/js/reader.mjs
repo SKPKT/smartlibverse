@@ -51,6 +51,7 @@ async function start(){
  $('fit-btn').addEventListener('click',fit);$('reset-btn').addEventListener('click',fit);
  $('zoom-in').addEventListener('click',()=>{zoom=Math.min(3,zoom+.25);layout();});$('zoom-out').addEventListener('click',()=>{zoom=Math.max(1,zoom-.25);layout();});
  window.addEventListener('resize',layout);document.fonts?.ready.then(layout);
+ window.bindBookFinish($('done'),()=>book.pages.length-visited.length,()=>{localStorage.setItem('smartlibverse_book_'+id+'_visited_v1',JSON.stringify(visited))},'index.html');
  $('full-btn').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.body.classList.toggle('fallback-fullscreen');}catch{document.body.classList.toggle('fallback-fullscreen');}setTimeout(layout,60);$('full-btn').setAttribute('aria-pressed',String(!!document.fullscreenElement||document.body.classList.contains('fallback-fullscreen')));});
  document.addEventListener('fullscreenchange',()=>{layout();$('full-btn').setAttribute('aria-pressed',String(!!document.fullscreenElement));});
  let touch=null;viewport.addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});

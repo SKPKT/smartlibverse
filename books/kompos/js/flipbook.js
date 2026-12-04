@@ -67,6 +67,7 @@
     $('skip-activity').addEventListener('click',()=>goTo(4));paint();
   }
   $('prev').addEventListener('click',()=>goTo(page-1));$('next').addEventListener('click',()=>goTo(page+1));
+ window.bindBookFinish($('done'),()=>book.pageCount-visited.size,()=>{localStorage.setItem(storageKey,JSON.stringify([...visited].sort()))},'../../library/flipbooks/index.html');
   $('reset-reading').addEventListener('click',()=>{visited.clear();goTo(1);});
   const fullBtn=$('fullscreen-btn');
   function syncFullscreen(){const active=!!document.fullscreenElement||reader.classList.contains('reader-fullscreen');fullBtn.setAttribute('aria-label',active?ui.exitFullscreen:ui.enterFullscreen);fullBtn.setAttribute('aria-pressed',String(active));}

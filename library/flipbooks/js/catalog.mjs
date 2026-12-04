@@ -44,3 +44,7 @@ for(const [input,key] of [[search,'q'],[category,'kategori']]){
 }
 document.querySelector('form').onsubmit=e=>e.preventDefault();
 window.addEventListener('pageshow',render);render();
+if(new URL(location.href).searchParams.get('selesai')==='1'){
+ const notice=el('p','Bacaan selesai. Kemajuan telah disimpan pada pelayar ini.');
+ notice.setAttribute('role','status');grid.before(notice);
+}

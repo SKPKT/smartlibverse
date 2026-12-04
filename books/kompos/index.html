@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/flipbook.css?v=20261122-kompos">
-</head>
+<script src="../../library/flipbooks/js/finish.js"></script></head>
 <body>
   <div class="app-shell" id="reader">
     <header class="app-header">
@@ -20,7 +20,7 @@
         <button id="reset-reading" type="button" class="utility" data-ui-title="resetReadingTitle" data-ui-aria="resetReading">↺ <span class="desktop-only" data-ui="resetReading"></span></button>
       </div>
     </header>
-    <a class="back-link" href="../../world/index.html?zone=library"><span aria-hidden="true">← </span><span data-ui="back"></span></a>
+    <a href="../../library/flipbooks/index.html" style="display:inline-flex;align-items:center;min-height:44px">Rak Buku Digital</a><a class="back-link" href="../../world/index.html?zone=library"><span aria-hidden="true">← </span><span data-ui="back"></span></a>
     <div class="progress-header" data-ui-aria="progress"><span id="page-counter"></span><span id="read-count"></span></div>
     <div class="progress-track" role="progressbar" data-ui-aria="progressLabel" aria-valuemin="0" aria-valuemax="5" aria-valuenow="1" id="reading-progress"><div id="progress-fill"></div></div>
     <p id="reader-status" class="reader-status" role="status" aria-live="polite"></p>
@@ -32,7 +32,7 @@
       <span class="page-position" id="nav-position" aria-live="polite">1 / 5</span>
       <button id="next" class="nav-button next" type="button" data-ui-aria="nextPage"><span data-ui="next"></span> →</button>
     </nav>
-    <footer class="app-footer"><span id="author-credit"></span><span id="publisher-credit"></span></footer>
+    <button type="button" id="done" style="min-height:44px">Tamat Baca</button><p id="finish-status" role="status"></p><footer class="app-footer"><span id="author-credit"></span><span id="publisher-credit"></span></footer>
   </div>
   <noscript>Aktifkan JavaScript untuk membaca komik interaktif ini. Tiada akaun diperlukan.</noscript>
   <script src="book-data.js?v=20261122-kompos"></script>
