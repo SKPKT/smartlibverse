@@ -87,7 +87,7 @@ export async function inspectRoket(page,base,width){
   if(i<4){if(i===1)await page.keyboard.press('ArrowRight');else if(i===2)await page.keyboard.press('PageDown');else await page.locator('#next').click();}
  }
  assert.equal(seen.size,20,'Twenty illustrations are used; the supplied extra engine art is also retained in the build');
- await page.locator('#done').click();await page.getByRole('status').getByText(/Tahniah!/).waitFor();
+ await page.locator('#done').click();await page.waitForURL('**/index.html?selesai=1');await page.goto(url);await page.getByRole('button',{name:'Pergi ke halaman 5',exact:true}).click();
  const completed=await page.evaluate(()=>JSON.parse(localStorage.getItem('smartlibverse_roket_read_v1')));
  assert.equal(completed.completed,true);assert.equal(completed.book,'roket-keajaiban');
 
@@ -107,7 +107,7 @@ export async function inspectRoket(page,base,width){
  await page.locator('#editToggle').click();const field=page.getByRole('textbox',{name:'Sunting teks: ROKET',exact:true});
  await field.fill('ROKET UJIAN');await field.press('ArrowRight');await pageNumber(page,1);
  assert.equal((await page.evaluate(()=>JSON.parse(localStorage.getItem('smartlibverse_roket_edits_urbanist_v1')))).pages[0].title,'ROKET UJIAN');
- await page.reload();await pageNumber(page,1);await page.locator('#page h2').getByText('ROKET UJIAN',{exact:true}).waitFor();assert(await page.locator('#done').isDisabled());
+ await page.reload();await pageNumber(page,1);await page.locator('#page h2').getByText('ROKET UJIAN',{exact:true}).waitFor();assert(await page.locator('#done').isEnabled());
  const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#exportBtn').click()]);
  assert.equal(download.suggestedFilename(),'ROKET_Teks_Urbanist_Editable.json');
  const exported=await readFile(await download.path(),'utf8'),data=JSON.parse(exported);assert.equal(data.pages[0].title,'ROKET UJIAN');assert.equal(data.pages.length,5);

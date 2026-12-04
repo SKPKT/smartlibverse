@@ -34,8 +34,8 @@ test('KOMPOS packages the exact 23 supplied WebP illustrations/materials and exc
 test('KOMPOS is linked only from the library science catalog and resolves correctly below the Pages project prefix',async()=>{
  const main=fs.readFileSync(path.join(root,'js/main.mjs'),'utf8');
  const library=main.slice(main.indexOf("else if(z==='library')"),main.indexOf("else if(z==='gallery')"));
- assert.match(library,/Buka Komik KOMPOS/);assert.match(library,/books.filter\(b=>b.shelf===t.id\)/);
- assert.equal((main.match(/books\/kompos\/index\.html/g)||[]).length,1);
+ assert(library.includes("./library/flipbooks/index.html"));assert.match(library,/books.filter\(b=>b.shelf===t.id\)/);
+ assert.equal((fs.readFileSync(path.join(root,"library/flipbooks/js/catalog.mjs"),"utf8").match(/books\/kompos\/index\.html/g)||[]).length,1);
  const base=new URL('../','https://skpkt.github.io/smartlibverse/world/index.html?zone=library');
  assert.equal(new URL('./books/kompos/index.html',base).href,'https://skpkt.github.io/smartlibverse/books/kompos/index.html');
  const html=fs.readFileSync(path.join(app,'index.html'),'utf8');assert.match(html,/\.\.\/\.\.\/world\/index\.html\?zone=library/);

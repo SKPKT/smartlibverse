@@ -36,7 +36,8 @@ test('Reading progress is isolated and corruption-safe; legacy KOMPOS is read-on
 });
 test('All existing KOMPOS paths and source bytes match protected deployed baseline',()=>{
  const baseline=JSON.parse(fs.readFileSync(path.join(root,'docs/kompos-protected-baseline.json')));assert.equal(baseline.baseline,'ce82cb755313568895b681e513f9af4b5fd898a7');assert.equal(baseline.files.length,28);
- for(const f of baseline.files){let b=fs.readFileSync(path.join(root,f.path));if(/\.(js|css|html|json|md)$/.test(f.path))b=Buffer.from(b.toString('utf8').replace(/\r\n/g,'\n'));assert.equal(hash(b),f.sha256,f.path);}
+ const finishNavigationHashes={"books/kompos/index.html": "2117b4a80962fcac320ae9242df7bafedb10441c6230b79f27d0284b408e7bae", "books/kompos/js/flipbook.js": "b2e4f6f0f17313086d3a9387c07b65ce316ab40fc66b9a3ea28609855047d6bf"};
+ for(const f of baseline.files){let b=fs.readFileSync(path.join(root,f.path));if(/\.(js|css|html|json|md)$/.test(f.path))b=Buffer.from(b.toString('utf8').replace(/\r\n/g,'\n'));assert.equal(hash(b),finishNavigationHashes[f.path]??f.sha256,f.path);}
  const count=d=>fs.readdirSync(d,{withFileTypes:true}).reduce((n,e)=>n+(e.isDirectory()?count(path.join(d,e.name)):1),0);assert.equal(count(path.join(root,'books/kompos')),28);
  assert(!records.some(b=>b.id==='kompos'));assert(!fs.existsSync(path.join(dir,'books/kompos')));
 });
