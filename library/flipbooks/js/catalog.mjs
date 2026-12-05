@@ -1,27 +1,95 @@
-import {assetUrl,isLocalReview} from './model.mjs';
-import {visitedPages,legacyKomposProgress} from './progress.mjs';
-const base=new URL('../',import.meta.url),records=window.SMARTLIB_CATALOG;
-const grid=document.querySelector('#catalog'),search=document.querySelector('#search'),category=document.querySelector('#category');
-let storage;try{storage=localStorage;}catch{storage={getItem:()=>null};}
-const el=(tag,text,cls)=>{const node=document.createElement(tag);if(text)node.textContent=text;if(cls)node.className=cls;return node;};
-function render(){
- grid.replaceChildren();const query=search.value.trim().toLocaleLowerCase('ms');
- const legacy=[...document.querySelectorAll('.legacy-card')];
- for(const card of legacy)card.hidden=!!category.value&&category.value!=='Sains'||!card.textContent.toLocaleLowerCase('ms').includes(query);
- const legacyCount=legacy.filter(c=>!c.hidden).length;document.querySelector('.legacy-section').hidden=legacyCount===0;
- const shown=records.filter(b=>(!category.value||b.category===category.value)&&`${b.title} ${b.author} ${b.series}`.toLocaleLowerCase('ms').includes(query));
- for(const b of shown){
-  const c=el('article',null,'book-card');c.dataset.book=b.id;
-  const draft=b.status!=='published',review=isLocalReview(new URL(location.href));
-  if(!draft||review){const a=el('a',null,'cover-link');a.href=`reader.html?book=${b.id}${draft?'&review=1':''}`;a.setAttribute('aria-label',`Baca ${b.title}`);const img=el('img');img.className='book-cover';img.src=assetUrl(b.id,b.cover,base);img.alt=`Kulit buku ${b.title}`;img.loading='lazy';a.append(img);c.append(a);}else c.append(el('div','Draf · Semakan visual diperlukan','draft-cover'));
-  c.append(el('span',`${b.category} · ${b.pages} halaman`,'eyebrow'),el('h2',b.title),el('p',b.series),el('p',`Penulis: ${b.author}`),el('p',`Penerbit: ${b.publisher||'Belum dinyatakan dalam sumber'}`));
-  if(draft)c.append(el('span','MENUNGGU SEMAKAN PENGGUNA','draft-badge'),el('p',b.reviewReason));
-  else c.append(el('p',`${visitedPages(storage,b.id,b.pages).length}/${b.pages} halaman telah dibuka`,'book-progress'));
-  if(!draft||review){const a=el('a',draft?'Pratonton draf tempatan':'Baca Buku ›','read-link');a.href=`reader.html?book=${b.id}${draft?'&review=1':''}`;c.append(a);}
-  grid.append(c);
- }
- if(!shown.length)grid.append(el('p',legacyCount?'Buku sedia ada yang sepadan ditunjukkan di bawah.':'Tiada buku sepadan. Cuba carian atau kategori lain.','empty-state'));
- document.querySelector('#catalog-status').textContent=`${shown.length} buku baharu · ${legacyCount} buku sedia ada · ${shown.filter(b=>b.status==='published').length} buku baharu tersedia untuk dibaca`;
- document.querySelector('#kompos-progress').textContent=`${legacyKomposProgress(storage)}/5 halaman telah dibuka · Buka pembaca asal ›`;
+import {assetUrl, isLocalReview} from './model.mjs';
+import {visitedPages, legacyKomposProgress} from './progress.mjs';
+
+const base = new URL('../', import.meta.url);
+const grid = document.querySelector('#catalog');
+const search = document.querySelector('#search');
+const category = document.querySelector('#category');
+let storage;
+try { storage = localStorage; } catch { storage = {getItem: () => null}; }
+
+const legacyBooks = [
+  {id:'roket', title:'ROKET: Keajaiban Ciptaan Allah di Angkasa', category:'Sains', pages:5,
+    cover:'../../books/roket-keajaiban/art/cover-hero.webp', href:'../../books/roket-keajaiban/index.html'},
+  {id:'kompos', title:'KOMPOS: Misi Sisa Menjadi Baja', category:'Kelestarian', pages:5,
+    author:'Syahida Suffian', publisher:'Pusat Sumber SKPK Taiping',
+    cover:'../../books/kompos/assets/illustrations/kulit-cerita.webp', href:'../../books/kompos/index.html'}
+];
+const shelf = [...new Map([...legacyBooks, ...window.SMARTLIB_CATALOG].map(book => [book.id, book])).values()];
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text) node.textContent = text;
+  if (className) node.className = className;
+  return node;
 }
-search.addEventListener('input',render);category.addEventListener('change',render);document.querySelector('form').addEventListener('submit',e=>e.preventDefault());window.addEventListener('pageshow',render);render();
+function readCount(book) {
+  if (book.id === 'kompos') return legacyKomposProgress(storage);
+  if (book.id === 'roket') {
+    try {
+      const saved = JSON.parse(storage.getItem('smartlibverse_roket_read_v1'));
+      if (saved?.completed) return book.pages;
+      const seen = Array.isArray(saved?.visited) ? saved.visited : [];
+      return new Set(seen.filter(i => Number.isInteger(i) && i >= 0 && i < book.pages)).size;
+    } catch { return 0; }
+  }
+  return visitedPages(storage, book.id, book.pages).length;
+}
+function renderCard(book) {
+  const card = element('article', '', 'book-card');
+  card.dataset.book = book.id;
+  const draft = !book.href && book.status !== 'published';
+  if (draft && !isLocalReview(new URL(location.href))) {
+    card.append(element('h2', book.title), element('p', book.reviewReason || 'Menunggu semakan'));
+    return card;
+  }
+  const href = book.href || ('reader.html?book=' + encodeURIComponent(book.id) + (draft ? '&review=1' : ''));
+  const cover = element('a', '', 'cover-link');
+  cover.href = href;
+  cover.setAttribute('aria-label', 'Baca ' + book.title);
+  const img = element('img', '', 'book-cover');
+  img.loading = 'lazy';
+  img.alt = 'Kulit buku ' + book.title;
+  img.addEventListener('error', () => cover.replaceChildren(element('span', 'Kulit buku belum tersedia.')), {once:true});
+  img.src = book.href ? book.cover : assetUrl(book.id, book.cover, base);
+  cover.append(img);
+  card.append(cover, element('h2', book.title), element('p', book.category + ' · ' + book.pages + ' halaman'));
+  if (book.series && book.series !== book.category) card.append(element('small', book.series));
+  if (book.author) card.append(element('small', 'Penulis: ' + book.author));
+  if (book.publisher) card.append(element('small', 'Penerbit: ' + book.publisher));
+  card.append(element('p', readCount(book) + '/' + book.pages + ' halaman', 'book-progress'));
+  const read = element('a', draft ? 'Pratonton draf tempatan' : 'Baca Buku', 'read-link');
+  read.href = href;
+  card.append(read);
+  return card;
+}
+function render() {
+  const query = search.value.trim().toLocaleLowerCase('ms');
+  const shown = shelf.filter(book => (!category.value || category.value === book.category)
+    && [book.title, book.author, book.series].join(' ').toLocaleLowerCase('ms').includes(query));
+  grid.replaceChildren(...shown.map(renderCard));
+  if (!shown.length) grid.append(element('p', 'Tiada buku sepadan.', 'empty-state'));
+  document.querySelector('#catalog-status').textContent = shown.length + ' buku';
+}
+for (const [input, key] of [[search, 'q'], [category, 'kategori']]) {
+  input.value = new URL(location.href).searchParams.get(key) || '';
+  input.addEventListener(input === search ? 'input' : 'change', () => {
+    const url = new URL(location.href);
+    if (input.value) url.searchParams.set(key, input.value);
+    else url.searchParams.delete(key);
+    history.replaceState(null, '', url);
+    render();
+  });
+}
+document.querySelector('form').addEventListener('submit', e => e.preventDefault());
+window.addEventListener('pageshow', render);
+render();
+try {
+  const finishedHere = sessionStorage.getItem('smartlibverse_shelf_finished') === '1';
+  sessionStorage.removeItem('smartlibverse_shelf_finished');
+  if (finishedHere && new URL(location.href).searchParams.get('selesai') === '1') {
+    const notice = element('p', 'Bacaan selesai. Kemajuan telah disimpan pada pelayar ini.');
+    notice.setAttribute('role', 'status');
+    grid.before(notice);
+  }
+} catch { /* Browsing the bookshelf works without session storage. */ }

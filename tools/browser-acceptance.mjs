@@ -31,7 +31,7 @@ async function inspectWorld(page,zone,width){
  if(zone==='library'){
   await page.waitForFunction(()=>window.SMARTLIBverseWorldQA.inspect().stations.every(s=>s.status==='ready'));
   await page.getByText('Navigasi bantuan · Mod Mudah',{exact:true}).click();
-  for(const [id,label,book]of [['cerita','Cerita Bergambar','Sahabat di Taman'],['alam','Sains & Alam','Pengembaraan Si Kancil'],['umum','Pengetahuan','Misteri Buku Bercahaya']]){
+  for(const [id,label,book]of [['cerita','Cerita Bergambar','Sahabat di Taman'],['cerita','Cerita Bergambar','Pengembaraan Si Kancil'],['umum','Pengetahuan','Misteri Buku Bercahaya']]){
    await page.locator('#destinations').getByRole('button',{name:label,exact:true}).click();
    await page.waitForFunction(id=>window.SMARTLIBverseWorldQA.inspect().active===id,id);
    await page.locator('#interact').click();await page.getByRole('heading',{name:label,exact:true}).waitFor();
@@ -40,14 +40,14 @@ async function inspectWorld(page,zone,width){
   }
   await page.locator('#destinations').getByRole('button',{name:'Sains & Alam',exact:true}).click();
   await page.waitForFunction(()=>window.SMARTLIBverseWorldQA.inspect().active==='alam');await page.locator('#interact').click();
-  await page.getByRole('heading',{name:'ROKET: Keajaiban Ciptaan Allah di Angkasa',exact:true}).waitFor();
-  await page.getByRole('button',{name:'Buka Flipbook',exact:true}).click();
+
+  await page.locator('[data-book="roket"] .read-link').click();
   await inspectRoket(page,base,width);
   await page.getByText('Navigasi bantuan · Mod Mudah',{exact:true}).click();
   await page.locator('#destinations').getByRole('button',{name:'Sains & Alam',exact:true}).click();
   await page.waitForFunction(()=>window.SMARTLIBverseWorldQA.inspect().active==='alam');await page.locator('#interact').click();
-  await page.getByRole('heading',{name:'KOMPOS: Misi Sisa Menjadi Baja',exact:true}).waitFor();
-  await page.getByRole('button',{name:'Buka Komik KOMPOS',exact:true}).click();
+
+  await page.locator('[data-book="kompos"] .read-link').click();
   await inspectKompos(page,base,width);
   await page.emulateMedia({reducedMotion:'reduce'});await frame(page);
   const frozen=await page.evaluate(()=>window.SMARTLIBverseWorldQA.inspect());assert.equal(frozen.particles,0);assert(frozen.stations.every(s=>s.bob===0));

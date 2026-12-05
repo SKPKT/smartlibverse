@@ -35,7 +35,7 @@ async function start(){
  function saveEdits(){edits.pages[page]=[...$('page-text').children].map(n=>n.textContent.trim()).filter(Boolean);if(!edits.pages[page].length)edits.pages[page]=structuredClone(defaults.pages[page]);try{validateEdits(edits,id,book.pages.length);storage.setItem(editKey,JSON.stringify(edits));$('edit-status').textContent='Teks pendamping disimpan pada pelayar ini.';}catch{$('edit-status').textContent='Teks belum disimpan. Semak panjang dan kandungan teks.';}}
  function renderText(){const target=$('page-text');target.replaceChildren();for(const text of edits.pages[page]){const p=document.createElement('p');p.className='text-line';p.textContent=text;p.contentEditable=String(editing);if(editing){p.setAttribute('role','textbox');p.setAttribute('aria-label','Teks pendamping boleh disunting');}p.addEventListener('blur',saveEdits);p.addEventListener('paste',e=>{if(!editing)return;e.preventDefault();const text=e.clipboardData.getData('text/plain');const s=getSelection();if(s?.rangeCount){const r=s.getRangeAt(0);r.deleteContents();r.insertNode(document.createTextNode(text));}});target.append(p);}}
  async function go(n){
-  if(n<0||n>=book.pages.length)return;if(editing)saveEdits();const current=++token;page=n;zoom=1;
+  if(n<0||n>=book.pages.length)return;if(editing)saveEdits();const current=++token;$('done').disabled=true;page=n;zoom=1;
   const p=book.pages[n],safety=id==='banjir'&&n===4?textLines(p.text.notes).join(' '):id==='gempa-bumi'&&n<2?textLines(book.pages[0].text.note).join(' '):'';
   $('safety-note').hidden=!safety;$('safety-note').textContent=safety;document.body.dataset.page=String(n+1);$('page-title').textContent=p.title;img.alt=p.alt;window.scrollTo({top:0,behavior:'instant'});
   img.src=assetUrl(id,p.image,base);await img.decode();if(current!==token)return;
@@ -44,13 +44,14 @@ async function start(){
   $('position').textContent=`${n+1} / ${book.pages.length}`;$('prev-page').disabled=n===0;$('next-page').disabled=n===book.pages.length-1;
   $('progress-bar').setAttribute('aria-valuemax',book.pages.length);$('progress-bar').setAttribute('aria-valuenow',visited.length);$('progress-fill').style.width=`${visited.length/book.pages.length*100}%`;
   $('completion').textContent=visited.length===book.pages.length?'✓ Tahniah! Semua halaman telah dibuka. Anda boleh membaca semula atau kembali ke koleksi.':'';
-  document.body.dataset.ready='true';
+  $('done').disabled=false;document.body.dataset.ready='true';
  }
  const safeGo=n=>go(n).catch(()=>{$('page-title').textContent='Ilustrasi belum dapat dimuatkan. Cuba semula.';});
  $('prev-page').addEventListener('click',()=>safeGo(page-1));$('next-page').addEventListener('click',()=>safeGo(page+1));
  $('fit-btn').addEventListener('click',fit);$('reset-btn').addEventListener('click',fit);
  $('zoom-in').addEventListener('click',()=>{zoom=Math.min(3,zoom+.25);layout();});$('zoom-out').addEventListener('click',()=>{zoom=Math.max(1,zoom-.25);layout();});
  window.addEventListener('resize',layout);document.fonts?.ready.then(layout);
+ window.bindBookFinish($('done'),()=>book.pages.length-visited.length,()=>{localStorage.setItem('smartlibverse_book_'+id+'_visited_v1',JSON.stringify(visited))},'index.html');
  $('full-btn').addEventListener('click',async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else if(document.documentElement.requestFullscreen)await document.documentElement.requestFullscreen();else document.body.classList.toggle('fallback-fullscreen');}catch{document.body.classList.toggle('fallback-fullscreen');}setTimeout(layout,60);$('full-btn').setAttribute('aria-pressed',String(!!document.fullscreenElement||document.body.classList.contains('fallback-fullscreen')));});
  document.addEventListener('fullscreenchange',()=>{layout();$('full-btn').setAttribute('aria-pressed',String(!!document.fullscreenElement));});
  let touch=null;viewport.addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null;},{passive:true});

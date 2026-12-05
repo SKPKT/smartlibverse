@@ -19,7 +19,7 @@ test('Station identities, books and safe approach points survive the new visual 
   assert.deepEqual(objects.map(o=>o[0]),['cerita','alam','umum']);
   assert.deepEqual(objects.map(o=>o.slice(2,4)),[[250,270],[500,246],[750,270]]);
   for(const target of targets(s).filter(t=>!t.portal)){
-    assert.equal(books.filter(b=>b.shelf===target.id).length,1);
+    assert.equal(books.filter(b=>b.shelf===target.id).length,({cerita:2,alam:0,umum:1})[target.id]);
     assert.equal(collision(target.x,target.y,objects),false);
     const route=assistedRoute(s.location,target,objects);assert(route.length);
     let last=s.location;for(const next of route){for(let i=0;i<=100;i++)assert.equal(collision(last.x+(next.x-last.x)*i/100,last.y+(next.y-last.y)*i/100,objects),false);last=next;}

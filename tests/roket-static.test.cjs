@@ -69,7 +69,7 @@ test('Science shelf links to the flipbook at the actual GitHub Pages subpath wit
  const main=fs.readFileSync(path.join(root,'js/main.mjs'),'utf8');
  assert.match(main,/if\(t.id==='alam'\)/);
  assert.match(main,/books.filter\(b=>b.shelf===t.id\)/);
- assert.match(main,/new URL\('\.\/books\/roket-keajaiban\/index.html',document.baseURI\)/);
+ assert(fs.readFileSync(path.join(root,"library/flipbooks/js/catalog.mjs"),"utf8").includes("../../books/roket-keajaiban/index.html"));
  const base=new URL('../','https://skpkt.github.io/smartlibverse/world/index.html?zone=library');
  assert.equal(new URL('./books/roket-keajaiban/index.html',base).href,'https://skpkt.github.io/smartlibverse/books/roket-keajaiban/index.html');
  assert.equal(new URL('../../world/index.html?zone=library','https://skpkt.github.io/smartlibverse/books/roket-keajaiban/').href,'https://skpkt.github.io/smartlibverse/world/index.html?zone=library');

@@ -1,0 +1,632 @@
+<!doctype html><html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SMARTLIBverse — Misi Mencari Merah V1.8.5 Landskap</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{color-scheme:dark;font-family:'Trebuchet MS','Segoe UI',Arial,sans-serif;background:#06172d;color:#f5fbff}*{box-sizing:border-box}body{margin:0;background:linear-gradient(135deg,#17375d,#061327);min-height:100dvh}.wrap{width:min(1200px,100%);margin:auto;padding:8px 10px 18px}.header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}.header h1{font-size:clamp(19px,3vw,29px);margin:3px 0}.header p{margin:0;color:#b8e8ff;font-size:12px}.chip{border:1px solid #72dcf5;background:#184471;padding:7px 14px;border-radius:30px;font-weight:800;color:#ffe6a4}button{font:inherit;font-weight:750;border:1px solid #81dff7;background:#184b79;color:#fff;border-radius:13px;padding:9px 13px;cursor:pointer;touch-action:manipulation;min-height:43px}button:focus-visible{outline:3px solid #ffd66d}button:disabled{opacity:.4;cursor:not-allowed}.stage{position:relative;overflow:hidden;border:3px solid #62d6ed;border-radius:16px;background:#16324d;isolation:isolate}.stage canvas{display:block;width:100%;height:auto;aspect-ratio:1672/941;image-rendering:pixelated;touch-action:none}.mission{position:absolute;top:10px;left:10px;border:1px solid #7fe9ff;border-radius:12px;padding:7px 10px;background:#071c3dde;max-width:47%;font-size:clamp(9px,1.45vw,15px);pointer-events:none}.mission b{color:#ffe18b}.tools{position:absolute;top:10px;right:10px;display:flex;gap:7px}.tools button{font-size:12px;padding:6px 9px;min-height:36px}.joy{position:absolute;bottom:8px;left:10px;width:clamp(85px,13vw,130px);aspect-ratio:1;border-radius:50%;border:2px solid #a4efff9c;background:#0e3358bf;display:grid;place-items:center;touch-action:none;user-select:none;z-index:3}.joy .nub{width:43%;height:43%;border-radius:50%;background:radial-gradient(circle at 30% 30%,#adfaff,#238bdd);border:2px solid #e3f9ff;box-shadow:0 2px 8px #0008}.joy:before{content:'▲';position:absolute;top:2px;font-size:12px;color:#e6faff}.interact{position:absolute;right:10px;bottom:13px;background:#12517ee6;z-index:3}.guide{position:absolute;right:2%;top:17%;width:min(47%,450px);display:flex;flex-direction:row-reverse;align-items:flex-start;gap:6px;z-index:5;pointer-events:none}.guide.hidden{display:none}.guide img{display:block;width:clamp(42px,11vw,95px);height:auto;object-fit:contain;filter:drop-shadow(0 3px 7px #002b53);animation:bob 2s ease-in-out infinite}.bubble{background:#0c2a4ef2;border:2px solid #7de9ff;border-radius:15px;color:#fff;padding:9px 12px;box-shadow:0 7px 20px #00172dc7;position:relative;max-width:calc(100% - 45px);pointer-events:auto}.bubble:after{content:'';position:absolute;right:-10px;top:19px;border-width:8px 0 8px 10px;border-style:solid;border-color:transparent transparent transparent #7de9ff}.bubble strong{color:#ffe08a;display:block;font-size:clamp(10px,1.55vw,14px)}.bubble p{margin:4px 0 8px;font-size:clamp(11px,1.6vw,16px);line-height:1.35}.bubble button{min-height:31px;padding:3px 10px;font-size:clamp(10px,1.4vw,13px);background:#286b9d}.char-bubble{position:absolute;top:28%;left:25%;z-index:4;background:#12365de8;border:2px solid #ffe296;border-radius:13px;padding:10px 13px;max-width:44%;box-shadow:0 7px 16px #0028}.char-bubble.hidden{display:none}.char-bubble strong{color:#ffe296}.char-bubble p{margin:3px 0 8px;font-size:clamp(11px,1.7vw,17px)}.char-bubble button{font-size:12px;min-height:32px;padding:5px 10px}.shade{position:absolute;inset:0;background:#021529b9;display:flex;align-items:center;justify-content:center;z-index:8;padding:10px}.shade.hidden{display:none}.trace-card{background:#102d52;border:2px solid #79e7ff;border-radius:16px;width:min(690px,96%);max-height:96%;overflow:auto;padding:10px 14px;box-shadow:0 10px 30px #000b}.trace-head{display:flex;align-items:center;justify-content:space-between;gap:6px}.trace-head h2{font-size:clamp(15px,2vw,21px);margin:3px}.trace-head p{color:#d3edff;margin:3px;font-size:12px}.traces{display:flex;gap:10px;justify-content:center}.trace-box{width:min(46%,250px);background:#eaf5ff;color:#13294f;border:2px solid #b7dfff;border-radius:12px;padding:5px;text-align:center}.trace-box h3{margin:0;font-size:14px}.trace-box canvas{width:100%;height:auto;aspect-ratio:1;display:block;touch-action:none;background:#fff;border-radius:8px}.trace-box.done{border-color:#43d599;box-shadow:0 0 0 3px #43d59944}.trace-controls{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin-top:10px}.trace-controls button{font-size:12px;min-height:38px;padding:7px 11px}.statusline{color:#ffe3a3;text-align:center;font-size:13px;margin:8px 0 0;min-height:20px}.below{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 2px;font-size:13px}.below .controls{display:flex;gap:6px;flex-wrap:wrap}.below .controls button{padding:6px 10px;font-size:12px}.badge{font-weight:700;color:#ffe29a}.tip{color:#bcdcf0;font-size:12px;margin:4px 0}.confetti{position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden}.piece{position:absolute;width:8px;height:12px;top:-20px;animation:fall var(--duration) ease-in forwards;transform:rotate(var(--rotate));background:var(--color)}@keyframes fall{to{transform:translate(var(--drift),110vh) rotate(770deg);opacity:.1}}@keyframes bob{50%{transform:translateY(-5px)}}.hidden{display:none!important}
+@media(max-width:650px){.wrap{padding:5px}.header h1{font-size:17px}.stage{border-width:2px;border-radius:8px}.mission{top:4px;left:4px;padding:3px 5px;font-size:9px}.tools{top:4px;right:4px;gap:3px}.tools button{min-height:25px;padding:2px 5px;font-size:10px}.joy{width:76px;bottom:4px;left:4px}.interact{right:4px;bottom:4px;min-height:32px;padding:5px 7px;font-size:10px}.guide{right:3%;top:18%;width:63%}.guide img{width:48px}.bubble{padding:5px 7px;border-radius:9px}.bubble p{font-size:10px;margin:2px 0 4px}.bubble button{font-size:11px;min-height:36px;padding:6px 8px}.char-bubble{top:16%;left:19%;max-width:65%;padding:5px 8px}.char-bubble p{font-size:11px}.char-bubble button{font-size:11px;min-height:36px;padding:6px 8px}.shade{padding:3px}.trace-card{width:99%;max-height:100%;padding:5px 7px;border-radius:8px}.trace-head h2{font-size:14px}.trace-head p{font-size:10px}.trace-box h3{font-size:11px}.traces{gap:5px}.trace-controls{gap:4px;margin-top:4px}.trace-controls button{min-height:28px;padding:3px 7px;font-size:10px}.statusline{font-size:11px;margin:3px 0}.below{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.guide img,.piece{animation:none!important}}
+
+/* V1.6.3: full-height touch-safe tracing, one letter per step */
+#tracing.shade{position:fixed!important;inset:0!important;z-index:1000!important;display:flex;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));background:#03152be8;overflow-y:auto}
+#tracing.shade.hidden{display:none!important}
+#tracing .trace-card{width:min(490px,100%);max-height:calc(100dvh - 18px);overflow-y:auto;overscroll-behavior:contain;padding:12px;border-radius:15px;flex-shrink:1}
+#tracing .traces{display:block}
+#tracing .trace-box{width:min(100%,360px);margin:0 auto;padding:8px}
+#tracing .trace-box canvas{width:min(100%,min(46dvh,320px));height:auto;margin:auto;touch-action:none}
+#tracing .trace-box.step-hidden{display:none!important}
+#tracing .trace-step{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:7px 0;font-weight:800;color:#ffdf88}
+#tracing .trace-step button{min-height:42px}
+#tracing .trace-head h2{font-size:clamp(17px,4vw,22px)}
+#tracing .trace-head p{font-size:clamp(12px,3vw,14px)}
+#tracing .trace-box h3{font-size:18px;margin:4px 0 8px}
+#tracing .trace-controls button{font-size:13px;min-height:44px;padding:8px 10px}
+#tracing .statusline{font-size:clamp(13px,3vw,16px);min-height:32px}
+@media(max-height:570px){#tracing .trace-card{max-height:calc(100dvh - 12px)}#tracing .trace-box canvas{width:min(100%,min(48dvh,250px))}#tracing .trace-head p{display:none}}
+
+/* V1.6.4 — matching typography to SMARTLIBverse main plaza.
+   Plaza CSS uses Trebuchet MS / Segoe UI / Arial for UI, and
+   canvas text uses Urbanist 600. Character and guidance dialogues
+   use Urbanist with graceful offline fallbacks. */
+:root { --plaza-ui-font:'Trebuchet MS','Segoe UI',Arial,sans-serif;
+        --plaza-story-font:'Urbanist','Trebuchet MS','Segoe UI',Arial,sans-serif; }
+html,body,button { font-family:var(--plaza-ui-font); }
+.header h1,.chip,.mission b,.char-bubble strong,.char-bubble p,
+.guide .bubble strong,.guide .bubble p,.trace-head h2,.trace-box h3,
+.statusline { font-family:var(--plaza-story-font); }
+.header h1 {font-weight:900;letter-spacing:.015em;line-height:1.15;}
+.char-bubble p,.guide .bubble p {font-weight:600;letter-spacing:.005em;}
+.char-bubble strong,.guide .bubble strong,.trace-head h2 {font-weight:800;}
+@media(max-width:600px){.header h1{font-size:clamp(18px,4.8vw,26px)}
+.char-bubble p,.guide .bubble p{line-height:1.4}}
+
+/* V1.7: separate hidden-object sprite, accessible target and contextual highlighting */
+#inspectBtn{font-family:Urbanist,'Trebuchet MS',sans-serif;min-height:48px;background:#145981;border:2px solid #ffdb72;color:#fff;box-shadow:0 2px 12px #071b39a3}
+#inspectBtn[hidden]{display:none!important}
+.object-guide{font-family:Urbanist,'Trebuchet MS',sans-serif;font-size:clamp(12px,1.7vw,17px);color:#eaf7ff;margin:6px 0 2px}
+@media(max-width:650px){#inspectBtn{width:100%;min-height:50px;font-size:15px}.object-guide{line-height:1.4}.below .controls{width:100%}}
+
+/* === V1.8.0 Landscape-first design, preserving V1.7.2 tracing engine === */
+:root{--land-ui:#081c3d;--land-border:#70e3f9}
+body{overflow-x:hidden;background:radial-gradient(ellipse at 50% -10%,#194f84,#061327 70%)}
+.wrap{max-width:1500px;margin:auto;padding:6px max(7px,env(safe-area-inset-right)) 8px max(7px,env(safe-area-inset-left))}
+.header{flex-wrap:nowrap;min-height:39px;margin-bottom:5px;gap:7px}
+.header h1{font-size:clamp(16px,2.35vw,28px);line-height:1.1;margin:1px 0 2px}
+.header p{font-size:clamp(9px,1.1vw,13px)}
+.header .chip{white-space:nowrap;padding:6px 9px;font-size:clamp(11px,1.25vw,16px)}
+.stage{width:min(100%,calc((100dvh - 124px)*1672/941));margin-inline:auto;box-shadow:0 0 0 2px #072347,0 0 24px #12c6f533}
+.stage canvas{width:100%;height:auto;aspect-ratio:1672 / 941;object-fit:contain}
+.mission{max-width:37%;font-size:clamp(10px,1.25vw,15px)}
+.tools button{background:#0e3a6adf}
+.joy{width:clamp(75px,10vw,130px);bottom:9px;left:10px}
+.interact{bottom:10px;right:10px;min-height:43px}
+.guide{max-width:36%;right:2%;top:13%;width:36%}
+.guide img{width:clamp(46px,6.5vw,84px)}
+.bubble{max-width:calc(100% - 49px);padding:7px 10px}
+.bubble p{font-size:clamp(11px,1.2vw,15px)}
+.char-bubble{max-width:39%;top:17%;left:24%}
+.below{justify-content:center;gap:9px;max-width:1500px;margin:auto;padding:6px 0}
+.below .controls{justify-content:center;gap:5px}
+.below .controls button{font-size:clamp(10px,1.1vw,13px);min-height:37px;padding:5px 9px}
+.object-guide{margin:4px auto 0;max-width:1100px;text-align:center;font-size:clamp(11px,1.15vw,14px)}
+.tip{font-size:10px;text-align:center;margin:2px 0}
+.orientation-notice{display:none;margin:5px 0 7px;padding:9px 11px;border:1px solid #7ee6ff;border-radius:12px;background:#113e68;color:#f7e6ac;font-family:Urbanist,'Trebuchet MS',sans-serif;font-size:14px;line-height:1.3}
+@media (orientation:portrait) and (max-width:850px){.orientation-notice{display:block}.stage{width:100%}.header{flex-wrap:wrap}.header h1{font-size:18px}.mission{max-width:52%}.guide{width:60%;max-width:60%}.char-bubble{max-width:57%}.object-guide{line-height:1.35}}
+@media (orientation:landscape) and (max-height:540px){
+ .wrap{padding-top:2px;padding-bottom:2px}.header{min-height:30px;margin-bottom:3px}.header h1{font-size:clamp(14px,2.5vw,20px)}.header p{font-size:10px}.header .chip{font-size:11px;padding:4px 9px}
+ .stage{width:min(100%,calc((100dvh - 108px)*1672/941));border-width:2px}
+ .below{padding:2px 0}.below .controls button{min-height:30px;padding:3px 7px}.object-guide{margin:3px 0;font-size:11px}.tip{display:none}
+ .mission{top:5px;left:5px;padding:4px 7px}.tools{top:5px;right:5px}.tools button{min-height:30px;font-size:11px;padding:4px 7px}
+ .guide{top:16%;right:2%;width:43%;max-width:43%}.guide img{width:clamp(39px,6vw,62px)}.bubble p{font-size:11px}.bubble button{min-height:27px}
+ .joy{width:clamp(65px,12vh,98px)}.interact{min-height:36px}
+}
+/* Tracing mode — true 2-column layout on landscape. Avoid accidental horizontal scrolling. */
+#tracing.shade{position:fixed!important;inset:0!important;display:flex;align-items:center;justify-content:center;padding:max(5px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#03142deb;overflow:hidden;z-index:1000}
+#tracing.shade.hidden{display:none!important}
+#tracing .trace-card{width:min(920px,100%);height:auto;max-height:calc(100dvh - 12px);overflow-y:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.9fr);grid-template-areas:'head head' 'art step' 'art state' 'art controls';grid-template-rows:auto auto auto 1fr;column-gap:clamp(8px,2vw,22px);row-gap:5px;padding:clamp(8px,1.4vw,16px);align-items:start;border:2px solid #7cecff}
+#tracing .trace-head{grid-area:head;min-width:0;align-items:center}
+#tracing .trace-head h2{font-size:clamp(16px,2.1vw,23px);margin:0}
+#tracing .trace-head p{font-size:clamp(10px,1.3vw,14px);margin:2px 0}
+#tracing .trace-head button{min-width:42px;min-height:42px}
+#tracing .traces{grid-area:art;display:block;min-width:0;align-self:center}
+#tracing .trace-box{width:min(100%,min(48dvh,360px));padding:5px;margin:auto}
+#tracing .trace-box canvas{width:min(100%,min(42dvh,320px));max-height:42dvh;aspect-ratio:1;margin:auto;display:block;touch-action:none}
+#tracing .trace-box h3{font-size:clamp(13px,1.6vw,17px);margin:0 0 3px}
+#tracing .trace-step{grid-area:step;min-width:0;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px;margin:0;font-size:clamp(12px,1.45vw,17px)}
+#tracing .trace-step button{min-height:37px;font-size:12px;padding:5px 8px}
+#tracing .statusline{grid-area:state;margin:2px 0;min-height:26px;text-align:left;font-size:clamp(12px,1.35vw,15px)}
+#tracing .trace-controls{grid-area:controls;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:0;align-content:start}
+#tracing .trace-controls button{font-size:clamp(11px,1.25vw,14px);min-height:42px;padding:6px;white-space:normal}
+#tracing .trace-box.step-hidden{display:none!important}
+@media(orientation:landscape) and (max-height:470px){
+ #tracing .trace-card{grid-template-columns:minmax(0,.93fr) minmax(210px,1fr);padding:6px 9px;row-gap:2px;max-height:calc(100dvh - 8px)}
+ #tracing .trace-head p{display:none}
+ #tracing .trace-box{width:min(100%,min(62dvh,300px))}
+ #tracing .trace-box canvas{width:min(100%,min(56dvh,270px));max-height:56dvh}
+ #tracing .trace-box h3{font-size:12px}
+ #tracing .trace-controls button{min-height:36px;padding:3px 5px;font-size:11px}
+ #tracing .trace-step{font-size:12px}
+}
+@media(orientation:portrait) and (max-width:650px){
+ #tracing.shade{overflow-y:auto;align-items:flex-start}
+ #tracing .trace-card{display:flex;flex-direction:column;align-items:stretch;max-height:calc(100dvh - 16px);overflow-y:auto}
+ #tracing .traces{align-self:stretch}
+ #tracing .trace-box{width:min(100%,330px)}
+ #tracing .trace-box canvas{width:min(100%,min(38dvh,300px));max-height:38dvh}
+ #tracing .trace-controls{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.guide img,.piece{animation:none!important}}
+
+/* V1.8.0: Mobile landscape layout fix; preserve canvas world scale and tracing logic. */
+html{background:#061327}
+body{overflow-x:hidden;overscroll-behavior-y:contain}
+.wrap{width:100%;max-width:none;margin:0 auto;padding:3px max(5px,env(safe-area-inset-right)) 5px max(5px,env(safe-area-inset-left))}
+.header{min-height:34px;margin:0 0 3px;gap:6px;flex-wrap:nowrap}
+.header h1{font-size:clamp(14px,1.6vw,24px);margin:0;line-height:1.06}
+.header p{font-size:clamp(9px,.95vw,12px)}
+.header .chip{font-size:clamp(10px,.95vw,13px);padding:4px 8px}
+#fullscreenBtn{padding:5px 10px;min-height:33px;white-space:nowrap;font-size:clamp(10px,1vw,13px)}
+.stage{width:min(100%,calc((100dvh - 104px)*1672/941));max-width:none;margin:0 auto;border-width:2px;border-radius:13px;box-shadow:0 0 15px #10bbfb32;}
+.stage canvas{width:100%;height:auto;aspect-ratio:1672/941;display:block;object-fit:contain}
+.mission{top:7px;left:7px;max-width:27%;font-size:clamp(9px,.95vw,13px);line-height:1.2;padding:5px 7px;background:#071c3ddc;backdrop-filter:blur(2px)}
+.tools{top:7px;right:7px;gap:4px}
+.tools button{min-height:31px;padding:4px 7px;font-size:clamp(10px,.9vw,12px)}
+.joy{width:clamp(65px,8.2vw,110px);bottom:8px;left:8px}
+.interact{min-height:37px;bottom:8px;right:8px;padding:6px 10px}
+/* all dialogue is inside the art, never center modal */
+.guide{top:9px;right:1%;width:min(26%,225px);max-width:26%;flex-direction:row-reverse;align-items:flex-start;gap:4px}
+.guide img{width:clamp(32px,3.8vw,54px);flex:0 0 auto}
+.bubble{max-width:calc(100% - 35px);padding:6px 8px;border-width:1px;border-radius:10px;background:#092747ed;box-shadow:0 3px 12px #00152b99}
+.bubble strong{font-size:clamp(9px,.92vw,12px)}
+.bubble p{font-size:clamp(10px,.92vw,12px);line-height:1.22;margin:2px 0 5px;overflow-wrap:break-word}
+.bubble button{font-size:11px;min-height:29px;padding:4px 7px}
+.char-bubble{left:8px;top:8px;max-width:min(27%,245px);padding:6px 8px;border-width:1px;border-radius:10px;background:#12365ded}
+.char-bubble p{font-size:clamp(10px,.94vw,12px);line-height:1.22;margin:2px 0 4px}
+.char-bubble button{min-height:29px;padding:4px 7px;font-size:11px}
+/* compact utility row directly below game, rather than long paragraphs */
+.object-guide,.tip{display:none}
+.below{max-width:100%;width:100%;margin:2px auto 0;padding:3px 0;justify-content:space-between;gap:5px;flex-wrap:nowrap}
+.below .badge{font-size:clamp(10px,.95vw,12px);max-width:25%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.below .controls{gap:5px;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.below .controls button{min-height:31px;padding:4px 8px;font-size:clamp(10px,.95vw,12px);white-space:nowrap;flex:0 0 auto}
+.orientation-notice{display:none}
+@media (orientation:portrait) and (max-width:850px){.orientation-notice{display:block}.header{flex-wrap:wrap}.stage{width:100%}.mission{max-width:51%}.guide{max-width:58%;width:58%;top:14%}.char-bubble{max-width:57%;top:13%}.below{flex-wrap:wrap}.below .badge{max-width:100%}}
+@media (orientation:landscape) and (max-height:540px){
+ .wrap{padding:2px max(4px,env(safe-area-inset-right)) 2px max(4px,env(safe-area-inset-left))}
+ .header{min-height:25px;margin-bottom:2px}
+ .header h1{font-size:clamp(13px,1.55vw,19px)}
+ .header p{font-size:9px}
+ .header .chip{padding:3px 6px;font-size:10px}
+ #fullscreenBtn{min-height:27px;padding:3px 6px;font-size:10px}
+ .stage{width:min(100%,calc((100dvh - 75px)*1672/941))}
+ .mission{top:4px;left:4px;padding:3px 5px;max-width:27%;font-size:9px}
+ .tools{top:4px;right:4px}.tools button{min-height:27px;padding:3px 5px;font-size:10px}
+ .guide{top:4px;width:27%;max-width:27%}.guide img{width:clamp(28px,3.8vw,42px)}
+ .bubble{padding:4px 6px}.bubble p{font-size:10px}.bubble button{min-height:25px;padding:3px 6px;font-size:10px}
+ .char-bubble{top:4px;left:4px;padding:4px 6px;max-width:27%}.char-bubble p{font-size:10px}.char-bubble button{min-height:25px;padding:3px 6px}
+ .joy{width:clamp(60px,9vh,85px);bottom:5px;left:5px}.interact{bottom:5px;right:5px;min-height:30px;padding:4px 6px;font-size:10px}
+ .below .controls button{min-height:29px;padding:3px 6px;font-size:10px}.below .badge{font-size:10px}
+}
+/* In fullscreen, use the available viewport and avoid browser chrome cropping. */
+body.immersive .wrap{height:100dvh;display:flex;flex-direction:column;justify-content:flex-start;padding-top:max(2px,env(safe-area-inset-top));padding-bottom:max(2px,env(safe-area-inset-bottom))}
+body.immersive .header{flex:0 0 auto}
+body.immersive .stage{flex:0 0 auto;width:min(100%,calc((100dvh - 73px)*1672/941));}
+body.immersive .below{flex:0 0 auto}
+body.immersive .orientation-notice{display:none}
+
+
+/* V1.8.0: CAMERA RESPONSIF. This is a world camera: canvas fills the playable viewport,
+   while camera controls visible world bounds rather than letterboxing the illustration. */
+html,body{overscroll-behavior:none}
+.wrap{max-width:100%;width:100%;height:100dvh;min-height:260px;margin:0;padding:clamp(2px,.6vh,6px) max(5px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(5px,env(safe-area-inset-left));display:flex;flex-direction:column;gap:3px;overflow:hidden}
+.header{flex:0 0 auto;min-height:34px;margin:0;gap:5px}
+.header h1{font-size:clamp(14px,1.9vw,23px);line-height:1.1;margin:0}
+.header p{font-size:clamp(9px,1vw,12px)}
+.header .chip{font-size:clamp(10px,1.1vw,14px);padding:4px 8px}
+#fullscreenBtn{min-height:30px;font-size:11px;padding:3px 7px}
+.orientation-notice{flex:0 0 auto;margin:0}
+.stage{display:block;flex:1 1 0;min-height:150px;max-height:none!important;width:100%!important;height:auto!important;margin:0!important;overflow:hidden;position:relative;border:2px solid #65d9f2;border-radius:13px;background:#123f64}
+.stage canvas{display:block;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:fill!important;touch-action:none}
+.mission{top:5px;left:6px;width:auto;max-width:min(25%,205px);font-size:clamp(10px,1vw,13px);padding:4px 7px;background:#0a2345dc;line-height:1.2}
+.tools{right:5px;top:5px;gap:4px}.tools button{font-size:11px;min-height:30px;padding:3px 7px}
+.joy{left:8px;bottom:8px;width:clamp(74px,13vh,105px);z-index:6}
+.interact{right:8px;bottom:8px;min-height:38px;padding:6px 11px;font-size:12px;z-index:6}
+.char-bubble{left:30%;top:8px;max-width:min(27%,250px);font-size:12px;padding:5px 8px;z-index:7;line-height:1.2}
+.char-bubble p{font-size:clamp(11px,1.05vw,13px);line-height:1.3;margin:3px 0 4px}
+.char-bubble button{min-height:31px;font-size:11px;padding:4px 9px}
+.guide{right:8%;top:8px;max-width:min(30%,265px);width:min(30%,265px);gap:5px;z-index:7}
+.guide img{width:clamp(38px,5vw,55px)}
+.bubble{padding:6px 8px;max-width:calc(100% - 42px);border-radius:11px;line-height:1.2}
+.bubble p{font-size:clamp(11px,1.05vw,13px);line-height:1.3;margin:2px 0 4px}
+.bubble strong{font-size:11px}
+.bubble button{min-height:31px;padding:4px 9px;font-size:11px}
+.below{position:static!important;flex:0 0 auto;left:auto;right:auto;bottom:auto;max-width:none;min-height:42px;width:100%;margin:0;padding:4px 7px;border-radius:10px;background:#0a2441ed;gap:4px;z-index:20}
+.below .badge{flex:0 0 auto;max-width:19ch;font-size:11px}
+.below .controls{min-width:0;gap:4px;flex-wrap:nowrap;justify-content:flex-end}
+.below .controls button{min-height:32px;font-size:11px;padding:4px 8px}
+.object-guide,.tip{display:none!important}
+@media (orientation:landscape) and (max-height:540px){
+ .wrap{padding-top:2px;padding-bottom:max(3px,env(safe-area-inset-bottom))}
+ .header{min-height:30px;margin:0}.header h1{font-size:clamp(13px,1.8vw,19px)}.header p{display:none}
+ .stage{height:auto!important;width:100%!important;min-height:145px}
+ .mission{max-width:min(24%,188px);font-size:10px;padding:4px 6px}
+ .char-bubble{left:30%;top:6px;max-width:min(28%,215px)}
+ .guide{right:7%;top:6px;max-width:min(31%,225px);width:min(31%,225px)}
+ .guide img{width:38px}
+ .bubble p,.char-bubble p{font-size:11px}
+ .below{padding:2px 5px;min-height:35px}
+ .below .controls button{min-height:29px;font-size:10px;padding:3px 6px}
+}
+@media(orientation:portrait) and (max-width:900px){
+ .wrap{height:100dvh;overflow:hidden}.header{flex-wrap:wrap}
+ .orientation-notice{display:block;font-size:12px}
+ .stage{min-height:180px!important;max-height:none!important;width:100%!important}
+ .guide{width:60%;max-width:60%;right:4%;top:12%}
+ .char-bubble{left:18%;top:12%;max-width:64%}
+ .below{position:static;flex-wrap:wrap}.below .controls{justify-content:center;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.guide img{animation:none}}
+
+/* V1.8.0: responsive viewport fills available landscape canvas; camera manages aspect ratio. */
+html,body{width:100%;height:100%;margin:0;overscroll-behavior:none}
+body{min-height:100dvh;overflow:hidden}
+.wrap{width:100%;max-width:none;height:100dvh;min-height:0;display:flex;flex-direction:column;padding:3px max(6px,env(safe-area-inset-right)) max(5px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:4px;overflow:hidden}
+.header{flex:0 0 auto;min-height:34px;margin:0;flex-wrap:nowrap;gap:6px}
+.header h1{font-size:clamp(15px,1.7vw,25px);line-height:1.05;margin:0}
+.header p{display:none}
+.header .chip{font-size:clamp(10px,1vw,13px);padding:4px 8px}
+#fullscreenBtn{min-height:32px;padding:4px 10px}
+.orientation-notice{flex:0 0 auto}
+.stage{flex:1 1 auto;min-height:0;height:auto!important;width:100%!important;max-width:none!important;margin:0!important;position:relative;border-radius:12px;overflow:hidden}
+.stage canvas{display:block;width:100%!important;height:100%!important;aspect-ratio:auto!important;object-fit:fill!important;touch-action:none}
+.below{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;max-width:none;width:100%;margin:0;padding:4px 8px;min-height:45px;border:1px solid #65d8f3aa;border-radius:12px;background:#082748;gap:8px;flex-wrap:nowrap}
+.below .badge{flex:0 1 24%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(10px,1vw,13px)}
+.below .controls{min-width:0;flex:1 1 auto;display:flex;justify-content:flex-end;gap:5px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.below .controls button{flex:0 0 auto;min-height:35px;font-size:clamp(10px,1vw,13px);white-space:nowrap;padding:5px 9px}
+.object-guide,.tip{display:none!important}
+.mission{max-width:min(27%,260px);top:7px;left:7px;padding:5px 8px;font-size:clamp(10px,1vw,14px)}
+.tools{top:7px;right:7px}
+.tools button{min-height:32px;font-size:11px;padding:5px 8px}
+.guide{right:1%;top:8px;width:min(25%,230px);max-width:min(25%,230px);gap:4px}
+.guide img{width:clamp(36px,4vw,58px)}
+.bubble{max-width:calc(100% - 42px);padding:5px 8px;background:#0b2b4ef2}
+.bubble p{font-size:clamp(11px,1vw,14px);line-height:1.25;margin:2px 0 5px}
+.bubble button{min-height:32px}
+.char-bubble{top:9px;left:8px;max-width:min(25%,240px);padding:6px 8px}
+.char-bubble p{font-size:clamp(11px,1vw,14px);line-height:1.28}
+.char-bubble button{min-height:32px}
+.joy{width:clamp(72px,11vh,112px);bottom:9px;left:10px}
+.interact{right:10px;bottom:10px;min-height:42px}
+/* Celebration fixed above tracing overlay. */
+#confetti{position:fixed!important;inset:0!important;z-index:2500!important;overflow:hidden!important;pointer-events:none!important;transform:none!important}
+#confetti .piece{position:absolute;top:-22px;width:10px;height:15px;animation:fall var(--duration,2s) linear forwards}
+@keyframes fall{to{transform:translate(var(--drift,0px),105dvh) rotate(760deg);opacity:0}}
+#tracing.shade{z-index:1000}
+@media (orientation:landscape) and (max-height:520px){
+ .wrap{gap:2px;padding-top:2px}
+ .header{min-height:29px}
+ .header h1{font-size:clamp(13px,1.6vw,20px)}
+ .header .chip{padding:3px 7px;font-size:10px}
+ #fullscreenBtn{min-height:28px;font-size:10px;padding:3px 8px}
+ .below{min-height:38px;padding:3px 6px}
+ .below .controls button{min-height:30px;padding:4px 7px;font-size:10px}
+ .below .badge{max-width:16ch}
+ .mission{max-width:26%;padding:4px 7px;font-size:10px}
+ .tools button{min-height:29px}
+ .guide{width:min(25%,210px)}
+ .guide img{width:clamp(32px,3.4vw,44px)}
+ .bubble p,.char-bubble p{font-size:11px}
+ .joy{width:clamp(70px,12vh,91px)}
+ .interact{min-height:36px}
+}
+@media (orientation:portrait) and (max-width:800px){
+ body{overflow:auto}
+ .wrap{height:auto;min-height:100dvh;overflow:visible}
+ .header{flex-wrap:wrap}
+ .orientation-notice{display:block}
+ .stage{flex:none!important;min-height:220px;height:52dvh!important;width:100%!important}
+ .below{flex-wrap:wrap}
+ .below .badge{flex-basis:100%}
+ .below .controls{flex-wrap:wrap;justify-content:center}
+ .guide{max-width:55%;width:55%}
+ .char-bubble{max-width:55%}
+}
+@media(prefers-reduced-motion:reduce){.guide img{animation:none!important}}
+
+/* V1.8.2 — UI fix: smaller ball, refined target area and larger playable viewport */
+.wrap{padding:2px max(4px,env(safe-area-inset-right)) max(4px,env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left));gap:2px}
+.header{min-height:28px;gap:5px}
+.header h1{font-size:clamp(13px,1.5vw,22px)}
+.header .chip{font-size:clamp(10px,.95vw,12px);padding:4px 7px}
+#fullscreenBtn{min-height:30px;padding:4px 8px;font-size:10px}
+.stage{flex:1 1 auto;height:auto!important;min-height:0;border-width:2px;border-radius:12px}
+.mission{max-width:min(24%,225px);padding:4px 7px;font-size:clamp(9px,.9vw,12px)}
+.tools{top:6px;right:6px;gap:4px}.tools button{min-height:30px;padding:4px 7px;font-size:10px}
+.guide{top:7px;right:6px;width:min(24%,220px);max-width:min(24%,220px)}
+.guide img{width:clamp(34px,3.8vw,48px)}
+.bubble{padding:5px 8px}
+.bubble p{font-size:clamp(10px,.92vw,13px);line-height:1.23}
+.bubble button{min-height:29px;padding:4px 8px;font-size:10px}
+.char-bubble{top:7px;left:7px;max-width:min(23%,220px);padding:5px 8px}
+.char-bubble p{font-size:clamp(10px,.92vw,13px);line-height:1.23}
+.char-bubble button{min-height:29px;padding:4px 8px;font-size:10px}
+.joy{width:clamp(66px,10vh,96px);left:9px;bottom:9px}.interact{right:9px;bottom:9px;min-height:38px;font-size:12px;padding:5px 10px}
+.below{min-height:34px;padding:3px 6px;gap:5px;border-radius:10px}
+.below .badge{flex:0 1 18%;font-size:clamp(10px,.95vw,12px)}
+.below .controls{gap:4px}
+.below .controls button{min-height:31px;padding:4px 7px;font-size:clamp(10px,.92vw,12px)}
+@media (orientation:landscape) and (max-height:540px){
+  .wrap{padding:2px max(3px,env(safe-area-inset-right)) max(3px,env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left));gap:2px}
+  .header{min-height:24px}.header h1{font-size:clamp(12px,1.35vw,17px)}
+  .header .chip{font-size:10px;padding:3px 6px}
+  #fullscreenBtn{min-height:26px;padding:3px 6px;font-size:10px}
+  .mission{max-width:min(23%,185px);font-size:9px;padding:3px 5px}
+  .tools button{min-height:26px;padding:3px 5px;font-size:10px}
+  .guide{top:5px;right:5px;width:min(23%,195px);max-width:min(23%,195px)}
+  .guide img{width:32px}
+  .bubble p,.char-bubble p{font-size:10px}
+  .bubble button,.char-bubble button{min-height:25px;font-size:10px;padding:3px 6px}
+  .char-bubble{max-width:min(22%,190px)}
+  .joy{width:clamp(60px,9vh,82px);left:6px;bottom:6px}
+  .interact{min-height:34px;font-size:11px;padding:4px 8px;right:6px;bottom:6px}
+  .below{min-height:30px;padding:2px 4px}
+  .below .controls button{min-height:28px;font-size:10px;padding:3px 6px}
+}
+body.immersive .wrap{height:100dvh!important}
+body.immersive .stage{flex:1 1 auto!important;min-height:0!important}
+
+
+/* V1.8.5 — Smaller ball; full-screen accessible two-column tracing */
+body:has(#tracing:not(.hidden)) .below {visibility:hidden!important;pointer-events:none!important}
+#tracing.shade {position:fixed!important;inset:0!important;z-index:20000!important;overflow:hidden!important;align-items:center!important;justify-content:center!important;padding:max(6px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));}
+#tracing.shade.hidden{display:none!important}
+#tracing .trace-card{width:min(1040px,100%)!important;max-height:calc(100dvh - 12px)!important;height:auto!important;overflow:hidden!important;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:'head head' 'art step' 'art state' 'art controls';grid-template-rows:auto auto auto 1fr;gap:4px 16px;padding:clamp(6px,1vw,12px);align-items:start;}
+#tracing .trace-head{grid-area:head;min-height:0;gap:5px}
+#tracing .trace-head h2{font-size:clamp(15px,2vw,22px);margin:1px 0}
+#tracing .trace-head p{font-size:clamp(10px,1.15vw,13px);margin:0}
+#tracing .trace-head button{min-width:40px;min-height:40px;padding:4px 10px;flex:0 0 auto}
+#tracing .traces{grid-area:art;min-width:0;align-self:center;margin:0}
+#tracing .trace-box{width:min(100%,min(55dvh,345px))!important;padding:4px!important;margin:0 auto!important;}
+#tracing .trace-box h3{font-size:clamp(12px,1.3vw,16px);margin:2px 0 4px}
+#tracing .trace-box canvas{display:block!important;width:min(100%,min(47dvh,306px))!important;height:auto!important;max-height:47dvh!important;aspect-ratio:1;margin:auto!important;touch-action:none}
+#tracing .trace-box.step-hidden{display:none!important}
+#tracing .trace-step{grid-area:step;min-width:0;margin:0;font-size:clamp(12px,1.4vw,17px)}
+#tracing .trace-step button{min-height:34px;padding:3px 8px;font-size:11px}
+#tracing .statusline{grid-area:state;min-height:24px;margin:1px 0;text-align:left;font-size:clamp(12px,1.2vw,15px)}
+#tracing .trace-controls{grid-area:controls;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:5px;margin:0}
+#tracing .trace-controls button{min-height:38px;padding:5px;font-size:clamp(11px,1.1vw,14px)}
+#confetti{position:fixed!important;inset:0!important;z-index:21000!important;pointer-events:none!important}
+@media(orientation:landscape) and (max-height:520px){
+ #tracing .trace-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;gap:2px 12px;padding:5px 9px}
+ #tracing .trace-head p{display:none}
+ #tracing .trace-head button{min-height:32px;min-width:34px;padding:2px 7px}
+ #tracing .trace-box{width:min(100%,min(59dvh,285px))!important;padding:3px!important}
+ #tracing .trace-box canvas{width:min(100%,min(52dvh,260px))!important;max-height:52dvh!important}
+ #tracing .trace-box h3{font-size:12px;margin:0 0 2px}
+ #tracing .trace-step button{min-height:30px}
+ #tracing .trace-controls button{min-height:34px;padding:3px 6px}
+ #tracing .statusline{min-height:18px;font-size:12px}
+}
+@media(orientation:portrait){
+ #tracing.shade{overflow-y:auto!important;align-items:flex-start!important}
+ #tracing .trace-card{display:flex!important;flex-direction:column;overflow-y:auto!important;max-height:calc(100dvh - 12px)!important}
+ #tracing .traces{align-self:stretch}
+ #tracing .trace-box{width:min(100%,340px)!important}
+ #tracing .trace-box canvas{width:min(100%,min(38dvh,290px))!important;max-height:38dvh!important}
+ #tracing .trace-controls{width:100%}
+}
+
+/* V1.8.5 — hanya strok semasa ditunjukkan secara aktif */
+.trace-box canvas { touch-action:none; }
+#strokeProgress {
+  font-family:Urbanist,'Trebuchet MS',sans-serif;
+  font-size:clamp(12px,1.3vw,16px);
+  font-weight:800;
+  color:#ffdf88;
+  padding:2px 0 6px;
+}
+</style><style>#bookNav{display:flex;align-items:center;gap:4px;white-space:nowrap}#bookNav button{min-height:32px;padding:4px 8px;font-size:clamp(10px,1.3vw,14px)}#bookChooser{position:fixed;inset:0;z-index:2147483647;background:#06172de8;display:grid;place-items:center;padding:12px}#bookChooser[hidden]{display:none}#bookChooser section{background:#102c4c;border:2px solid #80dff7;border-radius:16px;padding:16px;width:min(550px,95vw);max-height:95dvh;overflow:auto}#bookChooser .choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#bookChooser button{min-height:38px}#bookChooser h2{margin:0 0 10px;font-size:18px}</style><style id="fullscreen-fix-v101">
+@media (orientation:landscape){
+html,body{width:100%!important;height:100%!important;min-height:0!important;overflow:hidden!important;margin:0!important}
+body .wrap,body.immersive .wrap{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;display:flex!important;flex-direction:column!important;overflow:hidden!important;box-sizing:border-box!important}
+body .wrap>.header,body .wrap>.below{flex:0 0 auto!important;min-width:0!important}
+body .wrap>.stage,body.immersive .wrap>.stage{position:relative!important;flex:1 1 0px!important;min-height:0!important;height:0!important;max-height:none!important;width:100%!important;overflow:hidden!important;aspect-ratio:auto!important}
+body .stage>#world{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-height:none!important;aspect-ratio:auto!important;object-fit:fill!important}
+body .orientation-notice{display:none!important}
+}
+</style></head><body><main class="wrap"><header class="header"><div><h1>📖 Ali & Abu: Misi Mencari Merah</h1><p>SMARTLIBverse V1.8.0 · Landskap · Halaman 2 / 6</p></div><button id="fullscreenBtn" type="button" title="Luaskan permainan kepada skrin penuh">⛶ Skrin Penuh</button><nav id="bookNav" aria-label="Navigasi buku"><button type="button" data-page="1"  aria-label="Halaman sebelumnya">◀</button><button type="button" id="bookMenu" aria-label="Pilih halaman">2/6 · Bola ▾</button><button type="button" data-page="3" aria-label="Halaman seterusnya">▶</button></nav></header>
+<div class="orientation-notice" role="note">↻ <strong>Mod landskap disyorkan.</strong> Pusing telefon untuk melihat permainan seperti Plaza Utama SMARTLIBverse. Mod potret masih boleh digunakan.</div><div class="stage" id="stage"><canvas id="world" width="1672" height="941" aria-label="Kawasan permainan. Ali boleh berjalan melalui joystick atau tekan lokasi."></canvas><div class="mission">🎯 <b>Halaman 2: Bola di Tepi Bangku</b><div id="missionText">Dengar cerita dahulu.</div></div><div class="tools"><button id="hintBtn">💡 Petunjuk</button><button id="resetBtn">↺ Ulang</button></div><div class="joy" id="joystick" aria-label="Joystick untuk Ali"><div id="stick" class="nub"></div></div><button class="interact" id="interactBtn">✋ Interaksi</button>
+<div class="char-bubble hidden" id="charBubble"><strong id="charName">Ali</strong><p id="charText"></p><button id="charNext">Seterusnya ▶</button></div>
+<div class="guide hidden" id="guide"><img src="../assets/8b386679290a7db379e7379a087e98b62053552349cdbadaf7cc2519fca06485.png" alt="LIBRA AI" id="libraSprite"><div class="bubble"><strong>🤖 LIBRA AI</strong><p id="guideText"></p><button id="guideNext">Faham ✓</button></div></div>
+<div class="shade hidden" id="tracing"><div class="trace-card"><div class="trace-head"><div><h2>✍️ Mari surih B dan b!</h2><p>Ikut titik kuning. Huruf B besar: batang dahulu, kemudian dua lengkung. Huruf b kecil: batang dahulu, kemudian lengkung.</p></div><button id="traceClose">✕</button></div><div class="trace-step"><span id="traceStepLabel" aria-live="polite">Langkah 1/2 · Huruf B besar</span><button type="button" id="traceBack" class="hidden">← Kembali ke B</button></div><div class="traces"><div class="trace-box" id="upperBox"><h3>Huruf besar B</h3><canvas id="upper" width="270" height="270"></canvas></div><div class="trace-box" id="lowerBox"><h3>Huruf kecil b</h3><canvas id="lower" width="270" height="270"></canvas></div></div><div class="statusline" id="traceStatus" role="status">Surih B dahulu, kemudian b.</div><button id="toggleGhost" type="button" aria-pressed="true" style="min-height:34px;padding:4px 9px;font-size:12px;margin-bottom:4px">👁 Bentuk Bantuan ON</button><div id="strokeProgress" aria-live="polite">Strok 1</div><div class="trace-controls"><button id="traceDemo">👆 Tunjuk Cara</button><button id="traceReset">↻ Cuba Lagi</button><button id="traceSkip">Langkau</button><button id="traceFinish" disabled>Teruskan ✓</button></div></div></div><div class="confetti" id="confetti"></div></div>
+<p class="object-guide">🔎 <strong>Cara cari objek:</strong> gerakkan Ali ke bangku atau tekan bola pada papan. Ali akan menghampiri objek sebelum boleh memeriksanya. Abu ikut secara automatik.</p><div class="below"><span class="badge" id="status" role="status" aria-live="polite">Dialog bermula…</span><div class="controls"><button id="inspectBtn" hidden type="button">🔎 Periksa bola</button><button id="dialogReplay">💬 Ulang Dialog</button><button id="soundBtn" aria-pressed="true">🔊 Tepukan ON</button><button id="helpBtn">🤖 Tanya LIBRA</button><button id="skipBtn">Langkau Dialog</button></div></div><p class="tip">Landscape-first 16:9 · Joystick / Tap-to-Move / WASD · Abu mengikuti Ali · Grafik penuh tanpa cropping. GitHub tidak diubah.</p></main><script>(()=>{'use strict';
+const W=1672,H=941,$=id=>document.getElementById(id),cv=$('world'),ctx=cv.getContext('2d');ctx.imageSmoothingEnabled=true;
+// V1.8.5: Escape the isolated game stage to stop the HUD covering tracing.
+document.body.appendChild($('tracing'));document.body.appendChild($('confetti'));
+
+const camera={left:0,top:0,viewW:W,viewH:H,scale:1,screenW:W,screenH:H,ready:false};
+let lastCanvasWidth=0,lastCanvasHeight=0;
+function resizeWorld(){
+ const r=cv.getBoundingClientRect();const ratio=Math.min(2,window.devicePixelRatio||1);
+ const pixelW=Math.max(2,Math.round(r.width*ratio)),pixelH=Math.max(2,Math.round(r.height*ratio));
+ if(pixelW!==lastCanvasWidth||pixelH!==lastCanvasHeight){cv.width=pixelW;cv.height=pixelH;lastCanvasWidth=pixelW;lastCanvasHeight=pixelH;}
+ camera.screenW=cv.width;camera.screenH=cv.height;
+ const aspect=cv.width/cv.height;
+ // Use a legible, closer view than the entire map. Keep enough world to navigate.
+ // On ultrawide devices expand the visible width, never stretch the scenery.
+ let viewH=clamp(660,Math.min(H,1080/Math.max(aspect,.8)),Math.min(H,880));
+ let viewW=viewH*aspect;
+ if(viewW>W){viewW=W;viewH=viewW/aspect;}
+ if(viewH>H){viewH=H;viewW=viewH*aspect;}
+ camera.viewW=viewW;camera.viewH=viewH;camera.scale=cv.width/viewW;
+}
+function updateCamera(dt=0){
+ // Follow Ali, keeping the feet low on screen so objects ahead remain visible.
+ // Initially blend a small amount toward the coop while Ali is far away.
+ const focusX=ali?ali.x:W/2;
+ const focusY=ali?ali.y:H/2;
+ const wantX=clamp(focusX-camera.viewW*.52,0,Math.max(0,W-camera.viewW));
+ const wantY=clamp(focusY-camera.viewH*.70,0,Math.max(0,H-camera.viewH));
+ if(!camera.ready){camera.left=wantX;camera.top=wantY;camera.ready=true;return;}
+ const easing=1-Math.exp(-Math.max(dt,.016)*7);
+ camera.left+=(wantX-camera.left)*easing;
+ camera.top+=(wantY-camera.top)*easing;
+}
+const asset=s=>{const im=new Image();im.src=({"halaman_01_latar_tanpa_watak.png":"../assets/7cff784fdfe744dc52930014ac6eb42a8360dd5bc8106ea38e5f8154198cad7d.png","ali_avatar_rasmi_4arah_6frame.png":"../assets/1a306afa8e8c5ba7739b72cd61a29fee38ea1ba9f1313323ca742e13c3b275a4.webp","abu_avatar_rasmi_4arah_6frame.png":"../assets/c633f130ade452fa3eb5ae85479bbebb09ae3c778c344a95728165637e076684.webp"}[s]);return im};
+const bg=asset('halaman_01_latar_tanpa_watak.png'),aliImg=asset('ali_avatar_rasmi_4arah_6frame.png'),abuImg=asset('abu_avatar_rasmi_4arah_6frame.png');
+
+const bolaSprite=new Image();bolaSprite.src='../assets/a4f9c7d0680eb1fc6758526c9c355b2e577a0bd6c4268441d80e400852f5715d.webp';
+bg.src='../assets/7477182194172c0deb3146fbc65ab17f39ec7418f36cceaece7670e98744ddbb.jpg';
+const signBounds={x:1202,y:447,w:150,h:146},signSpriteRect={x:1245,y:501,w:46,h:46};
+let pendingObject=false,showHintUntil=0;
+const inSign=p=>p.x>=signBounds.x&&p.x<=signBounds.x+signBounds.w&&p.y>=signBounds.y&&p.y<=signBounds.y+signBounds.h;
+function inspectObject(){if(phase!=='search')return;
+ if(dist(ali,goal)<170){pendingObject=false;interact();return}
+ pendingObject=true;findRoute(goal);status('🚶 Ali menuju bola di tepi bangku. Abu ikut Ali.');
+}
+
+let phase='story',dialogIndex=0,afterGuide='search',sound=true,started=false,frame=0,last=performance.now();
+const story=[['Ali','Lihat, ada bola di tepi bangku!'],['Abu','Bola biru dan putih! Jom kita pergi dekat.'],['Ali','Mungkin ada petunjuk tentang Merah di situ.'],['Abu','Mari cari dan sentuh bola itu!']];
+let ali,abu,path=[],target=null,trail=[],abuPath=[],abuCooldown=0,abuStuck=0,aliStuck=0,aliRepath=0;const keys=new Set(),axis={x:0,y:0};let activeJoy=null;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y),goal={x:1240,y:585};
+const blocks=[{x1:15,y1:65,x2:525,y2:477},{x1:1130,y1:260,x2:1490,y2:440},{x1:1470,y1:0,x2:1672,y2:530},{x1:520,y1:90,x2:725,y2:450}];
+function blocked(x,y,r=23){if(x<r||x>W-r||y<400||y>H-r)return true;return blocks.some(b=>x+r>b.x1&&x-r<b.x2&&y+r>b.y1&&y-r<b.y2)}
+const CELL=28,cols=Math.ceil(W/CELL),rows=Math.ceil(H/CELL);const node=(x,y)=>({col:clamp(Math.floor(x/CELL),0,cols-1),row:clamp(Math.floor(y/CELL),0,rows-1)}),pos=n=>({x:(n.col+.5)*CELL,y:(n.row+.5)*CELL});
+function nearestFree(n){if(!blocked(pos(n).x,pos(n).y))return n;for(let r=1;r<35;r++)for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){if(Math.abs(x)!==r&&Math.abs(y)!==r)continue;let c={col:n.col+x,row:n.row+y};if(c.col>=0&&c.row>=0&&c.col<cols&&c.row<rows&&!blocked(pos(c).x,pos(c).y))return c}return node(ali.x,ali.y)}
+function astar(from,to){const a=nearestFree(node(from.x,from.y)),b=nearestFree(node(to.x,to.y)),key=p=>p.row*cols+p.col;let open=[a],g=new Map([[key(a),0]]),came=new Map(),closed=new Set(),count=0;
+while(open.length&&count++<5400){let bi=0;for(let i=1;i<open.length;i++){let aa=open[i],bb=open[bi],fa=(g.get(key(aa))??Infinity)+Math.abs(aa.col-b.col)+Math.abs(aa.row-b.row),fb=(g.get(key(bb))??Infinity)+Math.abs(bb.col-b.col)+Math.abs(bb.row-b.row);if(fa<fb)bi=i}let cur=open.splice(bi,1)[0],ck=key(cur);if(ck===key(b)){let out=[cur],at=ck;while(came.has(at)){at=came.get(at);out.push({col:at%cols,row:Math.floor(at/cols)})}return out.reverse().map(pos).slice(1)}closed.add(ck);for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let n={col:cur.col+dx,row:cur.row+dy},nk=key(n);if(n.col<0||n.row<0||n.col>=cols||n.row>=rows||closed.has(nk)||blocked(pos(n).x,pos(n).y))continue;const val=(g.get(ck)??Infinity)+1;if(val<(g.get(nk)??Infinity)){g.set(nk,val);came.set(nk,ck);if(!open.some(q=>key(q)===nk))open.push(n)}}}return []}
+function footmove(o,dx,dy){let ox=o.x,oy=o.y,sub=Math.max(1,Math.ceil(Math.hypot(dx,dy)/8));for(let i=0;i<sub;i++){let sx=dx/sub,sy=dy/sub;if(!blocked(o.x+sx,o.y))o.x+=sx;if(!blocked(o.x,o.y+sy))o.y+=sy}return Math.hypot(o.x-ox,o.y-oy)}
+function resetActors(){camera.ready=false;pendingObject=false;showHintUntil=0;ali={x:820,y:780,dir:'right',moving:false};abu={x:750,y:816,dir:'right',moving:false};path=[];target=null;trail=Array.from({length:24},()=>({x:abu.x,y:abu.y}));abuPath=[];abuCooldown=0;abuStuck=0;aliStuck=0;aliRepath=0;axis.x=axis.y=0;keys.clear();$('stick').style.transform='translate(0,0)'}
+function status(t){$('status').textContent=t}
+function hideBubbles(){$('guide').classList.add('hidden');$('charBubble').classList.add('hidden')}
+function stopControl(){path=[];target=null;axis.x=axis.y=0;activeJoy=null;$('stick').style.transform='translate(0,0)';keys.clear()}
+function characterBubble(){hideBubbles();stopControl();phase='story';let [who,text]=story[dialogIndex];$('charName').textContent=who;$('charText').textContent=text;$('charBubble').classList.remove('hidden');$('missionText').textContent='Dengar dialog Ali dan Abu.';status(`Dialog ${dialogIndex+1} / ${story.length}`)}
+function guidance(msg,next='search'){hideBubbles();stopControl();afterGuide=next;phase='guidance';$('guideText').textContent=msg;$('guide').classList.remove('hidden');status('LIBRA AI memberi arahan')}
+function guideDismiss(){hideBubbles();phase=afterGuide;if(phase==='search'){$('inspectBtn').hidden=true;$('missionText').textContent='Cari bola di tepi bangku.';status('Gerakkan Ali menuju bangku.');started=true}else if(phase==='trace')openTracing();else if(phase==='done'){$('missionText').textContent='B untuk Bola — selesai!';status('🎉 Syabas! Halaman 2 selesai.')}}
+function nextCharacter(){if(phase!=='story')return;dialogIndex++;if(dialogIndex<story.length)characterBubble();else guidance('Cari bola pada tepi bangku. Gerakkan Ali atau tekan bola untuk menuju bangku!', 'search')}
+function startSearch(){pendingObject=false;hideBubbles();phase='search';started=true;$('missionText').textContent='Cari bola di tepi bangku.';status('Gerakkan Ali ke bangku.');}
+function interact(){if(phase!=='search')return;pendingObject=false;if(dist(ali,goal)>170){guidance('Dekati bola di hadapan bangku dahulu. Gunakan joystick atau tekan laluan ke kanan.', 'search');return}phase='found';stopControl();guidance('Bagus! Itu bola. B untuk Bola. Mari surih huruf B dan b.', 'trace')}
+function findRoute(p){target=pos(nearestFree(node(p.x,p.y)));path=astar(ali,target);if(path.length)status('Ali sedang berjalan. Abu mengikuti.');else status('Laluan tidak tersedia. Cuba lokasi lain.')}
+function mapPointer(e){let r=cv.getBoundingClientRect();return{x:camera.left+(e.clientX-r.left)/r.width*camera.viewW,y:camera.top+(e.clientY-r.top)/r.height*camera.viewH}}
+cv.addEventListener('pointerdown',e=>{if(phase!=='search'||(e.pointerType==='mouse'&&e.button!==0))return;let p=mapPointer(e);if(inSign(p)){inspectObject();return}if(p.y<400){status('Tekan kawasan tanah untuk bergerak.');return}pendingObject=false;findRoute(p)});
+const joy=$('joystick'),stick=$('stick');function moveJoy(e){let r=joy.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),max=r.width*.29,l=Math.hypot(dx,dy)||1,s=Math.min(max,l)/l;axis.x=dx*s/max;axis.y=dy*s/max;stick.style.transform=`translate(${dx*s}px,${dy*s}px)`;path=[];target=null}
+joy.addEventListener('pointerdown',e=>{if(phase!=='search')return;e.preventDefault();activeJoy=e.pointerId;joy.setPointerCapture(e.pointerId);moveJoy(e)});joy.addEventListener('pointermove',e=>{if(activeJoy===e.pointerId){e.preventDefault();moveJoy(e)}});for(let ev of ['pointerup','pointercancel','lostpointercapture'])joy.addEventListener(ev,e=>{if(activeJoy===e.pointerId){activeJoy=null;axis.x=axis.y=0;stick.style.transform='translate(0,0)'}});
+window.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown',' '].includes(e.key))e.preventDefault();if(phase==='search')keys.add(e.key.toLowerCase());if(e.key.toLowerCase()==='e')interact()});window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+function followerTarget(){let behind=trail[0]||ali,run=0;for(let i=trail.length-1;i>0;i--){run+=dist(trail[i],trail[i-1]);if(run>75){behind=trail[i-1];break}}return behind}
+function follow(dt){let desired=followerTarget(),gap=dist(abu,desired);abuCooldown=Math.max(0,abuCooldown-dt);if(gap<14){abu.moving=false;abuStuck=0;abuPath=[];return}let point=desired;if(abuPath.length){while(abuPath.length&&dist(abu,abuPath[0])<13)abuPath.shift();if(abuPath.length)point=abuPath[0]}let d=dist(abu,point),dx=(point.x-abu.x)/Math.max(d,1),dy=(point.y-abu.y)/Math.max(d,1),v=Math.min(d,199*dt),step=footmove(abu,dx*v,dy*v);abu.moving=step>.12;if(abu.moving){abu.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');abuStuck=0}else abuStuck+=dt;if((!abu.moving||abuStuck>.4)&&gap>23&&abuCooldown<=0){abuPath=astar(abu,desired);abuCooldown=.55}if(abuStuck>3.4&&dist(abu,ali)>165){for(let [x,y] of [[75,70],[-75,70],[95,0],[-95,0],[0,95]]){let t={x:ali.x+x,y:ali.y+y};if(!blocked(t.x,t.y)){abu.x=t.x;abu.y=t.y;abuPath=[];abuStuck=0;break}}}}
+function update(dt){if(phase!=='search'){ali.moving=abu.moving=false;return}let dx=axis.x,dy=axis.y;if(keys.has('a')||keys.has('arrowleft'))dx-=1;if(keys.has('d')||keys.has('arrowright'))dx+=1;if(keys.has('w')||keys.has('arrowup'))dy-=1;if(keys.has('s')||keys.has('arrowdown'))dy+=1;let manual=Math.hypot(dx,dy)>.12;if(manual){pendingObject=false;path=[];target=null;let l=Math.hypot(dx,dy);dx/=l;dy/=l}else if(path.length){while(path.length&&dist(ali,path[0])<13)path.shift();if(path.length){let p=path[0],d=dist(ali,p);dx=(p.x-ali.x)/Math.max(d,1);dy=(p.y-ali.y)/Math.max(d,1)}else{dx=dy=0;target=null}}else dx=dy=0;
+let attempt=Math.hypot(dx,dy)>.03,displace=attempt?footmove(ali,dx*210*dt,dy*210*dt):0;ali.moving=displace>.12;if(ali.moving){ali.dir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');aliStuck=0}else if(attempt&&!manual){aliStuck+=dt;aliRepath-=dt;if(aliStuck>.4&&aliRepath<=0&&target){path=astar(ali,target);aliRepath=.5;aliStuck=0}}
+if(!trail.length||dist(trail[trail.length-1],ali)>4)trail.push({x:ali.x,y:ali.y});if(trail.length>700)trail.shift();follow(dt);
+const near=dist(ali,goal)<170;
+const btn=$('inspectBtn');btn.hidden=!near;
+if(near){status('✅ Bola sudah dekat! Tekan bola atau Periksa.');if(pendingObject){pendingObject=false;interact();}}}
+function actor(im,a){if(!im.complete||!im.naturalWidth)return;let row={down:0,left:1,right:2,up:3}[a.dir],col=a.moving?Math.floor(frame*8)%6:0;ctx.drawImage(im,col*256,row*320,256,320,a.x-85,a.y-217,170,212)}
+function draw(){
+ resizeWorld();updateCamera(Math.min(frame-lastCameraFrame,.06));lastCameraFrame=frame;
+ ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,cv.width,cv.height);
+ ctx.setTransform(camera.scale,0,0,camera.scale,-camera.left*camera.scale,-camera.top*camera.scale);
+ if(bg.complete&&bg.naturalWidth)ctx.drawImage(bg,0,0,W,H);
+ else {ctx.fillStyle='#358262';ctx.fillRect(0,0,W,H)}
+ if(bolaSprite.complete&&bolaSprite.naturalWidth)ctx.drawImage(bolaSprite,signSpriteRect.x,signSpriteRect.y,signSpriteRect.w,signSpriteRect.h);
+ if(phase==='search'&&performance.now()<showHintUntil){ctx.save();ctx.strokeStyle='#ffe177';ctx.lineWidth=6;ctx.setLineDash([14,8]);ctx.strokeRect(signBounds.x,signBounds.y,signBounds.w,signBounds.h);ctx.restore()}
+ [[aliImg,ali],[abuImg,abu]].sort((x,y)=>x[1].y-y[1].y).forEach(([im,a])=>actor(im,a));
+ ctx.setTransform(1,0,0,1,0,0);
+}
+let lastCameraFrame=0;
+function tick(t){let dt=Math.min((t-last)/1000,.045);last=t;frame+=dt;update(dt);draw();requestAnimationFrame(tick)}
+// Letter tracing follows ordered, separate pen strokes. No stroke is counted merely by touching the canvas.
+const lines=(...points)=>points;function curve(cx,cy,rx,ry,from,to,count=72){return Array.from({length:count+1},(_,i)=>{let ang=from+(to-from)*i/count;return[cx+rx*Math.cos(ang),cy+ry*Math.sin(ang)]})}
+const bezier=(p0,p1,p2,p3,n=65)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t;return [0,1].map(k=>u*u*u*p0[k]+3*u*u*t*p1[k]+3*u*t*t*p2[k]+t*t*t*p3[k])});
+const paths={
+ upper:[
+   lines([78,31],[78,240]),
+   bezier([78,35],[224,14],[229,129],[78,133]),
+   bezier([78,133],[240,111],[232,260],[78,237])
+ ],
+ lower:[
+   lines([89,32],[89,235]),
+   bezier([89,142],[217,103],[212,261],[89,225])
+ ]
+};
+const samples=p=>{let out=[];for(let i=1;i<p.length;i++){let [x,y]=p[i-1],[xx,yy]=p[i],n=Math.max(1,Math.ceil(Math.hypot(xx-x,yy-y)/5));for(let j=0;j<n;j++)out.push([x+(xx-x)*j/n,y+(yy-y)*j/n])}out.push(p[p.length-1]);return out};
+const traceState={upper:{done:[],gesture:null},lower:{done:[],gesture:null}};let successful=false,skipped=false,traceStage='upper';
+function showTraceStage(which){traceStage=which;$('upperBox').classList.toggle('step-hidden',which!=='upper');$('lowerBox').classList.toggle('step-hidden',which!=='lower');$('traceBack').classList.toggle('hidden',which==='upper'&&traceState.upper.done.length<paths.upper.length);$('traceBack').textContent=which==='upper'?'Ke b kecil →':'← Kembali ke B';$('traceStepLabel').textContent=which==='upper'?'Langkah 1/2 · Huruf B besar':'Langkah 2/2 · Huruf b kecil (batang → lengkung)';}
+
+function activeStroke(which){return traceState[which].done.length}
+function drawTrace(which){
+ const canvas=$(which),g=canvas.getContext('2d'),state=traceState[which],strokes=paths[which];
+ const active=state.done.length,ghost=window.SMARTLIB_HYBRID_GHOST!==false;
+ g.clearRect(0,0,270,270);g.fillStyle='#fff';g.fillRect(0,0,270,270);
+ g.lineCap='round';g.lineJoin='round';
+ // Hybrid: faint complete letter remains visible throughout tracing.
+ if(ghost){strokes.forEach(path=>{const pts=samples(path);g.beginPath();pts.forEach((pt,k)=>k?g.lineTo(...pt):g.moveTo(...pt));g.strokeStyle='#e2e8ee';g.lineWidth=10;g.setLineDash([]);g.stroke()})}
+ strokes.forEach((path,i)=>{
+  if(i>active)return;
+  const pts=samples(path);g.beginPath();pts.forEach((pt,k)=>k?g.lineTo(...pt):g.moveTo(...pt));
+  if(i<active){g.strokeStyle='#139a72';g.lineWidth=15;g.setLineDash([]);g.stroke();return;}
+  g.strokeStyle='#78afd2';g.lineWidth=11;g.setLineDash([5,8]);g.stroke();g.setLineDash([]);
+  const start=pts[0];g.beginPath();g.arc(start[0],start[1],13,0,Math.PI*2);g.fillStyle='#f5a916';g.fill();g.strokeStyle='#fff';g.lineWidth=1.5;g.stroke();
+  g.fillStyle='#fff';g.font='800 15px Urbanist, Trebuchet MS, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(String(i+1),start[0],start[1]);
+ });
+ if(state.gesture?.length){g.beginPath();state.gesture.forEach((pt,k)=>k?g.lineTo(...pt):g.moveTo(...pt));g.strokeStyle='#2369dc';g.lineWidth=10;g.setLineDash([]);g.stroke()}
+ if(which===traceStage){const label=active===strokes.length?`Semua ${strokes.length} strok selesai ✓`:`Strok ${active+1} daripada ${strokes.length} — ikut nombor ${active+1}`;const progress=$('strokeProgress');if(progress)progress.textContent=label;}
+}
+function tracePoint(e,which){let r=$(which).getBoundingClientRect();return[(e.clientX-r.left)/r.width*270,(e.clientY-r.top)/r.height*270]}
+function traceDown(e,which){if(phase!=='tracing'||which!==traceStage)return;let st=traceState[which],i=activeStroke(which);if(i>=paths[which].length)return;let p=tracePoint(e,which),start=samples(paths[which][i])[0];if(Math.hypot(p[0]-start[0],p[1]-start[1])>34){$('traceStatus').textContent='Mulakan pada nombor kuning. Bentuk huruf samar hanya sebagai panduan.';return}e.preventDefault();$(which).setPointerCapture(e.pointerId);st.pointer=e.pointerId;st.gesture=[p];drawTrace(which)}
+function traceMove(e,which){let st=traceState[which];if(st.pointer!==e.pointerId||!st.gesture)return;e.preventDefault();let p=tracePoint(e,which),l=st.gesture.at(-1);if(Math.hypot(p[0]-l[0],p[1]-l[1])>1.5)st.gesture.push(p);drawTrace(which)}
+function traceUp(e,which){let st=traceState[which];if(st.pointer!==e.pointerId||!st.gesture)return;e.preventDefault();let gesture=st.gesture,track=samples(paths[which][activeStroke(which)]),end=track.at(-1),first=gesture[0],last=gesture.at(-1);st.pointer=null;st.gesture=null;
+// Halaman 2: permissive touch tracing for B and b strokes.
+// Resample the actual finger path: Android may report only a few pointer events.
+const smoothGesture=samples(gesture);
+const isSmallC=which==='lower'&&activeStroke(which)===1;
+let correct=false,coverage=0;
+// V1.7.2: handwritten lowercase b begins with a vertical downstroke, then a rounded belly,
+// in two separate strokes. Accept a slightly wobbly finger trace.
+// Shape-awareness: a simple tap or scribble off the letter cannot pass.
+let near=0,furthest=0;
+const visited=new Set();
+for(const p of smoothGesture){
+  let best=0,bd=Infinity;
+  for(let i=0;i<track.length;i++){
+    let d=Math.hypot(p[0]-track[i][0],p[1]-track[i][1]);
+    if(d<bd){bd=d;best=i}
+  }
+  const tolerance=isSmallC?47:39;
+  if(bd<tolerance){near++;visited.add(Math.floor(best/Math.max(1,track.length-1)*10));furthest=Math.max(furthest,best)}
+}
+coverage=visited.size/11;
+const endDistance=Math.hypot(last[0]-end[0],last[1]-end[1]);
+const nearRate=near/Math.max(1,smoothGesture.length);
+const travelled=smoothGesture.reduce((sum,p,i)=>i?sum+Math.hypot(p[0]-smoothGesture[i-1][0],p[1]-smoothGesture[i-1][1]):0,0);
+correct=isSmallC
+  ? coverage>=.55&&endDistance<67&&nearRate>=.48&&travelled>115&&smoothGesture.length>=12
+  : coverage>=.6&&endDistance<55&&nearRate>=.53&&smoothGesture.length>15;
+if(correct){st.done.push(true);$('traceStatus').textContent=st.done.length<paths[which].length?`Bagus! Strok ${st.done.length} selesai. Sekarang ikut nombor ${st.done.length+1}.`:`Bagus! Semua strok ${which==='upper'?'B besar':'b kecil'} selesai.`}else $('traceStatus').textContent=which==='lower'&&activeStroke(which)===0?'Cuba lagi. Mulakan di titik kuning, lengkungkan ke kanan dan kembali ke bawah.':'Cuba lagi. Ikut garisan dari titik kuning hingga hujung.';
+if(st.done.length===paths[which].length){$(which+'Box').classList.add('done');if(which==='upper'){showTraceStage('lower');$('traceStatus').textContent='✅ B besar siap! Mulakan b kecil dengan batang menegak dari atas ke bawah, kemudian lengkung di sebelah kanan.'}}drawTrace(which);if(traceState.upper.done.length===3&&traceState.lower.done.length===2&&!successful){successful=true;$('traceStatus').textContent='🎉 Tahniah! B dan b berjaya disurih!';$('traceFinish').disabled=false;celebrate();saveResult()}}
+for(let which of ['upper','lower']){let c=$(which);c.addEventListener('pointerdown',e=>traceDown(e,which));c.addEventListener('pointermove',e=>traceMove(e,which));for(let ev of ['pointerup','pointercancel'])c.addEventListener(ev,e=>traceUp(e,which))}
+function resetTracing(){successful=false;skipped=false;traceState.upper={done:[],gesture:null};traceState.lower={done:[],gesture:null};for(let w of ['upper','lower']){$(w+'Box').classList.remove('done');drawTrace(w)}$('traceFinish').disabled=true;showTraceStage('upper');$('traceStatus').textContent='Langkah 1: Surih B besar dahulu.'}
+function openTracing(){hideBubbles();stopControl();phase='tracing';$('tracing').classList.remove('hidden');resetTracing();status('Aktiviti tracing B/b');}
+function closeTracing(){if(phase!=='tracing')return;$('tracing').classList.add('hidden');phase='search';status('Tracing ditutup. Tekan Interaksi untuk buka semula.');}
+
+let rewardAudioContext=null;
+function prepareRewardAudio(){
+ if(!sound)return;
+ try{
+  const AudioCtor=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtor)return;
+  if(!rewardAudioContext)rewardAudioContext=new AudioCtor();
+  if(rewardAudioContext.state==='suspended')rewardAudioContext.resume().catch(()=>{});
+ }catch(err){console.warn('Audio permissions:',err)}
+}
+// Unlock audio from an actual tap/stroke, not just at the moment of completion.
+document.addEventListener('pointerdown',prepareRewardAudio,{capture:true,passive:true});
+document.addEventListener('keydown',prepareRewardAudio,{capture:true});
+function celebrate(){
+ const box=$('confetti');box.replaceChildren();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  for(let i=0;i<90;i++){
+   const el=document.createElement('span');el.className='piece';
+   el.style.left=Math.random()*100+'%';el.style.setProperty('--drift',(Math.random()-.5)*220+'px');
+   el.style.setProperty('--duration',(1.7+Math.random()*1.5)+'s');
+   el.style.setProperty('--color',['#ffdb57','#6af4ec','#ed87ff','#7ffa8e','#ff8585'][i%5]);
+   el.style.setProperty('--rotate',Math.random()*90+'deg');box.append(el);
+  }
+  setTimeout(()=>box.replaceChildren(),3500);
+ }
+ if(sound)clap();
+}
+function clap(){
+ try{
+  prepareRewardAudio();
+  const ac=rewardAudioContext;
+  if(!ac)return;
+  const play=()=>{
+   const base=ac.currentTime+.04;
+   for(let i=0;i<11;i++){
+    const duration=.105,buffer=ac.createBuffer(1,Math.ceil(ac.sampleRate*duration),ac.sampleRate),data=buffer.getChannelData(0);
+    for(let j=0;j<data.length;j++)data[j]=(Math.random()*2-1)*Math.exp(-j/(ac.sampleRate*.029));
+    const src=ac.createBufferSource(),gain=ac.createGain(),filter=ac.createBiquadFilter();
+    src.buffer=buffer;filter.type='bandpass';filter.frequency.value=1450;filter.Q.value=.7;
+    gain.gain.value=.15+Math.random()*.07;
+    src.connect(filter);filter.connect(gain);gain.connect(ac.destination);
+    src.start(base+i*.082);src.stop(base+i*.082+duration);
+   }
+  };
+  if(ac.state==='running')play();else ac.resume().then(play).catch(()=>{});
+ }catch(err){console.warn('Tepukan tidak boleh dimainkan:',err)}
+}
+function saveResult(){try{localStorage.setItem('smartlibverse_mencari_merah_page2_v18_demo',JSON.stringify({page:2,tracingB:true,tracingb:true,updated:new Date().toISOString()}))}catch(e){}}
+function finishTracing(){if(phase!=='tracing')return;if(!successful&&!skipped)return;$('tracing').classList.add('hidden');if(skipped){phase='done';guidance('Kamu boleh ulang semula latihan huruf B dan b bila-bila masa.', 'done')}else{guidance('Tahniah! Kamu berjaya menyurih B dan b! Kita sudah belajar B untuk Bola.', 'done')}}
+$('inspectBtn').addEventListener('click',inspectObject);$('charNext').addEventListener('click',nextCharacter);$('guideNext').addEventListener('click',guideDismiss);$('interactBtn').addEventListener('click',()=>{if(phase==='done'){guidance('B untuk Bola. Bagus! Halaman 2 telah selesai.','done')}else interact()});$('hintBtn').addEventListener('click',()=>{if(phase==='tracing')return;showHintUntil=performance.now()+8000;guidance('Petunjuk: cari bola biru-putih pada rumput di hadapan bangku, sebelah kanan.',phase==='story'?'search':phase==='done'?'done':'search')});$('helpBtn').addEventListener('click',()=>{showHintUntil=performance.now()+8000;guidance('Cari bola pada tepi bangku. Gerakkan Ali menggunakan joystick atau ketik kawasan tanah.',phase==='done'?'done':'search')});
+$('dialogReplay').addEventListener('click',()=>{dialogIndex=0;characterBubble()});$('skipBtn').addEventListener('click',()=>{if(phase==='story'||phase==='guidance')startSearch();else if(phase==='tracing'){$('traceSkip').click()}});
+$('resetBtn').addEventListener('click',()=>{resetActors();$('tracing').classList.add('hidden');$('confetti').replaceChildren();dialogIndex=0;characterBubble()});$('soundBtn').addEventListener('click',()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Tepukan ON':'🔇 Tepukan OFF';$('soundBtn').setAttribute('aria-pressed',String(sound));if(sound){prepareRewardAudio();clap()}});$('traceClose').addEventListener('click',closeTracing);$('traceBack').addEventListener('click',()=>{let next=traceStage==='upper'?'lower':'upper';showTraceStage(next);$('traceStatus').textContent=next==='lower'?'Teruskan menyurih b kecil.':'B besar telah siap. Tekan Ke b kecil untuk meneruskan.'});$('traceReset').addEventListener('click',resetTracing);$('traceSkip').addEventListener('click',()=>{skipped=true;successful=false;$('traceStatus').textContent='Latihan dilangkau tanpa penalti.';$('traceFinish').disabled=false});$('traceFinish').addEventListener('click',finishTracing);
+$('toggleGhost').addEventListener('click',()=>{window.SMARTLIB_HYBRID_GHOST=window.SMARTLIB_HYBRID_GHOST===false;const active=window.SMARTLIB_HYBRID_GHOST!==false;$('toggleGhost').textContent=active?'👁 Bentuk Bantuan ON':'👁 Bentuk Bantuan OFF';$('toggleGhost').setAttribute('aria-pressed',String(active));drawTrace('upper');drawTrace('lower');});
+$('traceDemo').addEventListener('click',()=>{let which=traceStage,s=traceState[which],i=s.done.length;if(i>=paths[which].length)return;let track=samples(paths[which][i]),c=$(which),g=c.getContext('2d');drawTrace(which);g.setLineDash([]);g.strokeStyle='#ffb000';g.lineWidth=5;g.beginPath();track.forEach((p,j)=>j?g.lineTo(...p):g.moveTo(...p));g.stroke();$('traceStatus').textContent='Tunjuk Cara: ikut laluan keemasan. Kini cuba sendiri.'});
+window.addEventListener('resize',()=>{camera.ready=false;resizeWorld()});window.addEventListener('orientationchange',()=>{camera.ready=false;resizeWorld()});resizeWorld();resetActors();characterBubble();requestAnimationFrame(tick);
+window.__demoTest={getState:()=>({phase,ali:{...ali},abu:{...abu},pathLength:path.length,camera:{...camera},dialogIndex,successful,skipped,traceUpper:traceState.upper.done.length,traceLower:traceState.lower.done.length}),blocked,astar,footmove,update,resetActors,findRoute,interact,inspectObject,signBounds};
+})();
+</script><script>
+(()=>{
+ const btn=document.getElementById('fullscreenBtn');
+ if(!btn)return;
+ const reflect=()=>{const active=Boolean(document.fullscreenElement);document.body.classList.toggle('immersive',active);btn.textContent=active?'⛶ Keluar Penuh':'⛶ Skrin Penuh';btn.setAttribute('aria-pressed',String(active));};
+ btn.addEventListener('click',async()=>{try{if(document.fullscreenElement){await document.exitFullscreen();}else{if(document.body.requestFullscreen){await document.body.requestFullscreen({navigationUI:'hide'});}else{await document.documentElement.requestFullscreen({navigationUI:'hide'});} try{await screen.orientation?.lock?.('landscape')}catch(_){}}}catch(e){const w=document.querySelector('.orientation-notice');if(w){w.style.display='block';w.textContent='Skrin penuh tidak dibenarkan oleh pelayar ini. Cuba menu Chrome → Skrin penuh atau putar telefon.';}}reflect();});
+ document.addEventListener('fullscreenchange',reflect);reflect();
+})();
+</script><div id="bookChooser" hidden><section><h2>Pilih halaman cerita</h2><div class="choices"><button data-page="1" type="button">1. Ayam</button><button data-page="2" type="button">2. Bola</button><button data-page="3" type="button">3. Cawan</button><button data-page="4" type="button">4. Daun</button><button data-page="5" type="button">5. Epal</button><button data-page="6" type="button">6. Merah Ditemui!</button></div><button type="button" id="bookClose" style="margin-top:10px;width:100%">Tutup</button></section></div><script>(()=>{const chooser=document.getElementById('bookChooser');document.getElementById('bookMenu').onclick=()=>chooser.hidden=false;document.getElementById('bookClose').onclick=()=>chooser.hidden=true;document.querySelectorAll('#bookNav [data-page],#bookChooser [data-page]').forEach(b=>b.addEventListener('click',()=>{const n=Number(b.dataset.page);if(n<1||n>6)return;if(n===2){chooser.hidden=true;return;}if(window.parent!==window){window.parent.postMessage({type:'merah-book-nav',page:n},'*')}else location.href='../halaman-'+n+'/index.html';}));})();</script></body></html>

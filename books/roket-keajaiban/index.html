@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=20261122-character-art-v2">
-</head><body>
+<script src="../../library/flipbooks/js/finish.js"></script></head><body>
 <div class="app-shell">
 <header class="topline">
-  <a class="back" href="../../world/index.html?zone=library" aria-label="Kembali ke Perpustakaan Maya">← Perpustakaan Maya</a>
+  <a href="../../library/flipbooks/index.html" style="display:inline-flex;align-items:center;min-height:44px">Rak Buku Digital</a><a class="back" href="../../world/index.html?zone=library" aria-label="Kembali ke Perpustakaan Maya">← Perpustakaan Maya</a>
   <div class="brand"><span>📖</span><span>SMARTLIB<span class="aqua">verse</span></span><span class="brandstar">✦</span></div>
   <span class="edition">EDISI INTERAKTIF</span>
 </header>
@@ -29,7 +29,7 @@
   <div class="readerbar"><span id="pageLabel" aria-live="polite">Halaman 1 / 5</span><div id="dots" class="dots" role="group" aria-label="Pilih halaman"></div><div class="readerbuttons"><button id="zoomOut" title="Kecilkan teks" aria-label="Kecilkan teks">A−</button><button id="zoomIn" title="Besarkan teks" aria-label="Besarkan teks">A+</button><button id="fullscreen" title="Skrin penuh" aria-label="Skrin penuh" aria-pressed="false">⛶</button></div></div>
   <div class="book-stage"><article id="page" class="book-page" aria-live="polite"></article></div>
   <div class="booknav"><button id="prev" type="button">← Sebelumnya</button><span id="progressText">1 daripada 5 halaman</span><button id="next" type="button">Seterusnya →</button></div>
-  <div class="completion"><button id="done" disabled type="button">✓ Tamat Membaca</button><span id="completionHint">Lawati semua lima halaman untuk menamatkan bacaan.</span></div>
+  <div class="completion"><button id="done" type="button">Tamat Baca</button><span id="finish-status" role="status"></span><span id="completionHint">Lawati semua lima halaman untuk menamatkan bacaan.</span></div>
 </main>
 <footer>© 2026 SMARTLIB | Developed by Syahida Suffian · Flipbook pendidikan · Tiada integrasi dengan rekod NILAM rasmi.</footer>
 </div>
