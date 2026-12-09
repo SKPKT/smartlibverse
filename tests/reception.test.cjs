@@ -35,7 +35,7 @@ test('Reception renders LIBRA behind the desk, with separate tablet, lamps and b
  assert(calls.some(c=>c[0]==='scale'&&c[1]===view.scale&&c[2]===view.scale));
  const initial=im.requests.length;
  for(let frame=0;frame<100;frame++)reception.draw();
- assert.equal(im.requests.length,initial);assert.equal(initial,6,'Two lamps share one decoded sprite');
+ assert.equal(im.requests.length,initial);assert.equal(im.requests.filter(url=>!url.startsWith('./assets/plaza/')).length,6,'Two lamps share one decoded sprite');
  assert(!im.requests.some(url=>url.endsWith('/reception-counter.webp')),'Old replacement is not rendered');
 });
 
@@ -46,5 +46,5 @@ test('Reception asset failure preserves a bounded foreground counter and other o
  assert.deepEqual(objects.map(o=>o.id),['libra','map']);
  assert.doesNotThrow(()=>objects.forEach(o=>o.draw()));
  assert(calls.some(c=>c[0]==='roundRect'&&c[1]===8&&c[3]===480));
- assert.equal(im.requests.length,6,'Failed images must not start an unbounded reload loop');
+ assert.equal(im.requests.length,9,'Failed images must not start an unbounded reload loop');
 });

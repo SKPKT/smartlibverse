@@ -1,51 +1,115 @@
-export const categories = [
-  ['alphabet-quest', 'Misi Pengembara Huruf'],
-  ['number-quest', 'Dunia Nombor'],
-  ['science-quest', 'Sains'],
-  ['english-quest', 'English Quest'],
-  ['earth-quest', 'Bumi Kita']
-];
+import {stations,objects,floorY,gridY} from './stations.mjs';
+import {assistedRoute,collision,move} from '../../js/state.mjs';
+import {readProgress} from '../../js/foyer-progress.mjs';
 
-const game = '../../books/ali-abu-misi-mencari-merah/';
-export const materials = [{
-  category: 'alphabet-quest',
-  title: 'Ali & Abu: Misi Mencari Merah',
-  edition: 'A–E · V1.0.1',
-  href: game,
-  cover: game + 'assets/7477182194172c0deb3146fbc65ab17f39ec7418f36cceaece7670e98744ddbb.jpg',
-  character: game + 'assets/0b9c264fab3b0e1fcc2a8edaac234fc46fef9d97ddec4f6f147b86712ac158ae.png'
-}];
+const $=selector=>document.querySelector(selector);
+const canvas=$('#hall'), ctx=canvas.getContext('2d'), dialog=$('dialog'), hint=$('#hint');
+const makeImage=src=>{const image=new Image();image.src=src;return image;};
+const background=makeImage('../../assets/smartlib-academy/hall-background.png');
+let storage;
+try{storage=window.localStorage;}catch{}
+const {profile}=readProgress(storage);
+const avatar=makeImage('../../assets/start-plaza/avatar_'+profile.avatar+'_production_walk4.png');
+const state={profile,location:{x:500,y:555}};
+const sprites=stations.map(s=>makeImage('../../assets/smartlib-academy/submodules/'+s.art+'.png'));
+const sceneHeight=1000*941/1672;
+const keys=new Set(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let route=[], destination=null, direction=0, last=0, stride=0, walking=false, stickX=0,stickY=0,pointer=null;
 
-for (const [id, label] of categories) {
-  const entries = materials.filter(entry => entry.category === id);
-  if (!entries.length) continue;
-  const section = document.createElement('section');
-  const heading = document.createElement('h2');
-  heading.textContent = label;
-  section.append(heading);
-  for (const entry of entries) {
-    const link = document.createElement('a');
-    link.className = 'material-card';
-    link.href = entry.href;
-    const art = document.createElement('span');
-    art.className = 'material-art';
-    const cover = document.createElement('img');
-    cover.src = entry.cover;
-    cover.alt = '';
-    art.append(cover);
-    if (entry.character) {
-      const character = document.createElement('img');
-      character.className = 'material-character';
-      character.src = entry.character;
-      character.alt = '';
-      art.append(character);
-    }
-    const title = document.createElement('strong');
-    title.textContent = entry.title;
-    const edition = document.createElement('small');
-    edition.textContent = entry.edition;
-    link.append(art, title, edition);
-    section.append(link);
-  }
-  document.querySelector('#materials').append(section);
+function openStation(s){
+  if(s.href){location.assign(s.href);return;}
+  dialog.querySelector('h2').textContent=s.name;dialog.showModal();reset();
 }
+dialog.querySelector('button').onclick=()=>dialog.close();
+for(const s of stations){
+  const entry=document.createElement(s.href?'a':'button');
+  entry.dataset.id=s.id;
+  if(s.href)entry.href=s.href;else entry.onclick=()=>openStation(s);
+  const name=document.createElement('strong'),detail=document.createElement('small');
+  name.textContent=s.name;detail.textContent=s.detail||'Akan datang';
+  entry.append(name,detail);$('#materials').append(entry);
+}
+function nearby(){
+  return stations.find(s=>Math.hypot(state.location.x-s.x,state.location.y-s.y-40)<82);
+}
+function interact(){
+  const s=nearby();
+  if(s)openStation(s);else hint.textContent='Dekati stesen atau pilih melalui Navigasi stesen.';
+}
+$('#interact').onclick=interact;
+canvas.onpointerup=e=>{
+  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1000/r.width,y=(e.clientY-r.top)*sceneHeight/r.height;
+  const s=stations.find(s=>Math.abs(x-s.x)<=s.size/2 && y<=floorY(s.y)+10 && y>=floorY(s.y)-s.size-8);
+  const goal=s?{x:s.x,y:s.y+40}:{x,y:gridY(y)};
+  if(collision(goal.x,goal.y,objects))return;
+  route=assistedRoute(state.location,goal,objects);destination=s;canvas.focus({preventScroll:true});
+};
+const directions=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
+window.addEventListener('keydown',e=>{
+  const key=e.key.toLowerCase();
+  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(directions.includes(key)){e.preventDefault();keys.add(key);route=[];destination=null;}
+  if(key==='e'&&!e.repeat)interact();
+});
+window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
+const stick=$('#stick');
+function release(){stickX=stickY=0;pointer=null;stick.firstChild.style.transform='';}
+function drag(e){
+  if(e.pointerId!==pointer)return;
+  const r=stick.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/20,y=(e.clientY-r.top-r.height/2)/20,n=Math.max(1,Math.hypot(x,y));
+  stickX=x/n;stickY=y/n;stick.firstChild.style.transform='translate('+stickX*9+'px,'+stickY*9+'px)';
+}
+stick.onpointerdown=e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);route=[];destination=null;drag(e);};
+stick.onpointermove=drag;stick.onlostpointercapture=stick.onpointercancel=stick.onpointerup=release;
+function reset(){release();keys.clear();route=[];destination=null;last=0;}
+window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);
+$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{hint.textContent='Sila putar telefon secara melintang.';}};
+document.addEventListener('fullscreenchange',()=>$('#full').textContent=document.fullscreenElement?'Keluar skrin penuh':'Skrin penuh');
+
+function step(dt){
+  const p=state.location;
+  let dx=stickX+Number(keys.has('d')||keys.has('arrowright'))-Number(keys.has('a')||keys.has('arrowleft'));
+  let dy=stickY+Number(keys.has('s')||keys.has('arrowdown'))-Number(keys.has('w')||keys.has('arrowup'));
+  const speed=profile.easy?100:160;
+  if(route.length){
+    dx=route[0].x-p.x;dy=route[0].y-p.y;
+    if(Math.hypot(dx,dy)<1){route.shift();if(!route.length&&destination){hint.textContent=destination.name+' · Tekan Interaksi';destination=null;}return;}
+    dt=Math.min(dt,Math.hypot(dx,dy)/speed);
+  }
+  const x=p.x,y=p.y;move(state,dx,dy,dt,objects);
+  const distance=Math.hypot(p.x-x,p.y-y);walking=distance>.001;
+  if(walking){direction=Math.abs(dx)>Math.abs(dy)?(dx<0?2:3):(dy<0?1:0);stride+=distance;}
+}
+const mini=$('#mini').getContext('2d');
+function minimap(){
+  mini.fillStyle='#0a1e37';mini.fillRect(0,0,106,46);
+  for(const s of stations){
+    mini.fillStyle=s.href?'#ffdc91':'#7eb8d3';mini.fillRect(s.x/10,4+(s.y-155)*.07,5,4);
+  }
+  mini.fillStyle='white';mini.beginPath();mini.arc(state.location.x/10+2,6+(state.location.y-155)*.07,3,0,Math.PI*2);mini.fill();
+}
+function draw(time){
+  minimap();
+  const w=canvas.clientWidth, h=canvas.clientHeight, ratio=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}
+  ctx.setTransform(canvas.width/1000,0,0,canvas.height/sceneHeight,0,0);
+  ctx.clearRect(0,0,1000,sceneHeight);
+  if(background.naturalWidth)ctx.drawImage(background,0,0,1000,sceneHeight);
+  const near=nearby(), p=state.location;
+  const layers=stations.map((s,i)=>({y:s.y,paint(){
+    const y=floorY(s.y),bob=reduced.matches?0:3*Math.sin(time/570+i);
+    if(sprites[i].naturalWidth)ctx.drawImage(sprites[i],s.x-s.size/2,y-s.size+bob,s.size,s.size);
+    if(s===near){
+      ctx.font='600 16px Urbanist,system-ui';const width=ctx.measureText(s.name).width+20;
+      ctx.fillStyle='#0a2045ee';ctx.fillRect(s.x-width/2,y+3,width,23);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(s.name,s.x,y+20);
+    }
+  }}));
+  layers.push({y:p.y,paint(){
+    const h=57+(p.y-155)*.075,w=h*256/420,y=floorY(p.y);
+    ctx.beginPath();ctx.ellipse(p.x,y,w*.28,4,0,0,2*Math.PI);ctx.fillStyle='#09162d66';ctx.fill();
+    if(avatar.naturalWidth){const frame=walking&&!reduced.matches?Math.floor(stride/12)%4:0;ctx.drawImage(avatar,frame*256,direction*420,256,420,p.x-w/2,y-h*405/420,w,h);}
+  }});
+  layers.sort((a,b)=>a.y-b.y).forEach(item=>item.paint());
+}
+function frame(time){if(!document.hidden){if(!dialog.open)step(last?(time-last)/1000:0);draw(time);}last=time;requestAnimationFrame(frame);}
+requestAnimationFrame(frame);

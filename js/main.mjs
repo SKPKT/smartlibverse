@@ -18,7 +18,7 @@ function show(title,html){resetInput();auto=null;$('panel-title').textContent=ti
 function close(){panel.close();body.querySelectorAll('video').forEach(v=>v.pause());canvas.focus({preventScroll:true});}
 function btn(text,fn,parent=body){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',fn);parent.append(b);return b;}
 function card(title,text,parent=body){const el=document.createElement('section');el.className='card';const h=document.createElement('h3');h.textContent=title;const p=document.createElement('p');p.textContent=text;el.append(h,p);parent.append(el);return el;}
-function destinations(){const el=$('destinations');el.replaceChildren();for (const target of targets(s)) btn(target.name, () => {
+function destinations(){const el=$('destinations');el.replaceChildren();gardenExits(el);for (const target of targets(s)) btn(target.name, () => {
   const objects = zones.find(zone => zone.id === s.location.zone).objects;
   auto = assistedRoute(s.location, target, objects);
   if (!auto.length) {
@@ -29,7 +29,22 @@ function destinations(){const el=$('destinations');el.replaceChildren();for (con
   canvas.focus({preventScroll:true});
 }, el);}
 function changeZone(id){if(id==='plaza'){window.location.href=new URL('../',window.location.href).href;return;}if(id==='secret'&&!unlocked(s)){show('Zon Rahsia belum dibuka','<p>Selesaikan sekurang-kurangnya tiga misi utama, capai Tahap 3 dan miliki dua lencana untuk mendapatkan kunci.</p>');return;}s.location={zone:id,x:500,y:id==='plaza'?430:510};if(!s.visited.includes(id))s.visited.push(id);auto=null;persist();hud();destinations();toast(`Selamat datang ke ${zones.find(z=>z.id===id).name}`);}
-function map(){show('Peta Tujuh Kawasan','<p>Destinasi yang dipilih membawa avatar melalui portal. Zon Rahsia memerlukan kunci.</p>');for(const z of zones){const lock=z.id==='secret'&&!unlocked(s);const el=card(`${z.icon} ${z.name}`,lock?'Terkunci · Tahap 3 + 3 misi + 2 lencana':s.visited.includes(z.id)?'Sudah diterokai':'Belum diterokai');btn(lock?'Lihat Syarat':'Pergi ke Kawasan',()=>{close();changeZone(z.id);},el);}}
+function gardenExits(parent){
+ if(s.location.zone!=='garden')return;
+ for(const [label,path] of [['Kembali ke SMARTLIB Academy','./library/discovery/'],['Kembali ke Plaza','./']]){
+   btn(label,async()=>{
+     if(document.fullscreenElement)try{await document.exitFullscreen();}catch{}
+     window.location.assign(new URL(path,document.baseURI));
+   },parent);
+ }
+}
+function map(){show('Peta Tujuh Kawasan','<p>Destinasi yang dipilih membawa avatar melalui portal. Zon Rahsia memerlukan kunci.</p>');gardenExits(body);for(const z of zones){
+ if(z.id==='garden'){
+   const academy=card('SMARTLIB Academy','Portal Penemuan · Enam stesen termasuk Knowledge Garden.');
+   btn('Pergi ke Akademi',()=>window.location.assign(new URL('./library/discovery/',document.baseURI)),academy);
+   continue;
+ }
+ const lock=z.id==='secret'&&!unlocked(s);const el=card(`${z.icon} ${z.name}`,lock?'Terkunci · Tahap 3 + 3 misi + 2 lencana':s.visited.includes(z.id)?'Sudah diterokai':'Belum diterokai');btn(lock?'Lihat Syarat':'Pergi ke Kawasan',()=>{close();changeZone(z.id);},el);}}
 function openBook(id){const b=books.find(b=>b.id===id);if(!b)return;if(!s.opened.includes(id))s.opened.push(id);reward('books');persist();let page=0;const seen=new Set();function display(){seen.add(page);show(b.title,`<div class="story-art" role="img" aria-label="Ilustrasi ${escape(b.title)}">${b.icon}</div><p class="muted">Cerita demo asli · Halaman ${page+1} / ${b.pages.length}</p><p class="story-page">${escape(b.pages[page])}</p>`);const prev=btn('← Sebelumnya',()=>{page--;display();});prev.disabled=page===0;const next=btn('Seterusnya →',()=>{page++;display();});next.disabled=page===b.pages.length-1;const finish=btn(s.read.includes(id)?'Bacaan Telah Selesai':'Tamat Membaca',()=>{if(seen.size!==b.pages.length)return;if(!s.read.includes(id))s.read.push(id);reward('read');persist();show('Bacaan Selesai!',`<p>Kamu telah membaca ${escape(b.title)}. Jom uji kefahaman di Arena Kuiz.</p>`);btn('Mula Kuiz',()=>startQuiz(id));btn('Kembali ke Dunia',close);});finish.disabled=seen.size!==b.pages.length||page!==b.pages.length-1;btn('Video Bahasa Isyarat',()=>video(id));}display();}
 function video(id){const v=videos[id];show('Video Bahasa Isyarat',v?'<p>Video berlesen sekolah. Sari kata dan transkrip disediakan di bawah.</p>':'<p>Video Bahasa Isyarat belum dimuat naik.</p><p>Cerita teks tetap boleh dibaca. Tiada video BIM rekaan digunakan.</p>');if(v&&/^\.\/videos\/[\w./-]+\.(mp4|webm)$/.test(v.src)){const el=document.createElement('video');el.controls=true;el.preload='none';el.src=v.src;if(v.captions&&/^\.\/videos\/[\w./-]+\.vtt$/.test(v.captions)){const track=document.createElement('track');track.kind='captions';track.srclang='ms';track.label='Bahasa Melayu';track.src=v.captions;track.default=true;el.append(track);}body.append(el);card('Transkrip',v.transcript||'Transkrip belum disediakan.');}btn('Kembali ke Cerita',()=>openBook(id));}
 function quizChoice(){show('Arena Kuiz','<p>Pilih cerita yang telah selesai dibaca. Lulus dengan 4/5 jawapan betul. Tiada had masa.</p>');for(const b of books){const el=card(b.title,s.read.includes(b.id)?'Sedia untuk kuiz':'Baca semua halaman dahulu');btn(s.read.includes(b.id)?'Jawab Kuiz':'Baca Cerita',()=>s.read.includes(b.id)?startQuiz(b.id):openBook(b.id),el);}}
@@ -81,6 +96,6 @@ function frame(time){const dt=last?(time-last)/1000:0;last=time;if(!document.hid
 const requested=new URLSearchParams(window.location.search).get('zone');
 if(requested==='plaza'||requested==='secret'&&!unlocked(s)){changeZone('plaza');}
 if(requested&&requested!=='plaza'&&zones.some(z=>z.id===requested)&& (requested!=='secret'||unlocked(s))){
-  s.location={zone:requested,x:500,y:510};if(!s.visited.includes(requested))s.visited.push(requested);persist();
+  if(requested!=='garden'||s.location.zone!=='garden')s.location={zone:requested,x:500,y:510};if(!s.visited.includes(requested))s.visited.push(requested);persist();
 }
 hud();destinations();if(loaded.error)$('status').textContent='Simpanan demo tidak tersedia atau rosak. Sesi baharu dibuka tanpa mengubah data SMARTLIB.';requestAnimationFrame(frame);
