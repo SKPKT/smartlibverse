@@ -11,18 +11,25 @@ export const receptionParts=[
   {id:'right-lamp',url:'./assets/hd2d/props/reception-lamp.webp',x:447,bottom:607,height:62}
 ];
 // Clean foyer scenery has no NPC, map or active portal energy baked into it.
-export function createPlazaLayers({makeImage}={}){
+export function createPlazaLayers({makeImage,portals=[]}={}){
   const images=createImageCache(makeImage);
   const reception=receptionParts.map(part=>({...part,entry:images.get(part.url)}));
   const map=images.get('./assets/hd2d/props/world-map.webp');
+  const emblems=['cerita','penemuan','cabaran'].map(name=>images.get('./assets/plaza/portal-'+name+'.png'));
   function world(ctx,view,paint){ctx.save();ctx.translate(-view.left*view.scale,-view.top*view.scale);ctx.scale(view.scale,view.scale);paint();ctx.restore();}
   function ground(ctx,view,time,reduced){world(ctx,view,()=>{
-    for(const [i,x]of [546,841,1137].entries()){
+    for(const [i,portal] of portals.entries()){
+      const x=portal.x;
       const a=reduced?0.45:0.45+Math.sin(time/2300+i*1.3)*.08;
       ctx.save();ctx.globalAlpha=a;const glow=ctx.createRadialGradient(x,465,4,x,465,90);glow.addColorStop(0,'#6aefff');glow.addColorStop(1,'#47b9ff00');ctx.fillStyle=glow;ctx.fillRect(x-90,345,180,200);
       ctx.strokeStyle=i===0?'#d6baff':'#99f7ff';ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(x,430,58,106,0,Math.PI,TAU);ctx.stroke();
       if(!reduced)for(let p=0;p<3;p++){const t=(time/6000+p/3+i*.2)%1;ctx.globalAlpha=Math.sin(t*Math.PI)*.35;ctx.fillStyle='#e0faff';ctx.fillRect(x+Math.sin(p*2+i)*36,535-t*170,3,3);}
       ctx.restore();
+      const emblem=emblems[i];
+      if(imageReady(emblem)){
+        const bob=reduced?0:4*Math.sin(time*TAU/3600+i);
+        ctx.drawImage(emblem.image,x-portal.size/2,portal.top+bob,portal.size,portal.size);
+      }
     }
   });}
   function receptionist(ctx){

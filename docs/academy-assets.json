@@ -1,0 +1,112 @@
+[
+  {
+    "path": "assets/plaza/portal-cerita.png",
+    "source": "40767.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "9fd6679d45d2cff3966b0607d742aec1ae73379db885a17ba4e14aa7e6a5a760",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/plaza/portal-penemuan.png",
+    "source": "40736.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "56427430c284e43c1297b5eec1e50ec88e94db365f76d50e4ad53156f88d59ff",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/plaza/portal-cabaran.png",
+    "source": "40737.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "c004c37d82e41c35412881d3aa8568316bf1d087008af24093b0a5d0e9de49c0",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/smartlib-academy/hall-background.png",
+    "source": "a_highly_detailed_vibrant_hd_2d_jrpg_style_fantas.png",
+    "width": 1672,
+    "height": 941,
+    "mode": "RGB",
+    "format": "PNG",
+    "sha256": "285cfd11270ea51f2ec934fb6f4ad5537c03073fa99897b83766eb0ba7c81808",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/smartlib-academy/submodules/misi-pengembara-huruf.png",
+    "source": "40738.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "24f5fcee8117914be45add2c087c19993ab63e58b254d34c0b255ea1d60d2327",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/smartlib-academy/submodules/dunia-nombor.png",
+    "source": "40740.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "8037acca6f2908b7bccaf3e6ab8dd670fb8a45c54b2626a6ea0a19ba37b30071",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/smartlib-academy/submodules/sains.png",
+    "source": "40739.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "c9a5914fc2b7aaeabde7249177f9dc7350cfe108ce79e94f419e113b30dcf5b4",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/smartlib-academy/submodules/english-quest.png",
+    "source": "40424.png",
+    "width": 1536,
+    "height": 1536,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "1a2af65c828679bcd55a6afb76994d79c09447014d44bd568fb04582365f06d3",
+    "note": "Alpha derivative; review edges"
+  },
+  {
+    "path": "references/english-quest-original.webp",
+    "source": "40424.png",
+    "width": 1536,
+    "height": 1536,
+    "mode": "RGB",
+    "format": "WEBP",
+    "sha256": "eee98730a37e8111101a091e6325bdb9970b335ab51f2f4ba034ff6390e74bb8",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/smartlib-academy/submodules/bumi-kita.png",
+    "source": "40741.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "ad0bf3bcd8fccdb373418fcedeae6f7fb335eb5b34f59e2e46212fadbb0d0237",
+    "note": "Original supplied bytes"
+  },
+  {
+    "path": "assets/smartlib-academy/submodules/knowledge-garden.png",
+    "source": "40742.png",
+    "width": 1254,
+    "height": 1254,
+    "mode": "RGBA",
+    "format": "PNG",
+    "sha256": "e14d6634f5d477d2b1e748fda772c7185cd4a7c7f8e68417f8357b8fecf17149",
+    "note": "Original supplied bytes"
+  }
+]

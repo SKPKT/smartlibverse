@@ -76,13 +76,13 @@ async function finishBooks(books,blocked){
 async function game(){
   const ctx=await context(),p=await ctx.newPage();
   await p.goto(new URL('library/discovery/',base).href);
-  assert.deepEqual(await p.locator('#materials h2').allTextContents(),['Misi Pengembara Huruf']);
-  const labels=await p.evaluate(async()=> (await import('./hub.mjs')).categories.map(c=>c[1]));
-  assert.deepEqual(labels,['Misi Pengembara Huruf','Dunia Nombor','Sains','English Quest','Bumi Kita']);
-  await p.locator('#materials a').click();
+  assert.equal(await p.locator('#materials > *').count(),6);
+  const labels=await p.evaluate(async()=> (await import('./stations.mjs')).stations.map(s=>s.name));
+  assert.deepEqual(labels,['Misi Pengembara Huruf','Dunia Nombor','Sains','English Quest','Bumi Kita','Knowledge Garden']);
+  await p.locator('#materials a[data-id="alphabet-quest"]').click();
   await p.frameLocator('#game').locator('#bookMenu').waitFor();
-  await p.goBack({waitUntil:'domcontentloaded'});await p.locator('#materials a').waitFor();
-  await p.locator('#materials a').click();const inside=p.frameLocator('#game');
+  await p.goBack({waitUntil:'domcontentloaded'});await p.locator('#materials a[data-id="alphabet-quest"]').waitFor();
+  await p.locator('#materials a[data-id="alphabet-quest"]').click();const inside=p.frameLocator('#game');
   for(let n=1;n<=6;n++){
     if(n>1){await inside.locator('#bookMenu').click();await inside.locator('#bookChooser [data-page="'+n+'"]').click();}
     const frame=await p.waitForEvent('framenavigated',{predicate:f=>f.url().includes('/halaman-'+n+'/'),timeout:400}).catch(()=>p.frames().find(f=>f.url().includes('/halaman-'+n+'/')));
@@ -136,8 +136,8 @@ async function navigation(){
  await p.setViewportSize({width:1366,height:768});
  await p.goto(base.href);
  await p.getByText('Navigasi Bantuan',{exact:true}).click();
- await p.locator('[data-hotspot="portal3"]').click();
- await p.getByRole('link',{name:'Bahan Pembelajaran'}).click({timeout:20000});
+ await p.locator('[data-hotspot="portal2"]').click();
+ await p.locator('[data-zone=academy]').click({timeout:20000});
  await p.waitForURL('**/library/discovery/');
  await p.screenshot({path:output+'/portal-penemuan.png'});
  await ctx.addInitScript(()=>{
@@ -145,15 +145,15 @@ async function navigation(){
    window.rewardSounds=0;
    AudioBufferSourceNode.prototype.start=function(...args){window.rewardSounds++;return start.apply(this,args);};
  });
- await p.locator('#materials a').click();
+ await p.locator('#materials a[data-id="alphabet-quest"]').click();
  const game=p.frameLocator('#game');
  await game.locator('#soundBtn').click();await game.locator('#soundBtn').click();
  const chapter=p.frames().find(f=>f.url().includes('/halaman-1/'));
  await chapter.waitForFunction(()=>window.rewardSounds>0);
  await game.locator('#fullscreenBtn').click();await chapter.waitForFunction(()=>!!document.fullscreenElement);
  await game.locator('#fullscreenBtn').click();await chapter.waitForFunction(()=>!document.fullscreenElement);
- await p.goBack({waitUntil:'domcontentloaded'});await p.locator('#materials a').waitFor();
- await p.getByRole('link',{name:/Plaza Mula/}).click();await p.waitForURL(base.href);
+ await p.goBack({waitUntil:'domcontentloaded'});await p.locator('#materials a[data-id="alphabet-quest"]').waitFor();
+ await p.getByRole('link',{name:'Kembali ke Plaza'}).click();await p.waitForURL(base.href);
  await p.goto(shelf);await p.locator('#search').fill('roket');
  await p.locator('[data-book="roket"] .read-link').click();await p.locator('#next').click();await p.reload();
  await p.locator('#done').click();assert.match(await p.locator('#finish-status').innerText(),/Baki 3/);
