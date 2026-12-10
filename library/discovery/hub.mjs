@@ -1,9 +1,10 @@
-import {stations,objects,floorY,gridY} from './stations.mjs';
+import {stations,objects,floorY,gridY,approach} from './stations.mjs';
+import {frameHall, scenePoint, sceneWidth, sceneHeight} from './camera.mjs';
 import {assistedRoute,collision,move} from '../../js/state.mjs';
 import {readProgress} from '../../js/foyer-progress.mjs';
 
 const $=selector=>document.querySelector(selector);
-const canvas=$('#hall'), ctx=canvas.getContext('2d'), dialog=$('dialog'), hint=$('#hint');
+const canvas=$('#hall'), ctx=canvas.getContext('2d'), dialog=$('#station-info'), hint=$('#hint');
 const makeImage=src=>{const image=new Image();image.src=src;return image;};
 const background=makeImage('../../assets/smartlib-academy/hall-background.png');
 let storage;
@@ -12,7 +13,18 @@ const {profile}=readProgress(storage);
 const avatar=makeImage('../../assets/start-plaza/avatar_'+profile.avatar+'_production_walk4.png');
 const state={profile,location:{x:500,y:555}};
 const sprites=stations.map(s=>makeImage('../../assets/smartlib-academy/submodules/'+s.art+'.png'));
-const sceneHeight=1000*941/1672;
+let immersive=false, lastNearbyId=null;
+const picker=$('#station-picker');
+function pickerClosed(){ $('#station-list').append($('#materials')); }
+picker.addEventListener('close',pickerClosed);
+$('#picker-close').onclick=()=>picker.close();
+$('#stations-open').onclick=()=>{
+  reset();picker.insertBefore($('#materials'),$('#picker-close'));picker.showModal();
+};
+function currentView(rect){
+  return frameHall(rect.width,rect.height,immersive,{x:state.location.x,y:floorY(state.location.y)});
+}
+
 const keys=new Set(), reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let route=[], destination=null, direction=0, last=0, stride=0, walking=false, stickX=0,stickY=0,pointer=null;
 
@@ -30,7 +42,14 @@ for(const s of stations){
   entry.append(name,detail);$('#materials').append(entry);
 }
 function nearby(){
-  return stations.find(s=>Math.hypot(state.location.x-s.x,state.location.y-s.y-40)<82);
+  const p=state.location;
+  let nearest=null,distance=82;
+  for(const s of stations){
+    const stop=approach(s);
+    const d=Math.min(Math.hypot(p.x-stop.x,p.y-stop.y),Math.hypot(p.x-s.x,p.y-stop.y));
+    if(d<distance){nearest=s;distance=d;}
+  }
+  return nearest;
 }
 function interact(){
   const s=nearby();
@@ -38,16 +57,17 @@ function interact(){
 }
 $('#interact').onclick=interact;
 canvas.onpointerup=e=>{
-  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*1000/r.width,y=(e.clientY-r.top)*sceneHeight/r.height;
+  const r=canvas.getBoundingClientRect();
+  const {x,y}=scenePoint(currentView(r),e.clientX-r.left,e.clientY-r.top);
   const s=stations.find(s=>Math.abs(x-s.x)<=s.size/2 && y<=floorY(s.y)+10 && y>=floorY(s.y)-s.size-8);
-  const goal=s?{x:s.x,y:s.y+40}:{x,y:gridY(y)};
+  const goal=s?approach(s):{x,y:gridY(y)};
   if(collision(goal.x,goal.y,objects))return;
   route=assistedRoute(state.location,goal,objects);destination=s;canvas.focus({preventScroll:true});
 };
 const directions=['w','a','s','d','arrowup','arrowdown','arrowleft','arrowright'];
 window.addEventListener('keydown',e=>{
   const key=e.key.toLowerCase();
-  if(dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(dialog.open||picker.open||e.altKey||e.ctrlKey||e.metaKey)return;
   if(directions.includes(key)){e.preventDefault();keys.add(key);route=[];destination=null;}
   if(key==='e'&&!e.repeat)interact();
 });
@@ -63,8 +83,31 @@ stick.onpointerdown=e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);rou
 stick.onpointermove=drag;stick.onlostpointercapture=stick.onpointercancel=stick.onpointerup=release;
 function reset(){release();keys.clear();route=[];destination=null;last=0;}
 window.addEventListener('blur',reset);document.addEventListener('visibilitychange',reset);
-$('#full').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch{hint.textContent='Sila putar telefon secara melintang.';}};
-document.addEventListener('fullscreenchange',()=>$('#full').textContent=document.fullscreenElement?'Keluar skrin penuh':'Skrin penuh');
+function setImmersive(on){
+  immersive=on;
+  lastNearbyId=null;
+  document.documentElement.classList.toggle('immersive',on);
+  const label=on?'Keluar skrin penuh':'Skrin penuh';
+  $('#full').textContent=on?'Keluar':label;
+  $('#full').setAttribute('aria-label',label);
+  $('#full').setAttribute('aria-pressed',String(on));
+  if(picker.open)picker.close();
+  hint.textContent=on?'':'Sentuh stesen atau gunakan anak panah untuk bergerak.';
+  reset();
+}
+$('#full').onclick=async()=>{
+  if(immersive){
+    if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{});
+    setImmersive(Boolean(document.fullscreenElement));
+  }else{
+    setImmersive(true);
+    try{await document.documentElement.requestFullscreen?.();}catch{/* Immersive layout also works within the browser. */}
+  }
+};
+document.addEventListener('fullscreenchange',()=>setImmersive(Boolean(document.fullscreenElement)));
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&immersive&&!document.fullscreenElement&&!dialog.open&&!picker.open)setImmersive(false);
+});
 
 function step(dt){
   const p=state.location;
@@ -90,26 +133,33 @@ function minimap(){
 }
 function draw(time){
   minimap();
-  const w=canvas.clientWidth, h=canvas.clientHeight, ratio=Math.min(devicePixelRatio||1,2);
+  const rect=canvas.getBoundingClientRect(), w=rect.width, h=rect.height, ratio=Math.min(devicePixelRatio||1,2);
   if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)){canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);}
-  ctx.setTransform(canvas.width/1000,0,0,canvas.height/sceneHeight,0,0);
-  ctx.clearRect(0,0,1000,sceneHeight);
-  if(background.naturalWidth)ctx.drawImage(background,0,0,1000,sceneHeight);
+  if(!w||!h)return;
+  const view=currentView(rect);
+  const sx=view.scale*canvas.width/w, sy=view.scale*canvas.height/h;
+  ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.setTransform(sx,0,0,sy,-view.left*sx,-view.top*sy);
+  if(background.naturalWidth)ctx.drawImage(background,0,0,sceneWidth,sceneHeight);
   const near=nearby(), p=state.location;
+  if(immersive&&lastNearbyId!==(near?.id??null)){
+    lastNearbyId=near?.id??null;
+    hint.textContent=near?near.name+' · Tekan Interaksi':'';
+  }
   const layers=stations.map((s,i)=>({y:s.y,paint(){
     const y=floorY(s.y),bob=reduced.matches?0:3*Math.sin(time/570+i);
     if(sprites[i].naturalWidth)ctx.drawImage(sprites[i],s.x-s.size/2,y-s.size+bob,s.size,s.size);
-    if(s===near){
+    if(s===near&&!immersive){
       ctx.font='600 16px Urbanist,system-ui';const width=ctx.measureText(s.name).width+20;
       ctx.fillStyle='#0a2045ee';ctx.fillRect(s.x-width/2,y+3,width,23);ctx.textAlign='center';ctx.fillStyle='#fff';ctx.fillText(s.name,s.x,y+20);
     }
   }}));
   layers.push({y:p.y,paint(){
-    const h=57+(p.y-155)*.075,w=h*256/420,y=floorY(p.y);
+    const h=1.38*(57+(p.y-155)*.075),w=h*256/420,y=floorY(p.y);
     ctx.beginPath();ctx.ellipse(p.x,y,w*.28,4,0,0,2*Math.PI);ctx.fillStyle='#09162d66';ctx.fill();
     if(avatar.naturalWidth){const frame=walking&&!reduced.matches?Math.floor(stride/12)%4:0;ctx.drawImage(avatar,frame*256,direction*420,256,420,p.x-w/2,y-h*405/420,w,h);}
   }});
   layers.sort((a,b)=>a.y-b.y).forEach(item=>item.paint());
 }
-function frame(time){if(!document.hidden){if(!dialog.open)step(last?(time-last)/1000:0);draw(time);}last=time;requestAnimationFrame(frame);}
+function frame(time){if(!document.hidden){if(!dialog.open&&!picker.open)step(last?(time-last)/1000:0);draw(time);}last=time;requestAnimationFrame(frame);}
 requestAnimationFrame(frame);

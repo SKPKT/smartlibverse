@@ -1,2 +1,34 @@
 *{box-sizing:border-box}html{color-scheme:dark;background:#08162b;color:#f5faff;font:500 16px Urbanist,system-ui,sans-serif}body{margin:0}main{max-width:1160px;margin:auto;padding:clamp(10px,2vw,24px);padding-bottom:max(16px,env(safe-area-inset-bottom))}header,.controls,nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}header{margin-bottom:12px}header span{color:#9fe4f1;font-size:.86rem}h1,h2,p{margin:0}h1{font-size:clamp(1.45rem,3vw,2.3rem)}h2{font-size:1.15rem;margin:.8rem 0}button,a{font:inherit;color:inherit;background:#122e50;border:1px solid #53799c;border-radius:10px;padding:.55rem .85rem;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;cursor:pointer}button:focus-visible,a:focus-visible,canvas:focus-visible{outline:3px solid #ffda89;outline-offset:2px}.scene{background:#04101f;display:grid;place-items:center;border:1px solid #53799c;border-radius:12px}#hall{display:block;width:100%;height:auto;aspect-ratio:1672/941;touch-action:none}.controls{margin:.5rem 0;flex-wrap:nowrap}.controls p{font-size:.95rem;color:#cce2ed;flex:1}#stick{display:grid;place-items:center;width:56px;height:56px;flex:none;border-radius:50%;border:1px solid #71c6df;background:#15324c;touch-action:none;user-select:none}#stick b{font-size:23px;color:#a5e9f2}#interact{background:#ffda89;color:#10203b;font-weight:800}#materials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#materials>*{display:grid;justify-items:start;text-align:left;align-content:center;gap:3px}#materials small{color:#b1cede}dialog{background:#102540;color:white;border:1px solid #91cddc;border-radius:16px;padding:1.4rem}dialog p{margin-bottom:1rem}dialog::backdrop{background:#030c1dc9}@media(max-width:600px){#materials{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(orientation:landscape) and (max-height:540px){main{padding:4px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}header{margin:0}header span{display:none}.scene #hall{width:auto;max-width:100%;height:auto;max-height:calc(100dvh - 122px);object-fit:contain}.controls{margin:3px 0}.stations{margin-top:8px}}
 #mini{width:92px;height:44px;border:1px solid #53799c;border-radius:8px}@media(max-width:389px){#mini{width:74px}}
+
+/* In reader view the hall keeps its intrinsic proportions. In game view the
+   camera supplies the aspect ratio and the controls sit above its canvas. */
+#stations-open{display:none}
+#station-picker{max-height:88dvh;width:min(92vw,640px);overflow:auto}
+#picker-close{margin-top:12px}
+html.immersive, .immersive body{overflow:hidden;overscroll-behavior:none}
+.immersive main{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;margin:0;padding:0;isolation:isolate}
+.immersive .scene{position:absolute;inset:0;display:block;border:0;border-radius:0}
+.immersive .scene #hall{width:100%;height:100%;max-width:none;max-height:none;aspect-ratio:auto}
+.immersive header,.immersive .controls{
+  position:absolute;z-index:1;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));
+  margin:0;pointer-events:none
+}
+.immersive header{top:max(6px,env(safe-area-inset-top));align-items:flex-start}
+.immersive header>div,.immersive header nav,.immersive #hint:not(:empty){
+  background:#07192fe8;border:1px solid #80cfe38a;border-radius:12px
+}
+.immersive header>div{padding:7px 11px}
+.immersive h1{font-size:clamp(.95rem,2.2vw,1.35rem)}
+.immersive header span,.immersive .stations{display:none}
+.immersive header nav{display:flex;align-items:center;gap:2px;padding:2px}
+.immersive header button,.immersive header a{font-size:.88rem;background:transparent;border:0;min-width:44px}
+.immersive header #mini{width:64px;height:32px;border:0}
+.immersive #stations-open{display:inline-flex}
+.immersive .controls{bottom:max(8px,env(safe-area-inset-bottom));align-items:flex-end}
+.immersive .controls #hint{flex:0 1 auto;text-align:center;margin:auto auto 0}
+.immersive #hint:not(:empty){padding:6px 12px;font-size:.9rem}
+.immersive #stick{width:60px;height:60px;background:#0c2645df;border:2px solid #98d5e5}
+.immersive #interact{min-height:48px;box-shadow:0 2px 8px #0b172b88}
+.immersive header nav,.immersive #stick,.immersive #interact{pointer-events:auto}
+@media(max-width:550px){.immersive header{gap:4px}.immersive header nav{margin-left:auto}.immersive header button,.immersive header a{padding:.3rem .45rem}}

@@ -32,9 +32,9 @@ try{
   if(width<1000)await page.touchscreen.tap(x,y);else await page.mouse.click(x,y);
   await page.waitForFunction(()=>document.querySelector('#hint').textContent==='Sains · Tekan Interaksi');
   await page.getByRole('button',{name:'Interaksi',exact:true}).click();await page.getByRole('dialog').waitFor();
-  assert.equal(await page.locator('dialog h2').textContent(),'Sains');await page.keyboard.press('Escape');
+  assert.equal(await page.locator('#station-info h2').textContent(),'Sains');await page.keyboard.press('Escape');
   for(const s of stations.filter(s=>!s.href)){
-   const entry=page.locator('[data-id="'+s.id+'"]');await entry.click();assert.equal(await page.locator('dialog h2').textContent(),s.name);
+   const entry=page.locator('[data-id="'+s.id+'"]');await entry.click();assert.equal(await page.locator('#station-info h2').textContent(),s.name);
    await page.getByRole('button',{name:'Tutup'}).click();
   }
   const before=await page.evaluate(()=>localStorage.getItem('smartlibverse_demo_v1'));
