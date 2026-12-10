@@ -1,8 +1,9 @@
 <!doctype html>
 <html lang="ms"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>SMARTLIB Academy · SMARTLIBverse</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:wght@500;600;700;800&display=swap"><link rel="stylesheet" href="./hall.css"></head>
-<body><main><header><div><span>Portal Penemuan</span><h1>SMARTLIB Academy</h1></div><nav><canvas id="mini" width="106" height="46" role="img" aria-label="Peta mini SMARTLIB Academy. Enam stesen mengelilingi laluan tengah."></canvas><button id="full">Skrin penuh</button><a href="../../">Kembali ke Plaza</a></nav></header>
+<body><main><header><div><span>Portal Penemuan</span><h1>SMARTLIB Academy</h1></div><nav><canvas id="mini" width="106" height="46" role="img" aria-label="Peta mini SMARTLIB Academy. Enam stesen mengelilingi laluan tengah."></canvas><button id="stations-open" aria-haspopup="dialog" aria-controls="station-picker">Stesen</button><button id="full">Skrin penuh</button><a href="../../" aria-label="Kembali ke Plaza"><span class="long">Kembali ke </span>Plaza</a></nav></header>
 <section class="scene" aria-label="Dewan SMARTLIB Academy"><canvas id="hall" width="1672" height="941" tabindex="0" aria-label="Dewan akademi. Bergerak dengan anak panah atau WASD. Tekan E untuk berinteraksi. Gunakan senarai stesen untuk akses terus."></canvas></section>
 <div class="controls"><div id="stick" aria-label="Joystick sentuhan"><b>✥</b></div><p id="hint" role="status">Sentuh stesen atau gunakan anak panah untuk bergerak.</p><button id="interact">Interaksi</button></div>
-<section class="stations"><h2>Navigasi stesen</h2><div id="materials"></div></section></main>
-<dialog><h2></h2><p>Akan datang</p><button autofocus>Tutup</button></dialog><script type="module" src="./hub.mjs"></script></body></html>
+<section class="stations" id="station-list"><h2>Navigasi stesen</h2><div id="materials"></div></section></main>
+<dialog id="station-picker" aria-labelledby="picker-title"><h2 id="picker-title">Navigasi stesen</h2><button id="picker-close">Tutup</button></dialog>
+<dialog id="station-info" aria-labelledby="station-title"><h2 id="station-title"></h2><p>Akan datang</p><button autofocus>Tutup</button></dialog><script type="module" src="./hub.mjs"></script></body></html>
