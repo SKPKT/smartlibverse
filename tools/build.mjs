@@ -3,7 +3,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 const root=path.resolve(import.meta.dirname,'..');
-const files=['index.html','world','css','js','data','assets','books','libra-robot.webp','icon-192.png'];
+const files=['index.html','title','world','css','js','data','assets','books','libra-robot.webp','icon-192.png'];
 await mkdir(path.join(root,'dist'),{recursive:true});
 for(const file of files)await cp(path.join(root,file),path.join(root,'dist',file),{recursive:true});
 // Only books marked published in the catalog may enter the Pages artifact.

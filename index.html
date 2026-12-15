@@ -102,13 +102,14 @@ function updateUi(){const game=readGame(),x=xpTotal(game);$('#lvl').textContent=
  $('#questRows').innerHTML=lines.map((l,i)=>`<div class="queststep ${l[1]?'done':''}"><span class="number">${i+1}</span><span>${l[0]}</span><span class="stepcheck">${l[1]?'✓':''}</span></div>`).join('')}
 function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>t.classList.remove('show'),2300)};
 function openModal(html,type){modalType=type;$('#dialog').innerHTML=`<button class="xclose" data-close="1" aria-label="Tutup">×</button>`+html;$('#overlay').classList.add('open');pressed.clear();releaseJoystick();goal=null;route=null;$('#dialog').querySelector('button')?.focus();};
-function closeModal(){$('#overlay').classList.remove('open');modalType=null;canvas.focus({preventScroll:true})};
+function closeModal(){if(gatewayIntro && modalType==='avatar'){gatewayIntro=false;libraModal();return;} $('#overlay').classList.remove('open');modalType=null;canvas.focus({preventScroll:true})};
 const destinationArt = {library:'hd2d/library/library-hall.webp',story:'hd2d/zones/gallery.webp',edu:'hd2d/zones/quiz.webp',trophy:'hd2d/zones/awards.webp',academy:'smartlib-academy/hall-background.png',secret:'hd2d/zones/secret.webp'};
 function zoneCard(z){let yes=st.visited.includes('zone:'+z.id);return `<button class="zone" style="--z1:${z.shade[0]};--z2:${z.shade[1]}" data-zone="${z.id}"><img src="./assets/${destinationArt[z.id]}" alt="" style="width:100%;height:clamp(50px,12vh,100px);object-fit:contain"><b>${z.name} ${yes?'✓':''}</b><small>${z.desc}</small></button>`};
 function mapModal(){openModal(`<div class="dlg-kicker">WORLD MAP · SMARTLIBverse</div><h2>🗺️ Enam Dunia Ilmu</h2><p>Pilih zon untuk memasuki dunia pembelajaran sebenar. Kemajuan menggunakan simpanan permainan yang sama.</p><div class="zonegrid">${zoneData.map(zoneCard).join('')}</div><div class="dialog-actions"><button class="btn" data-close="1">Kembali ke Plaza</button></div>`,'map');};
 function libraModal(){if(!st.metLibra){st.metLibra=true;save();}const game=readGame()||freshGame();if(walkDistance>8&&!game.rewards.includes('tutorial')){if(completeTutorial(gameStorage))toast('🎖️ Misi LIBRA selesai · +20 XP');else toast('Kemajuan tidak dapat disimpan; simpanan lama dikekalkan.');}updateUi();openModal(`<div class="dlg-kicker">PENJAGA ILMU · NPC</div><h2>🤖 LIBRA AI</h2><div class="libra-dlg"><img src="assets/start-plaza/libra_ai.png" alt="LIBRA AI robot pembimbing"><p><b style="color:#fff">Hai, penjelajah!</b> Selamat datang ke Plaza Mula. Bergerak ke tiga portal bercahaya untuk menerokai dunia ilmu. Jika perlukan panduan, buka Peta Dunia di sebelah kanan.</p></div><p>♿ Panduan diberikan secara teks dan visual, tanpa keperluan audio.</p><div class="dialog-actions"><button class="btn gold" data-action="map">🗺️ Buka Peta Dunia</button><button class="btn" data-close="1">Teruskan menjelajah</button></div>`,'libra')};
 function portalModal(h){if(!st.portalVisits.includes(h.id)){st.portalVisits.push(h.id);addXp(h.id,10);save();updateUi()};const zs=h.zones.map(id=>zoneData.find(z=>z.id===id));openModal(`<div class="dlg-kicker">${h.role} · PILIH DESTINASI</div><h2>✨ ${h.title}</h2><p>Satu portal membawa ke dua destinasi. Pilih zon untuk meneruskan pengembaraan dan aktiviti pembelajaran.</p><div class="zonegrid">${zs.map(zoneCard).join('')}</div><div class="dialog-actions"><button class="btn" data-action="map">Semua 6 zon</button><button class="btn" data-close="1">Kembali ke Foyer</button></div>`,'portal')};
 function zoneModal(z){enterWorld(z)}
+let gatewayIntro = false;
 function avatarModal(){let selected=st.gender;openModal(`<div class="dlg-kicker">PENJELAJAH SMARTLIBverse</div><h2>👤 Pilih Avatar</h2><p>Kedua-dua karakter berpakaian sopan. Pilihan disimpan pada pelayar ini sahaja.</p><div class="avatar-choices"><button class="avatar-choice ${selected==='lelaki'?'selected':''}" data-avatar="lelaki"><img src="assets/start-plaza/avatar_lelaki_preview.png" style="object-fit:contain" alt="Avatar lelaki HD-2D"><b>👦 Lelaki</b></button><button class="avatar-choice ${selected==='perempuan'?'selected':''}" data-avatar="perempuan"><img src="assets/start-plaza/avatar_perempuan_preview.png" style="object-fit:contain" alt="Avatar perempuan bertudung HD-2D"><b>👧 Perempuan Bertudung</b></button></div><div class="dialog-actions"><button class="btn" data-close="1">Kembali ke permainan</button></div>`,'avatar')};
 
 function spriteLabModal(){
@@ -323,6 +324,13 @@ function loop(t){if(!last)last=t;const elapsed=Math.min(100,Math.max(0,t-last));
 }
 window.addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{pressed.clear();releaseJoystick();last=0;fixedAccumulator=0;if(document.hidden)save();});
 BG.onload=draw;Object.values(sprites).forEach(im=>im.onload=draw);updateUi();requestAnimationFrame(loop);
+if(new URL(window.location.href).searchParams.get('intro')==='avatar'){
+ const plazaUrl=new URL(window.location.href);
+ plazaUrl.searchParams.delete('intro');
+ window.history.replaceState(window.history.state,'',plazaUrl);
+ gatewayIntro=true;
+ avatarModal();
+}
 })();
 </script>
 </body>
