@@ -40,6 +40,10 @@ try{
    assert.equal(signs.length,book.pages[n].bimVocabulary.length);
    signs.forEach(s=>assert.deepEqual(s,{width:1200,height:960,fit:'contain'}));
    assert.equal(await page.locator('#storyImage').evaluate(img=>getComputedStyle(img).objectFit),'contain');
+   const fit=await page.evaluate(()=>{const figure=document.querySelector('.story-figure').getBoundingClientRect(),image=document.querySelector('#storyImage').getBoundingClientRect();return {figure:figure.toJSON(),image:image.toJSON()};});
+   assert(fit.image.top>=fit.figure.top-.5&&fit.image.bottom<=fit.figure.bottom+.5&&fit.image.left>=fit.figure.left-.5&&fit.image.right<=fit.figure.right+.5,'Story image stays within its specified container');
+   const range=width<768?[240,340]:width<1024?[320,420]:[440,580];
+   assert(fit.figure.height>=range[0]&&fit.figure.height<=range[1]);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`Page overflow at ${width}`);
    const geo=await page.evaluate(()=>({side:document.querySelector('.bim-side').getBoundingClientRect().toJSON(),story:document.querySelector('.story-area').getBoundingClientRect().toJSON(),rail:getComputedStyle(document.querySelector('#signList')).display,text:getComputedStyle(document.querySelector('#storyText')).fontSize}));
    if(width<768){assert(geo.side.bottom<=geo.story.top);assert.equal(geo.rail,'flex');assert.equal(geo.text,'18px');}
@@ -51,7 +55,7 @@ try{
     await page.keyboard.press('Escape');
     assert.equal(await card.evaluate(el=>document.activeElement===el),true);
    }
-   if(n===0)await page.screenshot({path:`test-results/bim/reader-${width}.png`,fullPage:true});
+   if(n===0){await page.locator('#signList').evaluate(rail=>rail.scrollLeft=0);await page.screenshot({path:`test-results/bim/reader-${width}.png`,fullPage:true});}
   }
   const urbanist=await page.evaluate(async()=>{await document.fonts.load('600 18px Urbanist');return [...document.fonts].some(f=>f.family==='Urbanist'&&f.status==='loaded');});
   assert.equal(urbanist,true,'Urbanist is actually loaded from bundled assets');
