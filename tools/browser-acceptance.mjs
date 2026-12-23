@@ -31,7 +31,19 @@ async function inspectWorld(page,zone,width){
  if(zone==='library'){
   await page.waitForFunction(()=>window.SMARTLIBverseWorldQA.inspect().stations.every(s=>s.status==='ready'));
   await page.getByText('Navigasi bantuan · Mod Mudah',{exact:true}).click();
-  for(const [id,label,book]of [['cerita','Cerita Bergambar','Sahabat di Taman'],['cerita','Cerita Bergambar','Pengembaraan Si Kancil'],['umum','Pengetahuan','Misteri Buku Bercahaya']]){
+  // Cerita now navigates to the extensible catalogue. Legacy stories remain
+  // covered through Galeri Cerita below, including their reading/quiz rewards.
+  await page.locator('#destinations').getByRole('button',{name:'Cerita Bergambar',exact:true}).click();
+  await page.waitForFunction(()=>window.SMARTLIBverseWorldQA.inspect().active==='cerita');
+  await page.locator('#interact').click();
+  await page.waitForURL(base+'library/flipbooks/cerita-bergambar/index.html');
+  await page.getByRole('heading',{name:'Cerita Bergambar',exact:true}).waitFor();
+  await page.waitForFunction(()=>document.querySelector('#status')?.textContent.endsWith(' buku'));
+  assert.equal(await page.locator('#filters').isVisible(),false);
+  await page.getByRole('link',{name:'Portal Cerita / Virtual Library',exact:true}).click();
+  await page.waitForFunction(()=>window.SMARTLIBverseWorldQA?.inspect().backgroundStatus==='ready');
+  await page.getByText('Navigasi bantuan · Mod Mudah',{exact:true}).click();
+  for(const [id,label,book]of [['umum','Pengetahuan','Misteri Buku Bercahaya']]){
    await page.locator('#destinations').getByRole('button',{name:label,exact:true}).click();
    await page.waitForFunction(id=>window.SMARTLIBverseWorldQA.inspect().active===id,id);
    await page.locator('#interact').click();await page.getByRole('heading',{name:label,exact:true}).waitFor();

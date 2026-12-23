@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id),slug=new URL(location.href).searchParams
 let book,page=-1,lastFocus=null;
 const make=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const reviewSuffix=isLocalReview()?'&review=1':'';
+if(isLocalReview())document.querySelector('.back-link').href='index.html?review=1';
 function setImage(img,path,alt){img.alt=alt;img.src=assetUrl(path);img.onerror=()=>{img.removeAttribute('src');img.alt='Imej belum dimuat naik: '+alt;};}
 function openSign(word){lastFocus=document.activeElement;const d=$('signDialog');$('signTitle').textContent='BIM: '+word;
  setImage($('signBig'),'assets/bim/'+word+'.webp','Isyarat BIM '+word);if(d.showModal)d.showModal();else d.setAttribute('open','');$('closeSign').focus();}
@@ -25,7 +26,7 @@ function showPage(n){page=Math.min(book.pages.length-1,Math.max(n,0));const p=bo
  list.scrollLeft=0;$('pagePosition').textContent=(page+1)+' / '+book.pages.length;
  $('prevPage').disabled=page===0;$('nextPage').textContent=final?'Selesai Baca · Kuiz ›':'Seterusnya ›';
  $('summary').hidden=!final;
- const visited=readProgress(slug).visited||[];saveProgress(slug,{visited:[...new Set([...visited,page+1])].filter(Number.isInteger).sort((a,b)=>a-b),lastPage:page+1});
+ const saved=readProgress(slug).visited,visited=Array.isArray(saved)?saved:[];saveProgress(slug,{visited:[...new Set([...visited,page+1])].filter(Number.isInteger).sort((a,b)=>a-b),lastPage:page+1});
  window.scrollTo({top:0,behavior:'instant'});
 }
 $('startBook').onclick=()=>showPage(0);$('prevPage').onclick=()=>showPage(page-1);
@@ -37,5 +38,5 @@ try{const result=await loadBook(slug);book=result.book;$('bookTitle').textConten
  $('bookCredit').textContent='Penulis: '+book.author+' · '+book.pages.length+' halaman';document.title=book.title+' — SMARTLIBverse';
  setImage($('coverImage'),book.cover,'Kulit '+book.title);
  $('summaryText').textContent=book.summary100Words;$('moralText').textContent=book.moralValues.join(' · ');
- if(!result.entry.assetsReady)$('status').textContent='PRATONTON DRAF: ilustrasi BIM belum dikomit ke GitHub.';}
+ if(result.entry.status!=='published')$('status').textContent='Pratonton draf untuk semakan guru.';}
 catch{$('coverStage').hidden=true;$('status').textContent='Buku belum diterbitkan atau gagal dimuatkan. Sila kembali ke Cerita Bergambar.';}

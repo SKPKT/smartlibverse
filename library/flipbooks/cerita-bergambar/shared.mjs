@@ -6,6 +6,8 @@ export const bookUrl=slug=>{if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))throw Er
 export async function readRegistry(){const r=await fetch(new URL('registry.json',base));if(!r.ok)throw Error('Registry missing');const o=await r.json();if(!Array.isArray(o.books))throw Error('Invalid registry');return o;}
 export async function loadBook(slug){const r=await readRegistry(),entry=r.books.find(b=>b.slug===slug);if(!entry||!(publicReady(entry)||isLocalReview()))throw Error('Not published');const response=await fetch(bookUrl(slug));if(!response.ok)throw Error('Book data missing');const book=await response.json();if(book.slug!==slug||book.pages?.length!==entry.pageCount)throw Error('Book mismatch');return {entry,book};}
 const key='smartlibverse_bim_books_v1';
-export function readProgress(slug){try{const all=JSON.parse(localStorage.getItem(key)||'{}');return all?.[slug]||{};}catch{return {};}}
-export function saveProgress(slug,values){try{const old=JSON.parse(localStorage.getItem(key)||'{}');const all=old&&typeof old==='object'?old:{};all[slug]={...readProgress(slug),...values};localStorage.setItem(key,JSON.stringify(all));}catch{}}
+let memory={};
+function progressData(){for(const name of ['localStorage','sessionStorage'])try{const raw=window[name].getItem(key);if(raw){const data=JSON.parse(raw);if(data&&typeof data==='object'&&!Array.isArray(data))return data;}}catch{}return memory;}
+export function readProgress(slug){const p=progressData()[slug];return p&&typeof p==='object'&&!Array.isArray(p)?p:{};}
+export function saveProgress(slug,values){const all={...progressData(),[slug]:{...readProgress(slug),...values}};memory=all;for(const name of ['localStorage','sessionStorage'])try{window[name].setItem(key,JSON.stringify(all));}catch{}}
 export function progressCount(slug,max){const p=readProgress(slug);return Array.isArray(p.visited)?new Set(p.visited.filter(v=>Number.isInteger(v)&&v>0&&v<=max)).size:0;}

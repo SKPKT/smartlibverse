@@ -3,13 +3,15 @@
 Location: Portal Cerita → Virtual Library → existing Cerita hotspot → Cerita Bergambar.
 Urbanist throughout; catalogue matches existing Sains dan Alam, 2/3/4 columns; picture-book layout uses 230px BIM left sidebar on laptop, 176px on tablet and horizontally scrollable BIM cards ABOVE the story on phones. All artwork uses object-fit: contain.
 
-## Approved artwork handoff still required
-**IMPORTANT**: This commit contains the approved story text, JSON, reader, quiz and responsive CSS, but the 23 approved WebP binary files are NOT in this GitHub branch yet. Do not publish a broken book.
-Copy 17 approved 1200×960 BIM WebP assets from the earlier ZIP web/assets/bim into assets/bim/ here; copy book cover and five illustrated pages from ZIP web/assets/benih-ajaib-aiman into assets/benih-ajaib-aiman/ here.
-Never redraw hand signs or crop hands/arrows/dotted motion. Verify against SHA256SUMS in SMARTLIBverse_BIM_Benih_Ajaib_Aiman_Responsive_A_v1_1.zip.
+## Approved artwork included — original resolution retained
+All 23 approved WebP files are committed: 17 BIM illustrations at 1200×960, plus the cover and five story scenes at approximately 592×430. The teacher chose to retain this resolution on 23 December 2026. No artwork was regenerated, upscaled or cropped. ASSET_SHA256SUMS.txt records the exact supplied bytes (paths are relative to the repository root).
+Urbanist weights 400–800 and their OFL licence are bundled locally so this reader does not depend on Google Fonts connectivity.
 
-Only after all image files are committed, browser-tested and explicitly accepted by the teacher: change registry.json book status from draft to published and assetsReady from false to true. The reader permits a local-only preview at http://localhost/.../index.html?review=1.
-Draft and incomplete books remain hidden from pupils.
+The book is still `status: "draft"` with `assetsReady: true` pending teacher UAT. It stays hidden in the public catalogue. After explicit UAT approval, set only its status to published. This is separate from authorizing a production merge/deployment.
+Local preview: run `npm run build`, then `node tools/serve-test.mjs`, and open http://127.0.0.1:4192/smartlibverse/library/flipbooks/cerita-bergambar/index.html?review=1 . Review links preserve the local draft preview when returning to the catalogue.
+
+## Validation
+`npm test` validates the original 23 image hashes, story and publication gate. `npm run test:bim` exercises all five pages, all 19 sign placements, image decoding/containment, locally loaded Urbanist, modal focus, responsive layout, reveal-answer/skip/retry, book-specific progress, storage fallback and a synthetic second book at six viewport sizes. The existing `npm run test:browser` regression suite also follows the new Cerita catalogue and still reads the three legacy stories through Galeri Cerita.
 
 ## Extensible new books
 To add Sara dan Kucing Oren or later books, copy books/benih-ajaib-aiman.json to books/<new-slug>.json and edit metadata, story pages, BIM words and quiz; upload approved matching assets; append ONE record to registry.json with initial draft status. Do not duplicate HTML, JS or CSS. Mixed BIM/non-BIM entries are supported. Toggle showCategoryFilters true later when required to display "Semua Cerita" and "Cerita BIM"; keep false in phase 1.

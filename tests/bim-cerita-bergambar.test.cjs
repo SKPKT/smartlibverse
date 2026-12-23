@@ -2,6 +2,17 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),fs=requir
 const root=path.join(__dirname,'../library/flipbooks/cerita-bergambar');
 const registry=JSON.parse(fs.readFileSync(path.join(root,'registry.json'),'utf8'));
 const b=JSON.parse(fs.readFileSync(path.join(root,'books/benih-ajaib-aiman.json'),'utf8'));
+test('All approved BIM and story assets match the supplied SHA-256 manifest',()=>{
+ const crypto=require('node:crypto');
+ const lines=fs.readFileSync(path.join(root,'ASSET_SHA256SUMS.txt'),'utf8').trim().split(/\r?\n/);
+ assert.equal(lines.length,23);
+ for(const line of lines){const [expected,file]=line.split(/\s+/,2);const bytes=fs.readFileSync(path.join(__dirname,'..',file));
+  assert.equal(crypto.createHash('sha256').update(bytes).digest('hex'),expected,file);
+ }
+ for(const weight of [400,500,600,700,800])assert(fs.statSync(path.join(root,`assets/fonts/Urbanist-${weight}.ttf`)).size>1000);
+ assert(fs.existsSync(path.join(root,'assets/fonts/OFL.txt')));
+ assert.equal(registry.books[0].assetsReady,true);
+});
 test('BIM picture book uses approved five-page story and exact 17 unique vocabulary terms',()=>{
  assert.equal(b.pages.length,5);assert.deepEqual(b.pages.map(p=>p.bimVocabulary.length),[5,4,4,3,3]);
  assert.equal(new Set(b.pages.flatMap(p=>p.bimVocabulary)).size,17);
