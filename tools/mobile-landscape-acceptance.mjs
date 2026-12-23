@@ -108,7 +108,17 @@ try{
  // Confirm every educational zone retains reachable interaction, running and menu controls.
  for(const zone of zones.filter(z=>z.id!=='plaza')){
   const run=await contextFor('world',{width:844,height:390,zone:zone.id}),{page}=run;await verifyScreen(page,'world');
-  await page.locator('#interact').click();await page.locator('#panel[open]').waitFor();await page.locator('#close-panel').click();await page.locator('#run').click();assert.equal(await page.locator('#run').getAttribute('aria-pressed'),'true');await page.locator('#run').click();
+  await page.locator('#interact').click();
+  if(zone.id==='library'){
+   // The first shelf is Cerita: it now opens the real catalogue rather than
+   // the legacy story dialog. Exercise its return link in landscape too.
+   await page.waitForURL(new URL('library/flipbooks/cerita-bergambar/index.html',base).href);
+   await page.getByRole('heading',{name:'Cerita Bergambar',exact:true}).waitFor();
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+   await page.getByRole('link',{name:'Portal Cerita / Virtual Library',exact:true}).click();
+   await page.waitForFunction(()=>window.SMARTLIBverseWorldQA?.inspect().backgroundStatus==='ready');
+  }else{await page.locator('#panel[open]').waitFor();await page.locator('#close-panel').click();}
+  await page.locator('#run').click();assert.equal(await page.locator('#run').getAttribute('aria-pressed'),'true');await page.locator('#run').click();
   await rotate(page,568,320);await verifyScreen(page,'world');await page.screenshot({path:`${output}/${zone.id}-short-568.png`});results.push({check:'six learning zones and interaction',zone:zone.id,passed:true});await checkClean(run);
  }
  // LIBRA remains reachable with the original hotspot and interaction handler.
