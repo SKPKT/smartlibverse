@@ -1,0 +1,123 @@
+{
+  "slug": "benih-ajaib-aiman",
+  "title": "Benih Ajaib Aiman",
+  "author": "Syahida",
+  "cover": "assets/benih-ajaib-aiman/cover.webp",
+  "pageCount": 5,
+  "summary100Words": "Benih Ajaib Aiman mengisahkan Aiman yang menemui sebiji benih di taman sekolah. Dia membawa benih itu pulang lalu menanamnya di dalam pasu berisi tanah. Setiap pagi, Aiman menyiram benih dan meletakkan pasu di tempat yang menerima cahaya matahari. Selepas beberapa hari, pucuk hijau mula tumbuh. Aiman sangat gembira dan menunjukkan pucuk itu kepada ibunya. Dia terus menjaga pokok sehingga menjadi besar dan subur. Kemudian, Aiman mengajak kawan-kawannya menanam pokok di taman sekolah. Mereka bekerjasama menjaga tanaman sehingga taman menjadi hijau dan cantik. Cerita ini mengajar kita supaya bersabar, rajin berusaha, bertanggungjawab dan mencintai alam sekitar dalam kehidupan kita setiap hari.",
+  "moralValues": [
+    "Kesabaran",
+    "Kerajinan",
+    "Tanggungjawab",
+    "Kerjasama",
+    "Menyayangi alam sekitar"
+  ],
+  "pages": [
+    {
+      "page": 1,
+      "heading": "Benih Kecil",
+      "text": "Pada suatu pagi, Aiman berjalan di sebuah jalan kecil di taman sekolah. Tiba-tiba, Aiman jumpa sebiji benih di atas tanah. Aiman mengambil benih itu dan membawanya pulang.",
+      "bimVocabulary": [
+        "jalan",
+        "taman",
+        "jumpa",
+        "benih",
+        "tanah"
+      ],
+      "image": "assets/benih-ajaib-aiman/page-01.webp"
+    },
+    {
+      "page": 2,
+      "heading": "Menanam Benih",
+      "text": "Aiman memasukkan tanah ke dalam sebuah pasu kecil. Aiman mahu tanam benih itu. Dia membuat lubang kecil dan memasukkan benih ke dalam tanah. Kemudian, Aiman siram benih itu dengan air.",
+      "bimVocabulary": [
+        "tanah",
+        "pasu",
+        "tanam",
+        "siram"
+      ],
+      "image": "assets/benih-ajaib-aiman/page-02.webp"
+    },
+    {
+      "page": 3,
+      "heading": "Menjaga Benih",
+      "text": "Setiap pagi, Aiman siram tanah di dalam pasu. Aiman mahu benih itu dapat cahaya matahari yang mencukupi. Dia meletakkan pasu di tempat yang cerah. Aiman menjaga benih itu setiap hari.",
+      "bimVocabulary": [
+        "siram",
+        "dapat",
+        "cahaya",
+        "matahari"
+      ],
+      "image": "assets/benih-ajaib-aiman/page-03.webp"
+    },
+    {
+      "page": 4,
+      "heading": "Pucuk Hijau",
+      "text": "Beberapa hari kemudian, satu pucuk hijau mula tumbuh dari dalam tanah. Aiman sangat gembira! “Ibu, lihat! Benih saya sudah tumbuh!” kata Aiman. Ibu tersenyum melihat pokok kecil itu.",
+      "bimVocabulary": [
+        "pucuk",
+        "tumbuh",
+        "gembira"
+      ],
+      "image": "assets/benih-ajaib-aiman/page-04.webp"
+    },
+    {
+      "page": 5,
+      "heading": "Taman yang Indah",
+      "text": "Pokok Aiman semakin besar dan subur. Aiman ajak kawan-kawannya menanam lebih banyak pokok. Mereka menanam pokok bersama-sama di taman sekolah. Kini, taman sekolah menjadi hijau dan cantik.",
+      "bimVocabulary": [
+        "besar",
+        "subur",
+        "ajak"
+      ],
+      "image": "assets/benih-ajaib-aiman/page-05.webp"
+    }
+  ],
+  "comprehensionQuiz": [
+    {
+      "question": "Di manakah Aiman menjumpai benih?",
+      "options": [
+        "Di taman sekolah",
+        "Di kantin",
+        "Di dalam kelas"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Apakah yang Aiman masukkan ke dalam pasu?",
+      "options": [
+        "Pasir pantai",
+        "Tanah",
+        "Batu besar"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Apakah yang Aiman gunakan untuk menyiram benih?",
+      "options": [
+        "Air",
+        "Minyak",
+        "Cat"
+      ],
+      "correctIndex": 0
+    },
+    {
+      "question": "Apakah yang mula tumbuh daripada benih?",
+      "options": [
+        "Mainan",
+        "Pucuk hijau",
+        "Kertas"
+      ],
+      "correctIndex": 1
+    },
+    {
+      "question": "Mengapakah Aiman mengajak kawan-kawannya?",
+      "options": [
+        "Untuk menanam lebih banyak pokok",
+        "Untuk membuang pasu",
+        "Untuk bermain bola"
+      ],
+      "correctIndex": 0
+    }
+  ]
+}

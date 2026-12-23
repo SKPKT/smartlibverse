@@ -23,15 +23,17 @@ test('Start Plaza v4 is linked to existing learning worlds',()=>{
 });
 
 
-test('Only the science shelf opens the seven-book catalogue; Kancil remains readable under stories',async()=>{
+test('Virtual Library routes science and Cerita Bergambar to their correct shelves; legacy demo stories remain intact',async()=>{
  const main=fs.readFileSync(path.join(root,'js/main.mjs'),'utf8');
- const branch=main.slice(main.indexOf("else if(z==='library'){"),main.indexOf("else if(z==='gallery')")).replace(/^else /,'');
- const route=new Function('z','t','books','show','btn','openBook','window','document',branch);
+ const segment=main.slice(main.indexOf("else if(z==='library'){"),main.indexOf("else if(z==='gallery')")).replace(/^else /,'');
+ const route=new Function('z','t','books','show','btn','openBook','window','document',segment);
  const {books}=await import('../data/content.mjs');
+ assert(books.some(b=>b.title==='Pengembaraan Si Kancil'), 'Existing Kancil demo story must not be removed');
  for(const shelf of ['cerita','alam','umum']){
   const win={location:{}},titles=[];
   route('library',{id:shelf},books,()=>{},label=>titles.push(label),()=>{},win,{baseURI:'https://example.org/smartlibverse/'});
   if(shelf==='alam')assert.equal(win.location.href,'https://example.org/smartlibverse/library/flipbooks/index.html');
-  else{assert.equal(win.location.href,undefined);assert(titles.includes(shelf==='cerita'?'Pengembaraan Si Kancil':'Misteri Buku Bercahaya'));}
+  else if(shelf==='cerita')assert.equal(win.location.href,'https://example.org/smartlibverse/library/flipbooks/cerita-bergambar/index.html');
+  else{assert.equal(win.location.href,undefined);assert(titles.includes('Misteri Buku Bercahaya'));}
  }
 });
