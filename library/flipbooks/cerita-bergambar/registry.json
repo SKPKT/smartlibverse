@@ -1,0 +1,17 @@
+{
+  "showCategoryFilters": false,
+  "books": [
+    {
+      "id": "bim-001",
+      "slug": "benih-ajaib-aiman",
+      "title": "Benih Ajaib Aiman",
+      "author": "Syahida",
+      "category": "Cerita Bergambar",
+      "bimEnabled": true,
+      "pageCount": 5,
+      "cover": "assets/benih-ajaib-aiman/cover.webp",
+      "status": "draft",
+      "assetsReady": false
+    }
+  ]
+}
